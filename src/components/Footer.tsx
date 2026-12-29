@@ -14,7 +14,7 @@ export function Footer() {
             Del concepto a la llave. Grupo inmobiliario integral con presencia en México y proyectos internacionales.
           </p>
           <div className="flex gap-4 mt-8">
-            <a href="https://facebook.com" aria-label="Facebook" className="p-2.5 border border-[var(--lino)]/20 hover:bg-[var(--terracota)] hover:border-[var(--terracota)] transition-colors duration-500">
+            <a href="https://www.facebook.com/IArquitectos" aria-label="Facebook" className="p-2.5 border border-[var(--lino)]/20 hover:bg-[var(--terracota)] hover:border-[var(--terracota)] transition-colors duration-500">
               <Facebook size={16} />
             </a>
             <a href="https://www.instagram.com/grupoinmobiliariomx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 border border-[var(--lino)]/20 hover:bg-[var(--terracota)] hover:border-[var(--terracota)] transition-colors duration-500">
