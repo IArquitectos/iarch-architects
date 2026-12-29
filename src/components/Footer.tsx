@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram, MessageCircle } from "lucide-react";
 
 export function Footer() {
   return (
@@ -19,6 +19,9 @@ export function Footer() {
             </a>
             <a href="https://www.instagram.com/grupoinmobiliariomx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 border border-[var(--lino)]/20 hover:bg-[var(--terracota)] hover:border-[var(--terracota)] transition-colors duration-500">
               <Instagram size={16} />
+            </a>
+            <a href="https://wa.me/message/TUG6HYDJNVFVE1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2.5 border border-[var(--lino)]/20 hover:bg-[var(--terracota)] hover:border-[var(--terracota)] transition-colors duration-500">
+              <MessageCircle size={16} />
             </a>
           </div>
         </div>
