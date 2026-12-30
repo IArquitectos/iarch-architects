@@ -183,6 +183,11 @@ function Home() {
 
 const testimonials = [
   {
+    quote: "Excelente servicio. Adquirí mi casa de Infonavit y me apoyó en todo lo relacionado hasta la entrega de las llaves. Recomendado al 100.",
+    name: "Jose Perez Álvarez",
+    role: "Recomienda Xpert Home en Facebook",
+  },
+  {
     quote: "Me quedo satisfecho por el gran trabajo que me hizo, siempre fue amable y atento en los detalles, lo recomiendo.",
     name: "Rami Julian",
     role: "Recomienda Xpert Home en Facebook",
