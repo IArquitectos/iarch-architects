@@ -183,34 +183,19 @@ function Home() {
 
 const testimonials = [
   {
-    quote: "IArquitectos no entregó una casa. Entregó un lugar al que mi familia llamaría hogar.",
-    name: "María Eugenia Castellanos",
-    role: "Inversionista",
+    quote: "Me quedo satisfecho por el gran trabajo que me hizo, siempre fue amable y atento en los detalles, lo recomiendo.",
+    name: "Rami Julian",
+    role: "Recomienda Xpert Home en Facebook",
   },
   {
-    quote: "Cada detalle de mi consultorio refleja serenidad y precisión. Mis pacientes lo sienten al entrar.",
-    name: "Dr. Ricardo Vásquez Mendoza",
-    role: "Médico Cirujano",
+    quote: "Sin palabras, así se queda uno cuando es parte de Israel Arquitectos.",
+    name: "Abril Gudiño Covarrubias",
+    role: "Recomienda en Facebook",
   },
   {
-    quote: "Transformaron mi despacho en un espacio donde la sobriedad y la calidez conviven sin esfuerzo.",
-    name: "Lic. Andrea Solís Romero",
-    role: "Abogada Corporativa",
-  },
-  {
-    quote: "Diseñaron una tienda que cuenta mi marca antes de que el cliente vea un solo producto.",
-    name: "Fernando Aguirre Lozano",
-    role: "Comerciante",
-  },
-  {
-    quote: "Mi casa se siente hecha a mano, pero con la disciplina de un proyecto pensado al milímetro.",
-    name: "Dra. Paulina Herrera Ríos",
-    role: "Odontóloga",
-  },
-  {
-    quote: "Entendieron al restaurante como un espacio de hospitalidad, no solo como un local más.",
-    name: "Chef Mauricio Ibarra Quintero",
-    role: "Restaurantero",
+    quote: "Recomiendo al Arquitecto Ivan Pérez como una persona honesta y responsable, sí lo volvería a contratar.",
+    name: "Juan Carlos Gudiño",
+    role: "Recomienda Xpert Home en Facebook",
   },
 ];
 
