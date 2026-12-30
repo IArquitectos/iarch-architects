@@ -94,7 +94,7 @@ function Home() {
             <div className="lg:col-span-6 lg:col-start-7 flex items-end">
               <Reveal delay={150}>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  Somos el único grupo en el mercado que controla las siete etapas del ciclo inmobiliario bajo una sola visión estética coherente. Desde la atracción de capital hasta el mantenimiento post-entrega.
+                  Somos un grupo de especialistas en el ámbito inmobiliario, liderados por el CEO Iván Israel, quien fundó el grupo con una sola visión: desarrollar proyectos con estrategias particulares para mejorar la calidad de vida. En un mercado lleno de retos, constantes cambios y crecimiento acelerado, nosotros seremos tu mejor aliado.
                 </p>
               </Reveal>
             </div>
