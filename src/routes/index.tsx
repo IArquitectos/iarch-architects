@@ -200,7 +200,7 @@ function BrandsDiagram() {
         {brands.map((b, i) => (
           <button key={b.name} onClick={() => setActive(i)} aria-label={b.name} className="group flex flex-col items-center gap-4">
             <span className={`relative flex items-center justify-center rounded-full bg-white shadow-lg transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl ${active === i ? "ring-2 ring-[var(--terracota)] ring-offset-4 ring-offset-[var(--lino)] scale-105" : "opacity-80 hover:opacity-100"} h-36 w-36 md:h-56 md:w-56 p-2 md:p-3`}>
-              <img src={b.logo} alt={b.name} className="h-full w-full object-contain" />
+              <img src={b.logo} alt={b.name} className="max-h-full max-w-full object-contain" />
               <span className={`absolute -bottom-2 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] transition-all ${active === i ? "bg-[var(--terracota)] text-white" : "bg-[var(--arena)] text-muted-foreground group-hover:bg-[var(--terracota)] group-hover:text-white"}`}>{active === i ? "Viendo" : "Tócame"}</span>
             </span>
             <span className="font-display text-lg md:text-2xl">{b.name}</span>
