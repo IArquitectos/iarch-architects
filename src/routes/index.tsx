@@ -57,7 +57,7 @@ function Home() {
             </Reveal>
             <Reveal delay={300}>
               <p className="mt-8 max-w-xl text-base md:text-lg text-[var(--lino)]/80 leading-relaxed">
-                Somos un grupo de especialistas en el ámbito inmobiliario, liderados por el CEO Iván Israel, quien fundó el grupo con una sola visión: desarrollar proyectos con estrategias particulares para mejorar la calidad de vida de nuestros aliados.
+                Somos un grupo de especialistas en el ámbito inmobiliario, liderados por el CEO Iván Israel, quien fundó el grupo con una sola visión: desarrollar proyectos con estrategias particulares para mejorar la calidad de vida de cada uno de nuestros aliados.
               </p>
             </Reveal>
             <Reveal delay={450}>
