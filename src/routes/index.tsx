@@ -57,7 +57,7 @@ function Home() {
             </Reveal>
             <Reveal delay={300}>
               <p className="mt-8 max-w-xl text-base md:text-lg text-[var(--lino)]/80 leading-relaxed">
-                Grupo inmobiliario integral con presencia en México y proyectos internacionales. Las siete etapas del ciclo, una sola firma.
+                El mercado actual demanda retos y cambios de crecimiento constantes, y por ese motivo nosotros seremos tu mejor aliado.
               </p>
             </Reveal>
             <Reveal delay={450}>
@@ -94,7 +94,7 @@ function Home() {
             <div className="lg:col-span-6 lg:col-start-7 flex items-end">
               <Reveal delay={150}>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  Somos un grupo de especialistas en el ámbito inmobiliario, liderados por el CEO Iván Israel, quien fundó el grupo con una sola visión: desarrollar proyectos con estrategias particulares para mejorar la calidad de vida. En un mercado lleno de retos, constantes cambios y crecimiento acelerado, nosotros seremos tu mejor aliado.
+                  Somos un grupo de especialistas en el ámbito inmobiliario, liderados por el CEO Iván Israel, quien fundó el grupo con una sola visión: desarrollar proyectos con estrategias particulares para mejorar la calidad de vida. El mercado actual demanda retos y cambios de crecimiento constantes, y por ese motivo nosotros seremos tu mejor aliado.
                 </p>
               </Reveal>
             </div>
