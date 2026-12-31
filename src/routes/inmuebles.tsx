@@ -45,6 +45,7 @@ type Property = {
   descripcion: string;
   galeria?: string[];
   precioNum: number;
+  estado: string;
   municipio: string;
   recamaras?: number;
   banos?: number;
@@ -64,7 +65,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
     descripcion: "Casa en condominio en Galaxia Bonito Jalisco, El Salto. Lista para estrenar.",
-    precioNum: 540000, municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46,
+    precioNum: 540000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46,
   },
   {
     img: fotoTejeda,
@@ -77,7 +78,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "45 m²"], ["Terreno", "59.40 m²"]],
     descripcion: "Casa dúplex en Valle de Tejeda, Tlajomulco de Zúñiga.",
-    precioNum: 724200, municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4,
+    precioNum: 724200, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4,
   },
   {
     img: fotoCima,
@@ -90,7 +91,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "47 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Cima del Sol II, Tlajomulco de Zúñiga.",
-    precioNum: 770000, municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85,
+    precioNum: 770000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85,
   },
   {
     img: fotoTerravista,
@@ -103,7 +104,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Terravista, zona Tesistán, Zapopan.",
-    precioNum: 960000, municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48,
+    precioNum: 960000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48,
   },
   {
     img: fotoRancho,
@@ -116,7 +117,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"]],
     descripcion: "Casa dúplex en Rancho de la Cruz, Tonalá.",
-    precioNum: 976000, municipio: "Tonalá", recamaras: 2,
+    precioNum: 976000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2,
   },
   {
     img: fotoAlmaterra,
@@ -129,7 +130,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Almaterra, Zapopan.",
-    precioNum: 1160000, municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48,
+    precioNum: 1160000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48,
   },
   {
     img: fotoTerreno,
@@ -151,7 +152,7 @@ const properties: Property[] = [
     descripcion:
       "Terreno escriturado en la colonia Marcelino García Barragán, Zapopan, sobre Calle Vicente Guerrero 1-A. Terreno plano y regular, con portón, en calle empedrada y zona habitada, cerca de Av. Juan Gil Preciado y Av. Base Aérea, en Tesistán.",
     galeria: [fotoTerreno, fotoTerrenoCalle, fotoTerrenoPorton, fotoTerrenoRender, fotoTerrenoMapa],
-    precioNum: 1200000, municipio: "Zapopan", terrenoM2: 142.79,
+    precioNum: 1200000, estado: "Jalisco", municipio: "Zapopan", terrenoM2: 142.79,
   },
 ];
 
@@ -178,7 +179,8 @@ function Inmuebles() {
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
   const [selected, setSelected] = useState<(typeof properties)[number] | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
-  const [fUbic, setFUbic] = useState<string[]>([]);
+  const [fEstado, setFEstado] = useState<string[]>([]);
+  const [fMuni, setFMuni] = useState<string[]>([]);
   const [fPrecio, setFPrecio] = useState<number[]>([]);
   const [fRec, setFRec] = useState<number[]>([]);
   const [fBanos, setFBanos] = useState<number[]>([]);
@@ -192,12 +194,13 @@ function Inmuebles() {
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
   const toggleSec = (s: string) => setOpenSec(openSec.includes(s) ? openSec.filter((x) => x !== s) : [...openSec, s]);
 
+  const estados = [...new Set(properties.map((p) => p.estado))];
   const municipios = [...new Set(properties.map((p) => p.municipio))];
   const recOpts = [...new Set(properties.map((p) => p.recamaras).filter((n): n is number => n != null))].sort();
   const banosOpts = [...new Set(properties.map((p) => p.banos).filter((n): n is number => n != null))].sort();
 
-  const hayFiltros = fUbic.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length > 0;
-  const limpiar = () => { setFUbic([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); };
+  const hayFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length > 0;
+  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); };
 
   const base =
     cat === "Todos"
@@ -206,7 +209,8 @@ function Inmuebles() {
         ? []
         : properties.filter((p) => p.tipo === cat);
   const list = base.filter((p) => {
-    if (fUbic.length && !fUbic.includes(p.municipio)) return false;
+    if (fEstado.length && !fEstado.includes(p.estado)) return false;
+    if (fMuni.length && !fMuni.includes(p.municipio)) return false;
     if (fPrecio.length && !fPrecio.some((i) => precioRangos[i].test(p.precioNum))) return false;
     if (fRec.length && (p.recamaras == null || !fRec.includes(p.recamaras))) return false;
     if (fBanos.length && (p.banos == null || !fBanos.includes(p.banos))) return false;
@@ -385,7 +389,8 @@ function Inmuebles() {
                 )}
               </div>
               <div className="mt-2 border-t border-border/60">
-                {seccion("Ubicación", municipios.map((m) => checkRow(fUbic.includes(m), m, () => toggleIn(fUbic, m, setFUbic))))}
+                {seccion("Estado", estados.map((m) => checkRow(fEstado.includes(m), m, () => toggleIn(fEstado, m, setFEstado))))}
+                {seccion("Municipio", municipios.map((m) => checkRow(fMuni.includes(m), m, () => toggleIn(fMuni, m, setFMuni))))}
                 {seccion("Precio", precioRangos.map((r, i) => checkRow(fPrecio.includes(i), r.label, () => toggleN(fPrecio, i, setFPrecio))))}
                 {seccion("Recámaras", recOpts.map((n) => checkRow(fRec.includes(n), `${n} recámaras`, () => toggleN(fRec, n, setFRec))))}
                 {seccion("Baños", banosOpts.map((n) => checkRow(fBanos.includes(n), `${n} baño${n > 1 ? "s" : ""}`, () => toggleN(fBanos, n, setFBanos))))}
