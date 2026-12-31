@@ -39,6 +39,7 @@ type Property = {
   detail: string;
   price: string;
   ficha: string;
+  mapa: string;
   tipo: string;
   specs: [string, string][];
   descripcion: string;
@@ -53,6 +54,7 @@ const properties: Property[] = [
     detail: "Casa en condominio · 2 recámaras",
     price: "$540,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1590153",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Galaxia+Bonito+Jalisco,+El+Salto,+Jalisco",
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
     descripcion: "Casa en condominio en Galaxia Bonito Jalisco, El Salto. Lista para estrenar.",
@@ -64,6 +66,7 @@ const properties: Property[] = [
     detail: "Casa dúplex · 2 recámaras",
     price: "$724,200 MXN",
     ficha: "https://tuficha.mx/inmueble/1742146",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Valle+de+Tejeda,+Tlajomulco+de+Z%C3%BA%C3%B1iga,+Jalisco",
     tipo: "Casas",
     specs: [["Recámaras", "2"]],
     descripcion: "Casa dúplex en Valle de Tejeda, Tlajomulco de Zúñiga.",
@@ -75,6 +78,7 @@ const properties: Property[] = [
     detail: "Casa en condominio · 2 recámaras",
     price: "$770,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1708889",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Cima+del+Sol+II,+Tlajomulco+de+Z%C3%BA%C3%B1iga,+Jalisco",
     tipo: "Casas",
     specs: [["Recámaras", "2"]],
     descripcion: "Casa en condominio en Cima del Sol II, Tlajomulco de Zúñiga.",
@@ -86,6 +90,7 @@ const properties: Property[] = [
     detail: "Departamento · 2 recámaras",
     price: "$960,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1536028",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Terravista,+Tesist%C3%A1n,+Zapopan,+Jalisco",
     tipo: "Departamentos",
     specs: [["Recámaras", "2"]],
     descripcion: "Departamento en Terravista, zona Tesistán, Zapopan.",
@@ -97,6 +102,7 @@ const properties: Property[] = [
     detail: "Casa dúplex · 2 recámaras",
     price: "$976,000 MXN",
     ficha: "https://tuhabi.mx/venta-apartamentos/65762561404/casa-duplex-venta---cuestpallin-43-1-45410-rancho-cruz-coyula-jal",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Rancho+de+la+Cruz,+Coyula,+Tonal%C3%A1,+Jalisco",
     tipo: "Casas",
     specs: [["Recámaras", "2"]],
     descripcion: "Casa dúplex en Rancho de la Cruz, Tonalá.",
@@ -108,6 +114,7 @@ const properties: Property[] = [
     detail: "Departamento · 2 recámaras",
     price: "$1,160,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1713431",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Almaterra,+Zapopan,+Jalisco",
     tipo: "Departamentos",
     specs: [["Recámaras", "2"]],
     descripcion: "Departamento en Almaterra, Zapopan.",
@@ -119,6 +126,7 @@ const properties: Property[] = [
     detail: "Terreno escriturado · 142.79 m²",
     price: "$1,200,000 MXN",
     ficha: "https://www.facebook.com/marketplace/item/1846012546636405",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Calle+Vicente+Guerrero+1-A,+Marcelino+Garc%C3%ADa+Barrag%C3%A1n,+Zapopan,+Jalisco",
     tipo: "Terrenos",
     specs: [
       ["Superficie total", "142.79 m²"],
@@ -267,14 +275,14 @@ function Inmuebles() {
                     >
                       Me interesa <ArrowRight size={13} />
                     </a>
-                    {selected.ficha && (
+                    {selected.mapa && (
                       <a
-                        href={selected.ficha}
+                        href={selected.mapa}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-[var(--lino)] transition-colors duration-500"
                       >
-                        Ver publicación
+                        <MapPin size={13} /> Cómo llegar
                       </a>
                     )}
                   </div>
