@@ -21,7 +21,7 @@ const services = [
   { icon: HardHat, title: "Construcción Residencial", desc: "Ejecutamos con oficio. Equipos propios, materiales nobles y atención obsesiva al detalle artesanal." },
   { icon: ClipboardCheck, title: "Administración y Control de Obra", desc: "Aseguramos la eficiencia financiera, plazos coherentes y un estricto seguimiento de calidad." },
   { icon: Sofa, title: "Interiorismo", desc: "Vestimos cada espacio con piezas curadas, texturas y luz que convierten una casa en hogar." },
-  { icon: Building2, title: "Bienes Raíces y Comercialización", desc: "Conectamos proyectos con el comprador ideal y aceleramos el retorno de inversión." },
+  { icon: Building2, title: "Bienes Raíces y Comercialización", desc: "Conectamos proyectos con el comprador ideal y aceleramos el retorno de inversión.", to: "/inmuebles" },
   { icon: Wrench, title: "Operación y Mantenimiento", desc: "Cuidamos la plusvalía a largo plazo, después de la entrega." },
 ];
 
@@ -56,7 +56,7 @@ function Servicios() {
                 <h2 className="md:col-span-4 font-display text-2xl md:text-3xl leading-tight group-hover:text-[var(--lino)] transition-colors duration-500">{s.title}</h2>
                 <p className="md:col-span-5 text-muted-foreground group-hover:text-[var(--lino)]/85 transition-colors duration-500 leading-relaxed">{s.desc}</p>
                 <div className="md:col-span-1 flex md:justify-end">
-                  <Link to="/contacto" aria-label={`Conocer más sobre ${s.title}`} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] link-underline group-hover:text-[var(--lino)] transition-colors duration-500">
+                  <Link to={s.to ?? "/contacto"} aria-label={`Conocer más sobre ${s.title}`} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] link-underline group-hover:text-[var(--lino)] transition-colors duration-500">
                     <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </Link>
                 </div>
