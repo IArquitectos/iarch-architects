@@ -5,6 +5,7 @@ import p4 from "../assets/project-4.jpg";
 import p5 from "../assets/project-5.jpg";
 import p3 from "../assets/project-3.jpg";
 import { Reveal } from "../components/Reveal";
+import { CatalogTabs } from "../components/CatalogTabs";
 
 export const Route = createFileRoute("/desarrollos")({
   head: () => ({
@@ -50,6 +51,9 @@ function Desarrollos() {
       </section>
 
       <section className="pb-32">
+        <div className="container-edit">
+          <CatalogTabs active="Desarrollos" />
+        </div>
         <div className="container-edit space-y-12">
           {items.map((d, i) => (
             <Reveal key={d.name} delay={i * 80}>
