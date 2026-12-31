@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, ChevronDown, ChevronLeft, ChevronRight, LandPlot, Map, MapPin, Ruler, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import {
   fotoGalaxia,
@@ -225,10 +225,19 @@ function Inmuebles() {
     </label>
   );
 
+  const iconos: Record<string, React.ReactNode> = {
+    Estado: <Map size={16} className="text-accent shrink-0" />,
+    Municipio: <Building2 size={16} className="text-accent shrink-0" />,
+    Precio: <Tag size={16} className="text-accent shrink-0" />,
+    Recámaras: <BedDouble size={16} className="text-accent shrink-0" />,
+    Baños: <Bath size={16} className="text-accent shrink-0" />,
+    Construcción: <Ruler size={16} className="text-accent shrink-0" />,
+    Terreno: <LandPlot size={16} className="text-accent shrink-0" />,
+  };
   const seccion = (titulo: string, contenido: React.ReactNode) => (
     <div key={titulo} className="border-b border-border/60 py-4">
       <button onClick={() => toggleSec(titulo)} className="w-full flex items-center justify-between text-left">
-        <span className="text-sm font-medium tracking-wide">{titulo}</span>
+        <span className="flex items-center gap-2.5 text-sm font-medium tracking-wide">{iconos[titulo]}{titulo}</span>
         <ChevronDown size={16} className={`text-muted-foreground transition-transform duration-300 ${openSec.includes(titulo) ? "rotate-180" : ""}`} />
       </button>
       {openSec.includes(titulo) && <div className="mt-3">{contenido}</div>}
