@@ -169,7 +169,7 @@ function Inmuebles() {
             {categories.map((c) => (
               <button
                 key={c}
-                onClick={() => setCat(c)}
+                onClick={() => { setCat(c); setSelected(null); }}
                 className={`px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
                   cat === c ? "bg-[var(--terracota)] text-[var(--lino)]" : "text-muted-foreground hover:text-foreground"
                 }`}
