@@ -63,7 +63,7 @@ function Home() {
             <Reveal delay={450}>
               <div className="mt-12 flex flex-wrap gap-4">
                 <Link to="/desarrollos" className="group inline-flex items-center gap-3 px-7 py-4 bg-[var(--terracota)] text-[var(--lino)] text-xs uppercase tracking-[0.2em] hover:bg-[var(--lino)] hover:text-[var(--negro)] transition-all duration-500">
-                  Ver Desarrollos <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  Ver Propiedades <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link to="/nosotros" className="group inline-flex items-center gap-3 px-7 py-4 border border-[var(--lino)]/40 text-[var(--lino)] text-xs uppercase tracking-[0.2em] hover:bg-[var(--lino)] hover:text-[var(--negro)] transition-all duration-500">
                   Conocer el Grupo
