@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { CatalogTabs } from "../components/CatalogTabs";
 import {
@@ -11,6 +11,8 @@ import {
   fotoRancho,
   fotoAlmaterra,
   fotoTerreno,
+  fotoTerrenoPorton,
+  fotoTerrenoMapa,
 } from "../data/inmuebles-fotos";
 
 export const Route = createFileRoute("/inmuebles")({
@@ -28,7 +30,20 @@ export const Route = createFileRoute("/inmuebles")({
 
 const WHATSAPP = "https://wa.me/message/TUG6HYDJNVFVE1";
 
-const properties = [
+type Property = {
+  img: string;
+  name: string;
+  loc: string;
+  detail: string;
+  price: string;
+  ficha: string;
+  tipo: string;
+  specs: [string, string][];
+  descripcion: string;
+  galeria?: string[];
+};
+
+const properties: Property[] = [
   {
     img: fotoGalaxia,
     name: "Galaxia Bonito Jalisco",
@@ -37,6 +52,8 @@ const properties = [
     price: "$540,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1590153",
     tipo: "Casas",
+    specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
+    descripcion: "Casa en condominio en Galaxia Bonito Jalisco, El Salto. Lista para estrenar.",
   },
   {
     img: fotoTejeda,
@@ -46,6 +63,8 @@ const properties = [
     price: "$724,200 MXN",
     ficha: "https://tuficha.mx/inmueble/1742146",
     tipo: "Casas",
+    specs: [["Recámaras", "2"]],
+    descripcion: "Casa dúplex en Valle de Tejeda, Tlajomulco de Zúñiga.",
   },
   {
     img: fotoCima,
@@ -55,6 +74,8 @@ const properties = [
     price: "$770,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1708889",
     tipo: "Casas",
+    specs: [["Recámaras", "2"]],
+    descripcion: "Casa en condominio en Cima del Sol II, Tlajomulco de Zúñiga.",
   },
   {
     img: fotoTerravista,
@@ -64,6 +85,8 @@ const properties = [
     price: "$960,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1536028",
     tipo: "Departamentos",
+    specs: [["Recámaras", "2"]],
+    descripcion: "Departamento en Terravista, zona Tesistán, Zapopan.",
   },
   {
     img: fotoRancho,
@@ -73,6 +96,8 @@ const properties = [
     price: "$976,000 MXN",
     ficha: "https://tuhabi.mx/venta-apartamentos/65762561404/casa-duplex-venta---cuestpallin-43-1-45410-rancho-cruz-coyula-jal",
     tipo: "Casas",
+    specs: [["Recámaras", "2"]],
+    descripcion: "Casa dúplex en Rancho de la Cruz, Tonalá.",
   },
   {
     img: fotoAlmaterra,
@@ -82,6 +107,8 @@ const properties = [
     price: "$1,160,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1713431",
     tipo: "Departamentos",
+    specs: [["Recámaras", "2"]],
+    descripcion: "Departamento en Almaterra, Zapopan.",
   },
   {
     img: fotoTerreno,
@@ -89,8 +116,19 @@ const properties = [
     loc: "Zapopan, Jalisco",
     detail: "Terreno escriturado · 142.79 m²",
     price: "$1,200,000 MXN",
-    ficha: "",
+    ficha: "https://www.facebook.com/marketplace/item/1846012546636405",
     tipo: "Terrenos",
+    specs: [
+      ["Superficie total", "142.79 m²"],
+      ["Frente", "4.41 m sobre Calle Vicente Guerrero 1-A"],
+      ["Fondo máximo", "20.18 m"],
+      ["Lados", "10.20 m · 7.92 m · 10.04 m · 8.06 m"],
+      ["Forma", "Plano y regular"],
+      ["Documentación", "Escriturado"],
+    ],
+    descripcion:
+      "Terreno escriturado en la colonia Marcelino García Barragán, Zapopan, sobre Calle Vicente Guerrero 1-A. Terreno plano y regular, con portón, en calle empedrada y zona habitada, cerca de Av. Juan Gil Preciado y Av. Base Aérea, en Tesistán.",
+    galeria: [fotoTerreno, fotoTerrenoPorton, fotoTerrenoMapa],
   },
 ];
 
@@ -98,6 +136,8 @@ const categories = ["Todos", "Casas", "Departamentos", "Terrenos", "Oportunidad"
 
 function Inmuebles() {
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
+  const [selected, setSelected] = useState<(typeof properties)[number] | null>(null);
+  const [fotoIdx, setFotoIdx] = useState(0);
   const list =
     cat === "Todos"
       ? properties
@@ -139,6 +179,76 @@ function Inmuebles() {
             ))}
           </div>
 
+          {selected ? (
+            <div>
+              <button
+                onClick={() => setSelected(null)}
+                className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors mb-10"
+              >
+                <ArrowLeft size={14} /> Volver a Inmuebles
+              </button>
+              <div className="grid lg:grid-cols-12 gap-10">
+                <div className="lg:col-span-7">
+                  <div className="relative overflow-hidden aspect-[4/3]">
+                    <img
+                      src={selected.galeria ? selected.galeria[fotoIdx] : selected.img}
+                      alt={selected.name}
+                      width={1200}
+                      height={900}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  {selected.galeria && (
+                    <div className="mt-4 grid grid-cols-3 gap-4">
+                      {selected.galeria.map((g, gi) => (
+                        <button key={gi} onClick={() => setFotoIdx(gi)} className={`overflow-hidden aspect-[4/3] ${fotoIdx === gi ? "ring-2 ring-[var(--terracota)]" : "opacity-70 hover:opacity-100"} transition`}>
+                          <img src={g} alt={`${selected.name} foto ${gi + 1}`} loading="lazy" className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                    <MapPin size={12} /> {selected.loc}
+                  </p>
+                  <h2 className="font-display text-4xl md:text-5xl mt-4 leading-tight">{selected.name}</h2>
+                  <p className="text-sm uppercase tracking-[0.2em] text-accent mt-3">{selected.detail}</p>
+                  <p className="font-display text-4xl mt-6">{selected.price}</p>
+                  <p className="mt-6 text-muted-foreground leading-relaxed">{selected.descripcion}</p>
+                  <div className="mt-8 border-t border-border/60">
+                    {selected.specs.map(([k, v]) => (
+                      <div key={k} className="flex justify-between gap-6 py-3 border-b border-border/60">
+                        <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{k}</span>
+                        <span className="text-right font-medium">{v}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a
+                      href={WHATSAPP}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-foreground transition-colors duration-500"
+                    >
+                      Me interesa <ArrowRight size={13} />
+                    </a>
+                    {selected.ficha && (
+                      <a
+                        href={selected.ficha}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-[var(--lino)] transition-colors duration-500"
+                      >
+                        Ver publicación
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+          <>
           {cat === "Oportunidad" && (
             <p className="mb-10 max-w-2xl text-muted-foreground">
               Oportunidades de remate hipotecario, venta al contado.
@@ -155,14 +265,22 @@ function Inmuebles() {
               {list.map((p, i) => (
                 <Reveal key={p.name} delay={i * 60}>
                   <article className="group">
-                    <div className="relative overflow-hidden aspect-[4/3]">
+                    <div
+                      className="relative overflow-hidden aspect-[4/3] cursor-pointer"
+                      onClick={() => { setSelected(p); setFotoIdx(0); }}
+                    >
                       <img src={p.img} alt={p.name} loading="lazy" width={900} height={675} className="w-full h-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                     </div>
                     <div className="mt-5">
                       <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                         <MapPin size={12} /> {p.loc}
                       </p>
-                      <h3 className="font-display text-2xl mt-2">{p.name}</h3>
+                      <h3
+                        className="font-display text-2xl mt-2 cursor-pointer hover:text-accent transition-colors"
+                        onClick={() => { setSelected(p); setFotoIdx(0); }}
+                      >
+                        {p.name}
+                      </h3>
                       <p className="text-sm text-muted-foreground mt-1">{p.detail}</p>
                       <p className="font-display text-2xl mt-4">{p.price}</p>
                       <div className="mt-5 flex flex-wrap gap-3">
@@ -190,6 +308,8 @@ function Inmuebles() {
                 </Reveal>
               ))}
             </div>
+          )}
+          </>
           )}
         </div>
       </section>
