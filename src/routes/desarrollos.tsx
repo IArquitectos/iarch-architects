@@ -25,9 +25,6 @@ function Desarrollos() {
             <h1 className="font-display text-5xl md:text-7xl mt-8 leading-[1] text-balance max-w-4xl">
               Propiedades para <em className="italic">vivir e invertir.</em>
             </h1>
-            <p className="mt-8 max-w-2xl text-muted-foreground text-lg">
-              Selección curada de desarrollos en preventa, construcción y entregados. Cada uno con la firma estética IArquitectos.
-            </p>
           </Reveal>
         </div>
       </section>
