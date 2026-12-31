@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, ChevronDown, ChevronLeft, ChevronRight, LandPlot, Map, MapPin, Ruler, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, ChevronDown, ChevronLeft, ChevronRight, LandPlot, Map, MapPin, Ruler, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import {
   fotoGalaxia,
@@ -384,7 +384,7 @@ function Inmuebles() {
           <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
             <aside className="lg:sticky lg:top-28">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-2xl">Filtros</h2>
+                <h2 className="font-display text-2xl flex items-center gap-2.5"><SlidersHorizontal size={20} className="text-foreground shrink-0" />Filtros</h2>
                 {hayFiltros && (
                   <button onClick={limpiar} className="text-[11px] uppercase tracking-[0.2em] text-accent hover:text-foreground transition-colors">
                     Limpiar
