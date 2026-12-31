@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { CatalogTabs } from "../components/CatalogTabs";
 import {
@@ -189,24 +189,56 @@ function Inmuebles() {
               </button>
               <div className="grid lg:grid-cols-12 gap-10">
                 <div className="lg:col-span-7">
-                  <div className="relative overflow-hidden aspect-[4/3]">
-                    <img
-                      src={selected.galeria ? selected.galeria[fotoIdx] : selected.img}
-                      alt={selected.name}
-                      width={1200}
-                      height={900}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  {selected.galeria && (
-                    <div className="mt-4 grid grid-cols-3 gap-4">
-                      {selected.galeria.map((g, gi) => (
-                        <button key={gi} onClick={() => setFotoIdx(gi)} className={`overflow-hidden aspect-[4/3] ${fotoIdx === gi ? "ring-2 ring-[var(--terracota)]" : "opacity-70 hover:opacity-100"} transition`}>
-                          <img src={g} alt={`${selected.name} foto ${gi + 1}`} loading="lazy" className="w-full h-full object-cover" />
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  {(() => {
+                    const fotos = selected.galeria && selected.galeria.length > 0 ? selected.galeria : [selected.img];
+                    const total = fotos.length;
+                    return (
+                      <div>
+                        <div className="relative overflow-hidden aspect-[4/3] group/slide">
+                          <img
+                            src={fotos[fotoIdx]}
+                            alt={selected.name}
+                            width={1200}
+                            height={900}
+                            className="w-full h-full object-cover"
+                          />
+                          {total > 1 && (
+                            <>
+                              <button
+                                onClick={() => setFotoIdx((fotoIdx - 1 + total) % total)}
+                                aria-label="Foto anterior"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-[var(--terracota)] transition-colors"
+                              >
+                                <ChevronLeft size={20} />
+                              </button>
+                              <button
+                                onClick={() => setFotoIdx((fotoIdx + 1) % total)}
+                                aria-label="Foto siguiente"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-[var(--terracota)] transition-colors"
+                              >
+                                <ChevronRight size={20} />
+                              </button>
+                              <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/55 text-white text-[11px] tracking-[0.15em]">
+                                {fotoIdx + 1} / {total}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                        {total > 1 && (
+                          <div className="mt-4 flex justify-center gap-2">
+                            {fotos.map((_, gi) => (
+                              <button
+                                key={gi}
+                                onClick={() => setFotoIdx(gi)}
+                                aria-label={`Ir a la foto ${gi + 1}`}
+                                className={`h-2 rounded-full transition-all ${fotoIdx === gi ? "w-8 bg-[var(--terracota)]" : "w-2 bg-foreground/30 hover:bg-foreground/60"}`}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
                 <div className="lg:col-span-5">
                   <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
