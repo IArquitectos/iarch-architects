@@ -251,7 +251,7 @@ function Inmuebles() {
           <Reveal>
             <span className="text-[11px] uppercase tracking-[0.3em] text-accent">— Inmuebles</span>
             <h1 className="font-display text-5xl md:text-7xl mt-8 leading-[1] text-balance max-w-4xl">
-              Casas y departamentos <em className="italic">en venta.</em>
+              Propiedades <em className="italic">en venta.</em>
             </h1>
           </Reveal>
         </div>
