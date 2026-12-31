@@ -10,6 +10,7 @@ import {
   fotoTerravista,
   fotoRancho,
   fotoAlmaterra,
+  fotoTerreno,
 } from "../data/inmuebles-fotos";
 
 export const Route = createFileRoute("/inmuebles")({
@@ -35,6 +36,7 @@ const properties = [
     detail: "Casa en condominio · 2 recámaras",
     price: "$540,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1590153",
+    tipo: "Casas",
   },
   {
     img: fotoTejeda,
@@ -43,6 +45,7 @@ const properties = [
     detail: "Casa dúplex · 2 recámaras",
     price: "$724,200 MXN",
     ficha: "https://tuficha.mx/inmueble/1742146",
+    tipo: "Casas",
   },
   {
     img: fotoCima,
@@ -51,6 +54,7 @@ const properties = [
     detail: "Casa en condominio · 2 recámaras",
     price: "$770,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1708889",
+    tipo: "Casas",
   },
   {
     img: fotoTerravista,
@@ -59,6 +63,7 @@ const properties = [
     detail: "Departamento · 2 recámaras",
     price: "$960,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1536028",
+    tipo: "Departamentos",
   },
   {
     img: fotoRancho,
@@ -67,6 +72,7 @@ const properties = [
     detail: "Casa dúplex · 2 recámaras",
     price: "$976,000 MXN",
     ficha: "https://tuhabi.mx/venta-apartamentos/65762561404/casa-duplex-venta---cuestpallin-43-1-45410-rancho-cruz-coyula-jal",
+    tipo: "Casas",
   },
   {
     img: fotoAlmaterra,
@@ -75,14 +81,29 @@ const properties = [
     detail: "Departamento · 2 recámaras",
     price: "$1,160,000 MXN",
     ficha: "https://tuficha.mx/inmueble/1713431",
+    tipo: "Departamentos",
+  },
+  {
+    img: fotoTerreno,
+    name: "Terreno Marcelino García Barragán",
+    loc: "Zapopan, Jalisco",
+    detail: "Terreno escriturado · 142.79 m²",
+    price: "$1,200,000 MXN",
+    ficha: "",
+    tipo: "Terrenos",
   },
 ];
 
-const categories = ["Todos", "Oportunidad"] as const;
+const categories = ["Todos", "Casas", "Departamentos", "Terrenos", "Oportunidad"] as const;
 
 function Inmuebles() {
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
-  const list = cat === "Todos" ? properties : [];
+  const list =
+    cat === "Todos"
+      ? properties
+      : cat === "Oportunidad"
+        ? []
+        : properties.filter((p) => p.tipo === cat);
 
   return (
     <>
@@ -145,14 +166,16 @@ function Inmuebles() {
                       <p className="text-sm text-muted-foreground mt-1">{p.detail}</p>
                       <p className="font-display text-2xl mt-4">{p.price}</p>
                       <div className="mt-5 flex flex-wrap gap-3">
-                        <a
-                          href={p.ficha}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-accent transition-colors duration-500"
-                        >
-                          Ver ficha <ArrowRight size={13} />
-                        </a>
+                        {p.ficha && (
+                          <a
+                            href={p.ficha}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-accent transition-colors duration-500"
+                          >
+                            Ver ficha <ArrowRight size={13} />
+                          </a>
+                        )}
                         <a
                           href={WHATSAPP}
                           target="_blank"
