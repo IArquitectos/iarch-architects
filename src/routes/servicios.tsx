@@ -46,17 +46,17 @@ function Servicios() {
         <div className="container-edit max-w-5xl border-t border-border/60">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 40}>
-              <article className="group border-b border-border/60 py-10 md:py-12 grid md:grid-cols-12 gap-6 md:gap-10 items-start hover:bg-[var(--lino)]/60 transition-colors duration-500 px-2 md:px-4">
+              <article className="group border-b border-border/60 py-10 md:py-12 grid md:grid-cols-12 gap-6 md:gap-10 items-start hover:bg-[var(--terracota)] transition-colors duration-500 px-2 md:px-4">
                 <div className="md:col-span-1 flex items-center gap-4">
-                  <span className="font-display italic text-muted-foreground text-sm">0{i+1}</span>
+                  <span className="font-display italic text-muted-foreground group-hover:text-[var(--lino)]/80 transition-colors duration-500 text-sm">0{i+1}</span>
                 </div>
                 <div className="md:col-span-1">
-                  <s.icon size={28} className="text-accent" strokeWidth={1.2} />
+                  <s.icon size={28} className="text-accent group-hover:text-[var(--lino)] transition-colors duration-500" strokeWidth={1.2} />
                 </div>
-                <h2 className="md:col-span-4 font-display text-2xl md:text-3xl leading-tight">{s.title}</h2>
-                <p className="md:col-span-5 text-muted-foreground leading-relaxed">{s.desc}</p>
+                <h2 className="md:col-span-4 font-display text-2xl md:text-3xl leading-tight group-hover:text-[var(--lino)] transition-colors duration-500">{s.title}</h2>
+                <p className="md:col-span-5 text-muted-foreground group-hover:text-[var(--lino)]/85 transition-colors duration-500 leading-relaxed">{s.desc}</p>
                 <div className="md:col-span-1 flex md:justify-end">
-                  <Link to="/contacto" aria-label={`Conocer más sobre ${s.title}`} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] link-underline">
+                  <Link to="/contacto" aria-label={`Conocer más sobre ${s.title}`} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] link-underline group-hover:text-[var(--lino)] transition-colors duration-500">
                     <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </Link>
                 </div>
