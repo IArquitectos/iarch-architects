@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import p1 from "../assets/project-1.jpg";
-import p4 from "../assets/project-4.jpg";
 import { Reveal } from "../components/Reveal";
 
 export const Route = createFileRoute("/proyectos")({
@@ -17,10 +15,7 @@ export const Route = createFileRoute("/proyectos")({
   component: Proyectos,
 });
 
-const projects = [
-  { img: p1, name: "Casa Tulum", loc: "Quintana Roo, MX", year: "2024", cat: "Residencial" },
-  { img: p4, name: "Casa Valle", loc: "Monterrey, MX", year: "2024", cat: "Residencial" },
-];
+const projects: { img: string; name: string; loc: string; year: string; cat: string }[] = [];
 
 const filters = ["Todos", "Residencial", "Comercial", "Interiorismo", "Internacional"] as const;
 
