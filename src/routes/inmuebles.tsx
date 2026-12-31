@@ -11,7 +11,9 @@ import {
   fotoRancho,
   fotoAlmaterra,
   fotoTerreno,
+  fotoTerrenoCalle,
   fotoTerrenoPorton,
+  fotoTerrenoRender,
   fotoTerrenoMapa,
 } from "../data/inmuebles-fotos";
 
@@ -128,7 +130,7 @@ const properties: Property[] = [
     ],
     descripcion:
       "Terreno escriturado en la colonia Marcelino García Barragán, Zapopan, sobre Calle Vicente Guerrero 1-A. Terreno plano y regular, con portón, en calle empedrada y zona habitada, cerca de Av. Juan Gil Preciado y Av. Base Aérea, en Tesistán.",
-    galeria: [fotoTerreno, fotoTerrenoPorton, fotoTerrenoMapa],
+    galeria: [fotoTerreno, fotoTerrenoCalle, fotoTerrenoPorton, fotoTerrenoRender, fotoTerrenoMapa],
   },
 ];
 
