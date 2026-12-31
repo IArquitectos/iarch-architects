@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Building2, PenTool, HardHat, ClipboardCheck, Sofa, Wrench, ArrowUpRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 
@@ -26,6 +26,7 @@ const services = [
 ];
 
 function Servicios() {
+  const navigate = useNavigate();
   return (
     <>
       <section className="pt-40 pb-20">
@@ -46,7 +47,7 @@ function Servicios() {
         <div className="container-edit max-w-5xl border-t border-border/60">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 40}>
-              <article className="group border-b border-border/60 py-10 md:py-12 grid md:grid-cols-12 gap-6 md:gap-10 items-start hover:bg-[var(--terracota)] transition-colors duration-500 px-2 md:px-4">
+              <article onClick={() => navigate({ to: s.to ?? "/contacto" })} className="group cursor-pointer border-b border-border/60 py-10 md:py-12 grid md:grid-cols-12 gap-6 md:gap-10 items-start hover:bg-[var(--terracota)] transition-colors duration-500 px-2 md:px-4">
                 <div className="md:col-span-1 flex items-center gap-4">
                   <span className="font-display italic text-muted-foreground group-hover:text-[var(--lino)]/80 transition-colors duration-500 text-sm">0{i+1}</span>
                 </div>
