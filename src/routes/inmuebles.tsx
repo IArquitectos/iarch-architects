@@ -268,12 +268,12 @@ function Inmuebles() {
                   </div>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <a
-                      href={WHATSAPP}
+                      href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${selected.name}, ${selected.loc}, ${selected.price}. ¿Me pueden dar información?`)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-foreground transition-colors duration-500"
                     >
-                      Me interesa <ArrowRight size={13} />
+                      Quiero esta casa <ArrowRight size={13} />
                     </a>
                     {selected.mapa && (
                       <a
@@ -326,23 +326,19 @@ function Inmuebles() {
                       <p className="text-sm text-muted-foreground mt-1">{p.detail}</p>
                       <p className="font-display text-2xl mt-4">{p.price}</p>
                       <div className="mt-5 flex flex-wrap gap-3">
-                        {p.ficha && (
-                          <a
-                            href={p.ficha}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-accent transition-colors duration-500"
-                          >
-                            Ver ficha <ArrowRight size={13} />
-                          </a>
-                        )}
+                        <button
+                          onClick={() => { setSelected(p); setFotoIdx(0); }}
+                          className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-accent transition-colors duration-500"
+                        >
+                          Ver ficha <ArrowRight size={13} />
+                        </button>
                         <a
-                          href={WHATSAPP}
+                          href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${p.name}, ${p.loc}, ${p.price}. ¿Me pueden dar información?`)}`}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-[var(--lino)] transition-colors duration-500"
                         >
-                          WhatsApp
+                          Quiero esta casa
                         </a>
                       </div>
                     </div>
