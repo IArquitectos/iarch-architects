@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "../components/Reveal";
-import { CatalogTabs } from "../components/CatalogTabs";
 
 export const Route = createFileRoute("/desarrollos")({
   head: () => ({
@@ -31,7 +30,11 @@ function Desarrollos() {
 
       <section className="pb-32">
         <div className="container-edit">
-          <CatalogTabs active="Desarrollos" />
+          <div className="flex flex-wrap gap-8 items-center border-b border-border/60 pb-6 mb-16">
+            <span className="text-[11px] uppercase tracking-[0.3em] px-4 py-2 bg-foreground text-[var(--lino)]">
+              Próximamente
+            </span>
+          </div>
         </div>
         <div className="container-edit">
           <Reveal>
