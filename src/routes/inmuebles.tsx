@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { Reveal } from "../components/Reveal";
-import { CatalogTabs } from "../components/CatalogTabs";
 import {
   fotoGalaxia,
   fotoTejeda,
@@ -254,9 +253,7 @@ function Inmuebles() {
 
       <section className="pb-24">
         <div className="container-edit">
-          <CatalogTabs active="Inmuebles" />
-
-          <div className="flex flex-wrap gap-2 mb-12">
+          <div className="flex flex-wrap gap-2 mb-12 border-b border-border/60 pb-6">
             {categories.map((c) => (
               <button
                 key={c}
