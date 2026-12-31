@@ -184,7 +184,7 @@ function Inmuebles() {
   const [fBanos, setFBanos] = useState<number[]>([]);
   const [fConst, setFConst] = useState<number[]>([]);
   const [fTerr, setFTerr] = useState<number[]>([]);
-  const [openSec, setOpenSec] = useState<string[]>(["Ubicación", "Precio", "Recámaras", "Baños", "Construcción", "Terreno"]);
+  const [openSec, setOpenSec] = useState<string[]>([]);
 
   const toggleIn = (arr: string[], v: string, set: (x: string[]) => void) =>
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
