@@ -244,9 +244,6 @@ function Inmuebles() {
             <h1 className="font-display text-5xl md:text-7xl mt-8 leading-[1] text-balance max-w-4xl">
               Casas y departamentos <em className="italic">en venta.</em>
             </h1>
-            <p className="mt-8 max-w-2xl text-muted-foreground text-lg">
-              Selección de inmuebles disponibles en la Zona Metropolitana de Guadalajara. Abre la ficha completa de cada uno o escríbenos por WhatsApp.
-            </p>
           </Reveal>
         </div>
       </section>
