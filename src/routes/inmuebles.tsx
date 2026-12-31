@@ -438,10 +438,10 @@ function Inmuebles() {
                       </h3>
                       <p className="text-sm text-muted-foreground mt-1">{p.detail}</p>
                       <p className="font-display text-2xl mt-4">{p.price}</p>
-                      <div className="mt-5 flex flex-wrap gap-3">
+                      <div className="mt-5 flex flex-nowrap gap-3">
                         <button
                           onClick={() => { setSelected(p); setFotoIdx(0); }}
-                          className="inline-flex items-center gap-2 px-5 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-accent transition-colors duration-500"
+                          className="inline-flex items-center gap-2 px-4 py-3 bg-foreground text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-accent transition-colors duration-500"
                         >
                           Ver ficha <ArrowRight size={13} />
                         </button>
@@ -449,7 +449,7 @@ function Inmuebles() {
                           href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${p.name}, ${p.loc}, ${p.price}. ¿Me pueden dar información?`)}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-[var(--lino)] transition-colors duration-500"
+                          className="inline-flex items-center gap-2 px-4 py-3 border border-foreground/30 text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-foreground hover:text-[var(--lino)] transition-colors duration-500"
                         >
                           Quiero esta casa
                         </a>
