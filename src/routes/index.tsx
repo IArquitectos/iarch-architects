@@ -3,9 +3,6 @@ import { ArrowRight, ArrowDown, Building2, PenTool, HardHat, ClipboardCheck, Sof
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, type CarouselApi } from "@/components/ui/carousel";
 import { useEffect, useState } from "react";
 import hero from "../assets/hero.jpg";
-import project1 from "../assets/project-1.jpg";
-import project2 from "../assets/project-2.jpg";
-import project5 from "../assets/project-5.jpg";
 import { Reveal } from "../components/Reveal";
 
 export const Route = createFileRoute("/")({
@@ -120,26 +117,12 @@ function Home() {
             </Reveal>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { img: project1, name: "Casa Tulum", loc: "Quintana Roo, MX", year: "2024" },
-              { img: project2, name: "Residencia Polanco", loc: "CDMX, MX", year: "2024" },
-              { img: project5, name: "Costa Mareia", loc: "Riviera Maya, MX", year: "2025" },
-            ].map((p, i) => (
-              <Reveal key={p.name} delay={i * 100}>
-                <Link to="/proyectos" className="group block">
-                  <div className="relative overflow-hidden aspect-[4/5]">
-                    <img src={p.img} alt={p.name} loading="lazy" width={1200} height={900} className="w-full h-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--negro)]/70 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-[var(--lino)]">
-                      <p className="text-[10px] uppercase tracking-[0.25em] text-[var(--lino)]/70">{p.loc} · {p.year}</p>
-                      <h3 className="font-display text-2xl mt-2">{p.name}</h3>
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal>
+            <div className="py-24 text-center">
+              <h3 className="font-display text-4xl md:text-5xl leading-tight">Próximamente</h3>
+              <p className="mt-4 text-muted-foreground text-lg">Estamos preparando esta sección.</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
