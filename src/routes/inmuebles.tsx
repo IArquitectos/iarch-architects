@@ -226,19 +226,19 @@ function Inmuebles() {
   );
 
   const iconos: Record<string, React.ReactNode> = {
-    Estado: <Map size={16} className="text-accent shrink-0" />,
-    Municipio: <Building2 size={16} className="text-accent shrink-0" />,
-    Precio: <Tag size={16} className="text-accent shrink-0" />,
-    Recámaras: <BedDouble size={16} className="text-accent shrink-0" />,
-    Baños: <Bath size={16} className="text-accent shrink-0" />,
-    Construcción: <Ruler size={16} className="text-accent shrink-0" />,
-    Terreno: <LandPlot size={16} className="text-accent shrink-0" />,
+    Estado: <Map size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Municipio: <Building2 size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Precio: <Tag size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Recámaras: <BedDouble size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Baños: <Bath size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Construcción: <Ruler size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Terreno: <LandPlot size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
   };
   const seccion = (titulo: string, contenido: React.ReactNode) => (
-    <div key={titulo} className="border-b border-border/60 py-4">
+    <div key={titulo} className="group border-b border-border/60 py-4 px-3 -mx-3 hover:bg-[var(--terracota)] transition-colors duration-500">
       <button onClick={() => toggleSec(titulo)} className="w-full flex items-center justify-between text-left">
-        <span className="flex items-center gap-2.5 text-sm font-medium tracking-wide">{iconos[titulo]}{titulo}</span>
-        <ChevronDown size={16} className={`text-muted-foreground transition-transform duration-300 ${openSec.includes(titulo) ? "rotate-180" : ""}`} />
+        <span className="flex items-center gap-2.5 text-sm font-medium tracking-wide group-hover:text-[var(--lino)] transition-colors duration-500">{iconos[titulo]}{titulo}</span>
+        <ChevronDown size={16} className={`text-muted-foreground group-hover:text-[var(--lino)] transition-all duration-300 ${openSec.includes(titulo) ? "rotate-180" : ""}`} />
       </button>
       {openSec.includes(titulo) && <div className="mt-3">{contenido}</div>}
     </div>
