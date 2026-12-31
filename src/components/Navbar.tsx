@@ -6,9 +6,9 @@ const links = [
   { to: "/", label: "Inicio" },
   { to: "/nosotros", label: "Nosotros" },
   { to: "/servicios", label: "Servicios" },
-  { to: "/proyectos", label: "Proyectos" },
   { to: "/desarrollos", label: "Desarrollos" },
-  { to: "/contacto", label: "Contacto" },
+  { to: "/inmuebles", label: "Inmuebles" },
+  { to: "/proyectos", label: "Proyectos" },
 ] as const;
 
 export function Navbar() {
