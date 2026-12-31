@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import p1 from "../assets/project-1.jpg";
-import p2 from "../assets/project-2.jpg";
-import p3 from "../assets/project-3.jpg";
 import p4 from "../assets/project-4.jpg";
-import p5 from "../assets/project-5.jpg";
-import p6 from "../assets/project-6.jpg";
 import { Reveal } from "../components/Reveal";
 
 export const Route = createFileRoute("/proyectos")({
@@ -23,11 +19,7 @@ export const Route = createFileRoute("/proyectos")({
 
 const projects = [
   { img: p1, name: "Casa Tulum", loc: "Quintana Roo, MX", year: "2024", cat: "Residencial" },
-  { img: p2, name: "Loft Roma Norte", loc: "CDMX, MX", year: "2024", cat: "Interiorismo" },
-  { img: p3, name: "Edificio Polanco", loc: "CDMX, MX", year: "2023", cat: "Comercial" },
   { img: p4, name: "Casa Valle", loc: "Monterrey, MX", year: "2024", cat: "Residencial" },
-  { img: p5, name: "Costa Mareia", loc: "Riviera Maya, MX", year: "2025", cat: "Internacional" },
-  { img: p6, name: "Studio Hidalgo", loc: "Puebla, MX", year: "2023", cat: "Interiorismo" },
 ];
 
 const filters = ["Todos", "Residencial", "Comercial", "Interiorismo", "Internacional"] as const;
@@ -65,6 +57,12 @@ function Proyectos() {
             ))}
           </div>
 
+          {list.length === 0 ? (
+            <div className="py-24 text-center">
+              <h2 className="font-display text-4xl md:text-5xl leading-tight">Próximamente</h2>
+              <p className="mt-4 text-muted-foreground text-lg">Estamos preparando esta sección.</p>
+            </div>
+          ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {list.map((p, i) => (
               <Reveal key={p.name} delay={i * 60}>
@@ -87,6 +85,7 @@ function Proyectos() {
               </Reveal>
             ))}
           </div>
+          )}
         </div>
       </section>
     </>
