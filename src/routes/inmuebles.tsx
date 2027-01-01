@@ -1754,6 +1754,7 @@ const terrenoRangos = [
 
 function Inmuebles() {
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
+  const [filtrosMovil, setFiltrosMovil] = useState(false);
   const [selected, setSelected] = useState<(typeof properties)[number] | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
   const [fEstado, setFEstado] = useState<string[]>([]);
@@ -1840,12 +1841,12 @@ function Inmuebles() {
 
       <section className="pb-24">
         <div className="container-edit">
-          <div className="flex flex-wrap gap-2 mb-12 border-b border-border/60 pb-6">
+          <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
             {categories.map((c) => (
               <button
                 key={c}
                 onClick={() => { setCat(c); setSelected(null); }}
-                className={`px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
+                className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
                   cat === c ? "bg-foreground text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
                 }`}
               >
@@ -1990,8 +1991,11 @@ function Inmuebles() {
             </p>
           )}
 
+          <button onClick={() => setFiltrosMovil(!filtrosMovil)} className="lg:hidden mb-6 inline-flex items-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
+            <SlidersHorizontal size={14} /> Filtros <ChevronDown size={14} className={`transition-transform duration-300 ${filtrosMovil ? "rotate-180" : ""}`} />
+          </button>
           <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
-            <aside className="lg:sticky lg:top-28">
+            <aside className={`${filtrosMovil ? "block" : "hidden"} lg:block lg:sticky lg:top-28`}>
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-2xl flex items-center gap-2.5"><SlidersHorizontal size={20} className="text-foreground shrink-0" />Filtros</h2>
                 {hayFiltros && (
@@ -2026,7 +2030,7 @@ function Inmuebles() {
               </div>
             )
           ) : (
-            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
               {list.map((p, i) => (
                 <Reveal key={p.ficha} delay={i * 60}>
                   <article className="group">
@@ -2036,22 +2040,22 @@ function Inmuebles() {
                     >
                       <img src={p.img} alt={p.name} loading="lazy" width={900} height={675} className="w-full h-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                     </div>
-                    <div className="mt-5">
-                      <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                    <div className="mt-3 md:mt-5">
+                      <p className="flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-[0.2em] text-muted-foreground">
                         <MapPin size={12} /> {p.loc}
                       </p>
                       <h3
-                        className="font-display text-2xl mt-2 cursor-pointer hover:text-accent transition-colors"
+                        className="font-display text-base leading-tight md:text-2xl mt-2 cursor-pointer hover:text-accent transition-colors"
                         onClick={() => { setSelected(p); setFotoIdx(0); }}
                       >
                         {p.name}
                       </h3>
-                      <p className="text-sm text-muted-foreground mt-1">{p.detail}</p>
-                      <p className="font-display text-2xl mt-4">{p.price}</p>
-                      <div className="mt-5 flex flex-nowrap gap-3">
+                      <p className="text-xs md:text-sm text-muted-foreground mt-1">{p.detail}</p>
+                      <p className="font-display text-lg md:text-2xl mt-2 md:mt-4">{p.price}</p>
+                      <div className="mt-3 md:mt-5 flex flex-nowrap gap-3">
                         <button
                           onClick={() => { setSelected(p); setFotoIdx(0); }}
-                          className="inline-flex items-center gap-2 px-4 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--lino)] hover:text-[var(--negro)] transition-colors duration-500"
+                          className="inline-flex items-center justify-center gap-2 px-3 md:px-4 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--lino)] hover:text-[var(--negro)] transition-colors duration-500 w-full md:w-auto"
                         >
                           Ver ficha <ArrowRight size={13} />
                         </button>
@@ -2059,7 +2063,7 @@ function Inmuebles() {
                           href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${p.name}, ${p.loc}, ${p.price}. ¿Me pueden dar información?`)}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-3 border border-foreground/30 text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors duration-500"
+                          className="hidden md:inline-flex items-center gap-2 px-4 py-3 border border-foreground/30 text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors duration-500"
                         >
                           Quiero esta casa
                         </a>
