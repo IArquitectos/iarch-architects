@@ -44,10 +44,7 @@ function Nosotros() {
           </Reveal>
           <div className="lg:col-span-5 lg:pt-20 space-y-8 text-muted-foreground leading-relaxed">
             <Reveal delay={100}>
-              <p className="text-lg">Nacimos en 1992 con una convicción clara: la Arquitectura no es solo construir un espacio a través de formas, figuras o estilos, sino la representación física de tu propia identidad y la de la familia que lo habita. Lo que comenzó como un despacho boutique en Zapopan, Jalisco evolucionó hasta convertirse en un grupo inmobiliario integral.</p>
-            </Reveal>
-            <Reveal delay={200}>
-              <p>Hoy, IArquitectos es la única firma mexicana que une desarrollo, diseño, construcción, interiorismo y operación bajo una sola marca, una sola visión estética, y una sola promesa.</p>
+              <p className="text-lg">Nacimos en 1992 con una convicción clara: la Arquitectura va más allá de construir un espacio a través de Formas, Figuras o Estilos, sino entender que es la representación física de tu propia identidad y la de la familia que lo habita. Lo que comenzó como un despacho boutique en Zapopan, Jalisco evolucionó hasta convertirse en un grupo inmobiliario integral.</p>
             </Reveal>
           </div>
         </div>
