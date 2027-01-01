@@ -91,7 +91,7 @@ function Home() {
             <div className="lg:col-span-6 lg:col-start-7 flex items-end">
               <Reveal delay={150}>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  El ritmo contemporáneo demanda cambios, crecimiento y retos de aceleración constantes. Ser tu aliado estratégico no solo te garantiza mejor calidad de vida, sino entender que para obtener los resultados que nosotros tenemos, no tendrás que pasar por la brecha que nosotros recorrimos.
+                  El ritmo contemporáneo demanda cambios, crecimiento y retos de aceleración constantes. Ser tu aliado estratégico no solo te garantiza mejor calidad de vida, sino entender que para obtener los resultados que nosotros brindamos, no tendrás que pasar por la brecha que nosotros recorrimos.
                 </p>
               </Reveal>
             </div>
