@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, LandPlot, Map, MapPin, Ruler, SlidersHorizontal, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, LandPlot, List, Map, MapPin, Ruler, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
+import { MapaInmuebles } from "../components/MapaInmuebles";
 import {
   fotoGalaxia,
   fotoTejeda,
@@ -132,6 +133,9 @@ type Property = {
   precioNum: number;
   credito?: string;
   gastosNum?: number;
+  lat?: number;
+  lng?: number;
+  comision?: number;
   estado: string;
   municipio: string;
   recamaras?: number;
@@ -156,7 +160,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
     descripcion: "Casa dúplex en Galaxia Bonito Jalisco, El Salto. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 540000, gastosNum: 576000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
+    precioNum: 540000, gastosNum: 576000, lat: 20.5023889, lng: -103.1965556, comision: 4.5, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
     img: valleTejedaFotos[0],
@@ -172,7 +176,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "45 m²"], ["Terreno", "59.40 m²"]],
     descripcion: "Casa dúplex en Valle de Tejeda, Tlajomulco de Zúñiga.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 724200, gastosNum: 772000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4, estac: 1,
+    precioNum: 724200, gastosNum: 772000, lat: 20.497521, lng: -103.37608, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4, estac: 1,
   },
   {
     img: cimaSolFotos[0],
@@ -188,7 +192,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "47 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Cima del Sol II, Tlajomulco de Zúñiga.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 770000, gastosNum: 821000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85, estac: 1,
+    precioNum: 770000, gastosNum: 821000, lat: 20.4769722, lng: -103.4188889, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85, estac: 1,
   },
   {
     img: terravistaFotos[0],
@@ -204,7 +208,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Terravista, zona Tesistán, Zapopan.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 960000, gastosNum: 1023000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 0,
+    precioNum: 960000, gastosNum: 1023000, lat: 20.7806111, lng: -103.476, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 0,
   },
   {
     img: ranchoCruzFotos[0],
@@ -220,7 +224,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"]],
     descripcion: "Casa dúplex en Rancho de la Cruz, Tonalá.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 976000, gastosNum: 1040000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, estac: 1,
+    precioNum: 976000, gastosNum: 1040000, lat: 20.645758, lng: -103.226451, comision: 2, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, estac: 1,
   },
   {
     img: almaterraFotos[0],
@@ -236,7 +240,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Almaterra, Zapopan.",
     credito: "Recursos propios, Bancario",
-    precioNum: 1160000, gastosNum: 1236000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
+    precioNum: 1160000, gastosNum: 1236000, lat: 20.7826757, lng: -103.4769745, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: fotoTerreno,
@@ -275,7 +279,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "46 m²"], ["Terreno", "46 m²"]],
     descripcion: "Casa unifamiliar en Los Ruiseñores, Zapopan. Fotos en actualización.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 734400, gastosNum: 783000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
+    precioNum: 734400, gastosNum: 783000, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
   },
   {
     img: logoLlave,
@@ -291,7 +295,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "44 m²"], ["Terreno", "71 m²"]],
     descripcion: "Casa unifamiliar en Villa Fontana, Tlajomulco de Zúñiga. Fotos en actualización.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 734400, gastosNum: 783000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 71, estac: 1,
+    precioNum: 734400, gastosNum: 783000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 71, estac: 1,
   },
   {
     img: estadioFotos[0],
@@ -307,7 +311,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "53 m²"], ["Terreno", "53 m²"]],
     descripcion: "Departamento en Infonavit Estadio, Guadalajara, en cuarto piso.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 1380000, gastosNum: 1470000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 2, banos: 1, construccion: 53, terrenoM2: 53, estac: 1,
+    precioNum: 1380000, gastosNum: 1470000, lat: 20.714689, lng: -103.317249, comision: 2, estado: "Jalisco", municipio: "Guadalajara", recamaras: 2, banos: 1, construccion: 53, terrenoM2: 53, estac: 1,
   },
   {
     img: realValleFotos[0],
@@ -323,7 +327,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "89 m²"], ["Terreno", "74 m²"]],
     descripcion: "Casa dúplex en Real del Valle, Tlajomulco de Zúñiga. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 1550000, gastosNum: 1651000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 2, construccion: 89, terrenoM2: 74, estac: 1,
+    precioNum: 1550000, gastosNum: 1651000, lat: 20.5546389, lng: -103.3676111, comision: 4.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 2, construccion: 89, terrenoM2: 74, estac: 1,
   },
   {
     img: casaBlancaFotos[0],
@@ -339,7 +343,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "95 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa dúplex en Real Casa Blanca, Zapopan. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 1871130, gastosNum: 1993000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 95, terrenoM2: 85, estac: 2,
+    precioNum: 1871130, gastosNum: 1993000, lat: 20.7838611, lng: -103.47175, comision: 4.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 95, terrenoM2: 85, estac: 2,
   },
   {
     img: colinasRoblesFotos[0],
@@ -355,7 +359,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "82 m²"], ["Terreno", "80 m²"]],
     descripcion: "Casa en condominio en Colinas de Los Robles, Zapopan. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 2530000, gastosNum: 2695000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 82, terrenoM2: 80, estac: 1,
+    precioNum: 2530000, gastosNum: 2695000, lat: 20.7670556, lng: -103.4201667, comision: 4.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 82, terrenoM2: 80, estac: 1,
   },
   {
     img: atlasFotos[0],
@@ -370,7 +374,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "4"], ["Baños", "3"], ["Cochera", "1"], ["Construcción", "211 m²"], ["Terreno", "108 m²"]],
     descripcion: "Casa unifamiliar de tres niveles en Atlas, Guadalajara. Lista para habitar.",
-    precioNum: 3990000, gastosNum: 4250000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 4, banos: 3, construccion: 211, terrenoM2: 108, estac: 1,
+    precioNum: 3990000, gastosNum: 4250000, lat: 20.6462161, lng: -103.3314233, comision: 2, estado: "Jalisco", municipio: "Guadalajara", recamaras: 4, banos: 3, construccion: 211, terrenoM2: 108, estac: 1,
   },
   {
     img: GALERIA_ALTATERRA[0],
@@ -386,7 +390,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "2"], ["Construcción", "77 m²"], ["Terreno", "73 m²"]],
     descripcion: "Casa unifamiliar de dos pisos en Altaterra, Zapopan. Acepta Infonavit, crédito bancario, Fovissste, Cofinavit y recursos propios. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Fovissste, Cofinavit",
-    precioNum: 2390000, gastosNum: 2546000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 77, terrenoM2: 73, estac: 2,
+    precioNum: 2390000, gastosNum: 2546000, lat: 20.7783889, lng: -103.4243611, comision: 3, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 77, terrenoM2: 73, estac: 2,
   },
   {
     img: GALERIA_PUERTA_DEL_LLANO[0],
@@ -402,7 +406,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "96 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Puerta del Llano, Zapopan. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 2378857, gastosNum: 2534000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 96, terrenoM2: 85, estac: 2,
+    precioNum: 2378857, gastosNum: 2534000, lat: 20.7860833, lng: -103.4558889, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 96, terrenoM2: 85, estac: 2,
   },
   {
     img: GALERIA_RINCONADAS[0],
@@ -418,7 +422,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "92 m²"], ["Terreno", "66 m²"]],
     descripcion: "Casa en condominio de tres pisos en Rinconadas de Zapopan. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 2365000, gastosNum: 2519000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 92, terrenoM2: 66, estac: 1,
+    precioNum: 2365000, gastosNum: 2519000, lat: 20.7609772, lng: -103.4453896, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 92, terrenoM2: 66, estac: 1,
   },
   {
     img: GALERIA_PARQUES_DEL_BOSQUE[0],
@@ -434,7 +438,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "103 m²"], ["Terreno", "113 m²"]],
     descripcion: "Casa en condominio en Parques del Bosque, Tlaquepaque. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 2940000, gastosNum: 3132000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 3, construccion: 103, terrenoM2: 113, estac: 2,
+    precioNum: 2940000, gastosNum: 3132000, lat: 20.5955833, lng: -103.4135833, comision: 3.5, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 3, construccion: 103, terrenoM2: 113, estac: 2,
   },
   {
     img: GALERIA_ALMATERRA_PP[0],
@@ -450,7 +454,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Piso", "1"]],
     descripcion: "Departamento en primer piso en Almaterra Residencial, Zapopan. Listo para habitar.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 1062000, gastosNum: 1132000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
+    precioNum: 1062000, gastosNum: 1132000, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
   },
   {
     img: GALERIA_VALLE_DEL_SUR[0],
@@ -466,7 +470,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "2"], ["Construcción", "142.5 m²"], ["Terreno", "103.8 m²"]],
     descripcion: "Casa unifamiliar en Residencial Valle del Sur, Tlaquepaque. Lista para habitar.",
     credito: "Recursos propios, Bancario, Cofinavit",
-    precioNum: 3590000, gastosNum: 3824000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 2, construccion: 142.5, terrenoM2: 103.8, estac: 2,
+    precioNum: 3590000, gastosNum: 3824000, lat: 20.5964093, lng: -103.4055981, comision: 1.5, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 2, construccion: 142.5, terrenoM2: 103.8, estac: 2,
   },
   {
     img: GALERIA_TERRALZA[0],
@@ -481,7 +485,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "60 m²"]],
     descripcion: "Departamento en el desarrollo Terralza, en Tesistán, Zapopan. Desarrollo nuevo; las imágenes son ilustrativas del desarrollo.",
-    precioNum: 810000, gastosNum: 863000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 60, estac: 1,
+    precioNum: 810000, gastosNum: 863000, lat: 20.8069125, lng: -103.487772, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 60, estac: 1,
   },
   {
     img: GALERIA_BALCONES[0],
@@ -497,7 +501,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "2"], ["Cajón de estacionamiento", "1"], ["Construcción", "68 m²"]],
     descripcion: "Departamento en Balcones de Santa María, Tlaquepaque, en torre con alberca. Listo para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 2500000, gastosNum: 2663000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 2, banos: 2, construccion: 68, estac: 1,
+    precioNum: 2500000, gastosNum: 2663000, lat: 20.6119167, lng: -103.3948611, comision: 3.5, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 2, banos: 2, construccion: 68, estac: 1,
   },
   {
     img: GALERIA_MEZCALES[0],
@@ -528,7 +532,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "90 m²"], ["Terreno", "90 m²"]],
     descripcion: "Casa unifamiliar en Hacienda Santa Fe, Tlajomulco. Lista para habitar.",
     credito: "Recursos propios, Infonavit",
-    precioNum: 1050000, gastosNum: 1119000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 90, terrenoM2: 90, estac: 1,
+    precioNum: 1050000, gastosNum: 1119000, lat: 20.5121749, lng: -103.3836867, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 90, terrenoM2: 90, estac: 1,
   },
   {
     img: GALERIA_COLINAS_TONALA[0],
@@ -544,7 +548,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "2"], ["Construcción", "76 m²"], ["Terreno", "80 m²"]],
     descripcion: "Casa unifamiliar en Colinas de Tonalá. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 1790000, gastosNum: 1907000, estado: "Jalisco", municipio: "Tonalá", recamaras: 3, banos: 2, construccion: 76, terrenoM2: 80, estac: 2,
+    precioNum: 1790000, gastosNum: 1907000, lat: 20.6143611, lng: -103.2083333, comision: 2.5, estado: "Jalisco", municipio: "Tonalá", recamaras: 3, banos: 2, construccion: 76, terrenoM2: 80, estac: 2,
   },
   {
     img: GALERIA_MIRADOR_OLIVA[0],
@@ -559,7 +563,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "1"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "40 m²"]],
     descripcion: "Departamento en Mirador del Bosque, por Carr. a Colotlán, Zapopan. Entrega en 90 días.",
-    precioNum: 1038000, gastosNum: 1106000, estado: "Jalisco", municipio: "Zapopan", recamaras: 1, banos: 1, construccion: 40, estac: 1,
+    precioNum: 1038000, gastosNum: 1106000, lat: 20.8577609, lng: -103.4517541, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 1, banos: 1, construccion: 40, estac: 1,
   },
   {
     img: GALERIA_MIRADOR_NARDO[0],
@@ -574,7 +578,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"]],
     descripcion: "Departamento en Mirador del Bosque, por Carr. a Colotlán, Zapopan. Listo para habitar.",
-    precioNum: 1012000, gastosNum: 1078000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, estac: 1,
+    precioNum: 1012000, gastosNum: 1078000, lat: 20.8577609, lng: -103.4517541, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, estac: 1,
   },
   {
     img: GALERIA_CHULAVISTA[0],
@@ -590,7 +594,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "47 m²"], ["Terreno", "90 m²"]],
     descripcion: "Casa unifamiliar en Chulavista, Tlajomulco, libre de gravamen. Lista para habitar.",
     credito: "Infonavit, Cofinavit, Bancario, IPEJAL, Recursos Propios",
-    precioNum: 1028661, gastosNum: 1096000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 90, estac: 1,
+    precioNum: 1028661, gastosNum: 1096000, lat: 20.5052948, lng: -103.3619791, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 90, estac: 1,
   },
   {
     img: GALERIA_HACIENDA_SANTA_FE_COFRADIA[0],
@@ -606,7 +610,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "2"], ["Construcción", "79 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Hacienda Santa Fe, Tlajomulco, remodelada y con balcón. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 1627534, gastosNum: 1734000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 3, banos: 2, construccion: 79, terrenoM2: 85, estac: 2,
+    precioNum: 1627534, gastosNum: 1734000, lat: 20.5275, lng: -103.3674722, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 3, banos: 2, construccion: 79, terrenoM2: 85, estac: 2,
   },
   {
     img: GALERIA_VALLE_ENCINOS[0],
@@ -622,7 +626,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "50 m²"], ["Terreno", "50 m²"]],
     descripcion: "Casa en condominio en Valle de los Encinos, Tlajomulco, remodelada. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 830000, gastosNum: 884000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
+    precioNum: 830000, gastosNum: 884000, lat: 20.4815278, lng: -103.39475, comision: 3, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
   },
   {
     img: GALERIA_PEDREGAL_SANTA_MARTA[0],
@@ -638,7 +642,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "54 m²"], ["Terreno", "92 m²"]],
     descripcion: "Casa unifamiliar en Pedregal de Santa Marta, Tonalá. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 1172000, gastosNum: 1249000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, banos: 1, construccion: 54, terrenoM2: 92, estac: 1,
+    precioNum: 1172000, gastosNum: 1249000, lat: 20.605821, lng: -103.174287, comision: 2, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, banos: 1, construccion: 54, terrenoM2: 92, estac: 1,
   },
   {
     img: GALERIA_PUERTA_SERENA[0],
@@ -654,7 +658,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1.5"], ["Cochera", "1"], ["Construcción", "76 m²"], ["Terreno", "66 m²"]],
     descripcion: "Casa en condominio en Puerta Serena, Zapopan, con llaves en mano. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Fovissste, Cofinavit",
-    precioNum: 1868640, gastosNum: 1991000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 76, terrenoM2: 66, estac: 1,
+    precioNum: 1868640, gastosNum: 1991000, lat: 20.7759722, lng: -103.43225, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 76, terrenoM2: 66, estac: 1,
   },
   {
     img: GALERIA_LA_PROVIDENCIA[0],
@@ -670,7 +674,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "64 m²"], ["Terreno", "52 m²"]],
     descripcion: "Casa unifamiliar en La Providencia, Cuautitlán. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 1009800, gastosNum: 1091000, estado: "Estado de México", municipio: "Cuautitlán", recamaras: 2, banos: 1, construccion: 64, terrenoM2: 52, estac: 1,
+    precioNum: 1009800, gastosNum: 1091000, lat: 19.7613611, lng: -99.1479167, comision: 2, estado: "Estado de México", municipio: "Cuautitlán", recamaras: 2, banos: 1, construccion: 64, terrenoM2: 52, estac: 1,
   },
   {
     img: GALERIA_ALBEREDA[0],
@@ -686,7 +690,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "42 m²"]],
     descripcion: "Departamento en Albereda Residencial, Tlajomulco, piso 3. Listo para habitar.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 710000, gastosNum: 757000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, estac: 1,
+    precioNum: 710000, gastosNum: 757000, lat: 20.4847222, lng: -103.24725, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, estac: 1,
   },
   {
     img: GALERIA_VISTAS_PEDREGAL[0],
@@ -702,7 +706,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "45 m²"], ["Terreno", "60 m²"]],
     descripcion: "Casa dúplex en Vistas del Pedregal, Tonalá. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 758000, gastosNum: 808000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 60, estac: 1,
+    precioNum: 758000, gastosNum: 808000, lat: 20.5988889, lng: -103.1691389, comision: 2, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 60, estac: 1,
   },
   {
     img: GALERIA_LOS_CANTAROS[0],
@@ -718,7 +722,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "50 m²"], ["Terreno", "50 m²"]],
     descripcion: "Casa dúplex en Los Cántaros, Tlajomulco, planta alta. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 675000, gastosNum: 719000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
+    precioNum: 675000, gastosNum: 719000, lat: 20.51425, lng: -103.3388056, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
   },
   {
     img: GALERIA_LOMAS_DEL_SUR[0],
@@ -734,7 +738,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "1"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "35 m²"], ["Terreno", "70 m²"]],
     descripcion: "Casa unifamiliar en Lomas del Sur, Tlajomulco. Lista para habitar.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 690000, gastosNum: 735000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 35, terrenoM2: 70, estac: 1,
+    precioNum: 690000, gastosNum: 735000, lat: 20.4837778, lng: -103.4083611, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 35, terrenoM2: 70, estac: 1,
   },
   {
     img: GALERIA_LAS_LILAS[0],
@@ -750,7 +754,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "45.85 m²"]],
     descripcion: "Departamento en planta alta en Las Lilas, El Salto. Se acepta crédito bancario y recursos propios.",
     credito: "Recursos propios, Bancario",
-    precioNum: 535000, gastosNum: 570000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
+    precioNum: 535000, gastosNum: 570000, lat: 20.5014313, lng: -103.196301, comision: 1.5, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
     img: logoLlave,
@@ -766,7 +770,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "45 m²"], ["Terreno", "45 m²"]],
     descripcion: "Departamento en Los Cántaros, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 571200, gastosNum: 609000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
+    precioNum: 571200, gastosNum: 609000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
   },
   {
     img: GALERIA_LOS_CANTAROS_PINTORES[0],
@@ -782,7 +786,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "45 m²"], ["Terreno", "45 m²"]],
     descripcion: "Departamento remodelado en Los Cántaros, Tlajomulco, con balcón. Se acepta Infonavit, crédito bancario, Cofinavit y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 576000, gastosNum: 614000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
+    precioNum: 576000, gastosNum: 614000, lat: 20.5046757, lng: -103.3355485, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
   },
   {
     img: GALERIA_QUINTAS_DEL_VALLE[0],
@@ -798,7 +802,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "43 m²"], ["Terreno", "43 m²"]],
     descripcion: "Departamento en Quintas del Valle, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 596700, gastosNum: 636000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 43, terrenoM2: 43, estac: 1,
+    precioNum: 596700, gastosNum: 636000, lat: 20.5388889, lng: -103.3251389, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 43, terrenoM2: 43, estac: 1,
   },
   {
     img: GALERIA_ARVENTO[0],
@@ -814,7 +818,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Terreno", "48 m²"]],
     descripcion: "Departamento en Arvento, Tlajomulco, en primer piso. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 605000, gastosNum: 645000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
+    precioNum: 605000, gastosNum: 645000, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
   },
   {
     img: GALERIA_VALLE_DE_TEHUACAN[0],
@@ -830,7 +834,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "45 m²"], ["Terreno", "45 m²"]],
     descripcion: "Departamento en Hacienda Santa Fe, Tlajomulco, con balcón. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 615000, gastosNum: 655000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
+    precioNum: 615000, gastosNum: 655000, lat: 20.5037778, lng: -103.3711944, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
   },
   {
     img: GALERIA_CANADAS_DEL_BOSQUE[0],
@@ -846,7 +850,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "47 m²"], ["Terreno", "47 m²"]],
     descripcion: "Departamento en Cañadas del Bosque, Tlajomulco. Se acepta Infonavit, crédito bancario, Cofinavit y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 615000, gastosNum: 655000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 47, estac: 1,
+    precioNum: 615000, gastosNum: 655000, lat: 20.4973333, lng: -103.3428056, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 47, estac: 1,
   },
   {
     img: logoLlave,
@@ -862,7 +866,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "46 m²"], ["Terreno", "47 m²"]],
     descripcion: "Departamento en Valle de los Encinos, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 617100, gastosNum: 658000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 47, estac: 1,
+    precioNum: 617100, gastosNum: 658000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 47, estac: 1,
   },
   {
     img: GALERIA_HACIENDA_LOS_FRESNOS[0],
@@ -878,7 +882,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "43 m²"], ["Terreno", "46 m²"]],
     descripcion: "Casa dúplex en Hacienda Los Fresnos, Tlajomulco. Se acepta crédito bancario y recursos propios.",
     credito: "Bancario, Recursos propios",
-    precioNum: 640000, gastosNum: 682000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 43, terrenoM2: 46, estac: 1,
+    precioNum: 640000, gastosNum: 682000, lat: 20.5146389, lng: -103.3940278, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 43, terrenoM2: 46, estac: 1,
   },
   {
     img: logoLlave,
@@ -894,7 +898,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "44 m²"]],
     descripcion: "Departamento en Villa Fontana Aqua, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recurso propio, Infonavit, Bancario",
-    precioNum: 652800, gastosNum: 696000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
+    precioNum: 652800, gastosNum: 696000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
   },
   {
     img: GALERIA_VALLE_DE_LA_HUASTECA[0],
@@ -910,7 +914,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "48 m²"]],
     descripcion: "Departamento en Valle de Tejeda, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 660000, gastosNum: 703000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 48, estac: 1,
+    precioNum: 660000, gastosNum: 703000, lat: 20.5097778, lng: -103.3750556, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 48, estac: 1,
   },
   {
     img: GALERIA_VILLA_LIVERPOOL[0],
@@ -926,7 +930,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "42 m²"], ["Terreno", "45.5 m²"]],
     descripcion: "Departamento remodelado en Villa Fontana, Tlajomulco. Se acepta Infonavit, crédito bancario, Cofinavit y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 660000, gastosNum: 703000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, terrenoM2: 45.5, estac: 1,
+    precioNum: 660000, gastosNum: 703000, lat: 20.5056667, lng: -103.3371667, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, terrenoM2: 45.5, estac: 1,
   },
   {
     img: GALERIA_CIMA_SAN_MIGUEL[0],
@@ -942,7 +946,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "46 m²"]],
     descripcion: "Departamento remodelado en Cima San Miguel, El Salto. Se acepta Infonavit, crédito bancario y Cofinavit.",
     credito: "Infonavit, Bancario, Cofinavit",
-    precioNum: 660000, gastosNum: 703000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
+    precioNum: 660000, gastosNum: 703000, lat: 20.521878, lng: -103.2273212, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
     img: logoLlave,
@@ -958,7 +962,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "41 m²"], ["Terreno", "41 m²"]],
     descripcion: "Departamento en Hacienda Santa Fe, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 663480, gastosNum: 707000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 41, terrenoM2: 41, estac: 1,
+    precioNum: 663480, gastosNum: 707000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 41, terrenoM2: 41, estac: 1,
   },
   {
     img: GALERIA_LAS_MORAS[0],
@@ -974,7 +978,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "42 m²"], ["Terreno", "42 m²"]],
     descripcion: "Departamento en Las Moras, Tlajomulco. Se acepta crédito bancario y recursos propios.",
     credito: "Recursos propios, Bancario",
-    precioNum: 669900, gastosNum: 714000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, terrenoM2: 42, estac: 1,
+    precioNum: 669900, gastosNum: 714000, lat: 20.5074927, lng: -103.3434242, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, terrenoM2: 42, estac: 1,
   },
   {
     img: GALERIA_VILLA_FONTANA_AQUA_LEGANES[0],
@@ -990,7 +994,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"]],
     descripcion: "Departamento en Villa Fontana Aqua, Tlajomulco. Se acepta crédito bancario y recursos propios.",
     credito: "Recursos propios, Bancario",
-    precioNum: 670000, gastosNum: 714000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, estac: 1,
+    precioNum: 670000, gastosNum: 714000, lat: 20.4953385, lng: -103.3454426, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, estac: 1,
   },
   {
     img: GALERIA_VALLE_DEL_NOGAL[0],
@@ -1006,7 +1010,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "46 m²"], ["Terreno", "46 m²"]],
     descripcion: "Departamento en Valle de los Encinos, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 685000, gastosNum: 730000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
+    precioNum: 685000, gastosNum: 730000, lat: 20.4845711, lng: -103.3927305, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
   },
   {
     img: logoLlave,
@@ -1022,7 +1026,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "44 m²"]],
     descripcion: "Departamento en Villa Fontana Aqua, Tlajomulco, con balcón. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 693600, gastosNum: 739000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
+    precioNum: 693600, gastosNum: 739000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
   },
   {
     img: logoLlave,
@@ -1038,7 +1042,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"]],
     descripcion: "Departamento en Arvento, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 700000, gastosNum: 746000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, estac: 1,
+    precioNum: 700000, gastosNum: 746000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: logoLlave,
@@ -1054,7 +1058,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "50 m²"], ["Terreno", "50 m²"]],
     descripcion: "Departamento en Paseo la Albereda, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 708900, gastosNum: 755000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
+    precioNum: 708900, gastosNum: 755000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
   },
   {
     img: GALERIA_VILLA_DE_BURDEOS[0],
@@ -1070,7 +1074,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "44 m²"]],
     descripcion: "Departamento en Cañadas del Bosque, Tlajomulco, con balcón. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 719100, gastosNum: 766000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
+    precioNum: 719100, gastosNum: 766000, lat: 20.4950043, lng: -103.3408871, comision: 2.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
   },
   {
     img: GALERIA_CANADAS_DEL_BOSQUE_849[0],
@@ -1086,7 +1090,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "57 m²"], ["Terreno", "57 m²"]],
     descripcion: "Departamento en Cañadas del Bosque, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 720000, gastosNum: 767000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 57, terrenoM2: 57, estac: 1,
+    precioNum: 720000, gastosNum: 767000, lat: 20.4966935, lng: -103.3402966, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 57, terrenoM2: 57, estac: 1,
   },
   {
     img: GALERIA_SAN_JOSE_DEL_CASTILLO[0],
@@ -1102,7 +1106,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Terreno", "50 m²"]],
     descripcion: "Departamento en San José del Castillo, El Salto, con balcón. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 729000, gastosNum: 777000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 50, estac: 1,
+    precioNum: 729000, gastosNum: 777000, lat: 20.5145543, lng: -103.2288025, comision: 2, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 50, estac: 1,
   },
   {
     img: logoLlave,
@@ -1118,7 +1122,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "55 m²"]],
     descripcion: "Departamento en Sierra Izaña, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 739500, gastosNum: 788000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 55, estac: 1,
+    precioNum: 739500, gastosNum: 788000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 55, estac: 1,
   },
   {
     img: logoLlave,
@@ -1134,7 +1138,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "49 m²"], ["Terreno", "49 m²"]],
     descripcion: "Departamento en Arvento, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 739500, gastosNum: 788000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 49, terrenoM2: 49, estac: 1,
+    precioNum: 739500, gastosNum: 788000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 49, terrenoM2: 49, estac: 1,
   },
   {
     img: logoLlave,
@@ -1150,7 +1154,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "45 m²"]],
     descripcion: "Departamento en Quintas del Valle, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 739500, gastosNum: 788000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, estac: 1,
+    precioNum: 739500, gastosNum: 788000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, estac: 1,
   },
   {
     img: GALERIA_FUENTE_CALIZA[0],
@@ -1166,7 +1170,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Construcción", "42 m²"]],
     descripcion: "Departamento en Fuente Caliza, Zapopan, con balcón. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 750000, gastosNum: 799000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 42,
+    precioNum: 750000, gastosNum: 799000, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 42,
   },
   {
     img: logoLlave,
@@ -1182,7 +1186,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "1"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "40 m²"], ["Terreno", "55 m²"]],
     descripcion: "Casa en condominio en Paseo de los Agaves, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 757960, gastosNum: 808000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 40, terrenoM2: 55, estac: 1,
+    precioNum: 757960, gastosNum: 808000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 40, terrenoM2: 55, estac: 1,
   },
   {
     img: GALERIA_LA_AZUCENA[0],
@@ -1198,7 +1202,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "47 m²"], ["Terreno", "47 m²"]],
     descripcion: "Departamento en La Azucena, El Salto. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 757960, gastosNum: 808000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 47, estac: 1,
+    precioNum: 757960, gastosNum: 808000, lat: 20.505359, lng: -103.200543, comision: 2, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 47, estac: 1,
   },
   {
     img: GALERIA_CASTANA[0],
@@ -1214,7 +1218,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cajón de estacionamiento", "1"], ["Construcción", "51 m²"]],
     descripcion: "Departamento en Castaña, Tlajomulco. Se acepta Infonavit, crédito bancario, Cofinavit y recursos propios.",
     credito: "Bancario, COFINAVIT, INFONAVIT para todos, Recursos Propios",
-    precioNum: 760000, gastosNum: 810000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 51, estac: 1,
+    precioNum: 760000, gastosNum: 810000, lat: 20.4803483, lng: -103.402585, comision: 3.5, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 51, estac: 1,
   },
   {
     img: GALERIA_JARDIN_DE_LA_PRIMAVERA[0],
@@ -1230,7 +1234,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Terreno", "48 m²"]],
     descripcion: "Departamento en el condominio Jardín de la Primavera, Arvento, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 763375, gastosNum: 813000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
+    precioNum: 763375, gastosNum: 813000, lat: 20.4454758, lng: -103.3032306, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
   },
   {
     img: GALERIA_PARQUES_DEL_CASTILLO[0],
@@ -1246,7 +1250,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "55 m²"]],
     descripcion: "Departamento en Parques del Castillo, El Salto. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 765000, gastosNum: 815000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 55, estac: 1,
+    precioNum: 765000, gastosNum: 815000, lat: 20.5215988, lng: -103.2428995, comision: 2.5, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 55, estac: 1,
   },
   {
     img: GALERIA_VILLA_SUR_MARSELLA_TN[0],
@@ -1261,7 +1265,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "42 m²"]],
     descripcion: "Departamento en el desarrollo Villa Sur, Villa Fontana, Tlajomulco. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 773000, gastosNum: 824000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, estac: 1,
+    precioNum: 773000, gastosNum: 824000, lat: 20.4990148, lng: -103.3443482, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, estac: 1,
   },
   {
     img: GALERIA_VILLA_SUR_MARSELLA_SN[0],
@@ -1276,7 +1280,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "42 m²"]],
     descripcion: "Departamento en el desarrollo Villa Sur, Villa Fontana, Tlajomulco. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 774000, gastosNum: 825000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, estac: 1,
+    precioNum: 774000, gastosNum: 825000, lat: 20.4990148, lng: -103.3443482, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 42, estac: 1,
   },
   {
     img: GALERIA_MIRADOR_ENCINOS_MARSELLA_SN[0],
@@ -1291,7 +1295,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "45 m²"]],
     descripcion: "Casa en condominio en el desarrollo Mirador de los Encinos, Tlajomulco. Entrega en 90 días. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 776000, gastosNum: 827000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, estac: 1,
+    precioNum: 776000, gastosNum: 827000, lat: 20.471564, lng: -103.412682, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, estac: 1,
   },
   {
     img: GALERIA_MIRADOR_ENCINOS_MARSELLA_1N[0],
@@ -1306,7 +1310,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Construcción", "45 m²"]],
     descripcion: "Departamento en el desarrollo Mirador de los Encinos, Tlajomulco. Entrega en 90 días. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 776000, gastosNum: 827000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45,
+    precioNum: 776000, gastosNum: 827000, lat: 20.471564, lng: -103.412682, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45,
   },
   {
     img: GALERIA_VILLA_BURDEOS_1800[0],
@@ -1322,7 +1326,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "44 m²"]],
     descripcion: "Departamento en Cañadas del Bosque, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Infonavit, Bancario, recurso propio",
-    precioNum: 780912, gastosNum: 832000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
+    precioNum: 780912, gastosNum: 832000, lat: 20.4925656, lng: -103.33981, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
   },
   {
     img: GALERIA_HACIENDA_COPALA_QUETZAL_2N[0],
@@ -1337,7 +1341,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"]],
     descripcion: "Departamento en el desarrollo Hacienda Copala, Zapopan. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 780000, gastosNum: 831000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
+    precioNum: 780000, gastosNum: 831000, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: GALERIA_HACIENDA_COPALA_QUETZAL_3N[0],
@@ -1352,7 +1356,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"]],
     descripcion: "Departamento en el desarrollo Hacienda Copala, Zapopan. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 780000, gastosNum: 831000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
+    precioNum: 780000, gastosNum: 831000, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: GALERIA_VILLA_SUR_MARSELLA_PN[0],
@@ -1367,7 +1371,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "47 m²"]],
     descripcion: "Departamento en el desarrollo Villa Sur, Villa Fontana, Tlajomulco. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 785000, gastosNum: 837000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, estac: 1,
+    precioNum: 785000, gastosNum: 837000, lat: 20.4990148, lng: -103.3443482, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, estac: 1,
   },
   {
     img: GALERIA_RINCONADA_DE_LA_ESPERANZA[0],
@@ -1383,7 +1387,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "50 m²"], ["Terreno", "57 m²"]],
     descripcion: "Departamento en Rinconada de la Esperanza, El Salto. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 792101, gastosNum: 844000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 57, estac: 1,
+    precioNum: 792101, gastosNum: 844000, lat: 20.5218723, lng: -103.1737602, comision: 2, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 57, estac: 1,
   },
   {
     img: GALERIA_VILLA_FONTANA_DIAMANTE[0],
@@ -1399,7 +1403,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"]],
     descripcion: "Departamento en Villa Fontana Diamante, Tesistán, Zapopan. Se aceptan recursos propios.",
     credito: "Recursos propios",
-    precioNum: 795000, gastosNum: 847000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, estac: 1,
+    precioNum: 795000, gastosNum: 847000, lat: 20.773674, lng: -103.475409, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, estac: 1,
   },
   {
     img: GALERIA_LA_CASTELLANA[0],
@@ -1415,7 +1419,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "46 m²"], ["Terreno", "52 m²"]],
     descripcion: "Departamento en La Castellana, Tonalá. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 800010, gastosNum: 853000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 52, estac: 1,
+    precioNum: 800010, gastosNum: 853000, lat: 20.633474, lng: -103.220525, comision: 2, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 52, estac: 1,
   },
   {
     img: GALERIA_CIMA_SANTA_LUCIA[0],
@@ -1431,7 +1435,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "46 m²"], ["Terreno", "46 m²"]],
     descripcion: "Departamento en Cima Santa Lucía, El Salto. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 810500, gastosNum: 864000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
+    precioNum: 810500, gastosNum: 864000, lat: 20.521685, lng: -103.223223, comision: 2, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
   },
   {
     img: GALERIA_VALLE_DE_LOS_MOLINOS[0],
@@ -1447,7 +1451,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "45 m²"], ["Terreno", "45 m²"]],
     descripcion: "Departamento en Valle de los Molinos, Zapopan. Se acepta Infonavit, crédito bancario, Cofinavit y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 815000, gastosNum: 868000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
+    precioNum: 815000, gastosNum: 868000, lat: 20.8551584, lng: -103.4303838, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 45, estac: 1,
   },
   {
     img: GALERIA_VALLE_DEL_CIPRES[0],
@@ -1463,7 +1467,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "50 m²"], ["Terreno", "50 m²"]],
     descripcion: "Casa dúplex en Valle de los Encinos, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 815241, gastosNum: 869000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
+    precioNum: 815241, gastosNum: 869000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, terrenoM2: 50, estac: 1,
   },
   {
     img: GALERIA_CHULAVISTA_CERRO_MOCTEZUMA[0],
@@ -1479,7 +1483,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "1"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "60 m²"], ["Terreno", "60 m²"]],
     descripcion: "Casa en Chulavista, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 816000, gastosNum: 870000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 60, terrenoM2: 60, estac: 1,
+    precioNum: 816000, gastosNum: 870000, lat: 20.4988211, lng: -103.3653632, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 60, terrenoM2: 60, estac: 1,
   },
   {
     img: GALERIA_VILLA_SUR_MARSELLA_PB[0],
@@ -1494,7 +1498,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "47 m²"]],
     descripcion: "Departamento en el desarrollo Villa Sur, Villa Fontana, Tlajomulco. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 821000, gastosNum: 875000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, estac: 1,
+    precioNum: 821000, gastosNum: 875000, lat: 20.4990148, lng: -103.3443482, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, estac: 1,
   },
   {
     img: GALERIA_JARDINES_DE_SAN_SEBASTIAN[0],
@@ -1510,7 +1514,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "47 m²"], ["Terreno", "47 m²"]],
     descripcion: "Casa dúplex en Jardines de San Sebastián, Tlajomulco, con llaves. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 826200, gastosNum: 880000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 47, estac: 1,
+    precioNum: 826200, gastosNum: 880000, lat: 20.5167508, lng: -103.4233857, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 47, estac: 1,
   },
   {
     img: GALERIA_TERRALZA_SN[0],
@@ -1525,7 +1529,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Construcción", "48 m²"]],
     descripcion: "Departamento en el desarrollo Terralza Residencial, Tesistán, Zapopan. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 830000, gastosNum: 884000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48,
+    precioNum: 830000, gastosNum: 884000, lat: 20.805435, lng: -103.4860879, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48,
   },
   {
     img: GALERIA_MIRADOR_ENCINOS_MARSELLA_PB[0],
@@ -1540,7 +1544,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "2"], ["Construcción", "45 m²"]],
     descripcion: "Departamento en el desarrollo Mirador de los Encinos, Tlajomulco. Entrega en 90 días. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 837000, gastosNum: 892000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, estac: 2,
+    precioNum: 837000, gastosNum: 892000, lat: 20.471564, lng: -103.412682, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, estac: 2,
   },
   {
     img: GALERIA_VILLA_PALENCIA[0],
@@ -1556,7 +1560,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "44 m²"]],
     descripcion: "Departamento en Villa Fontana Aqua, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 839040, gastosNum: 894000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
+    precioNum: 839040, gastosNum: 894000, lat: 20.49369, lng: -103.3473, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
   },
   {
     img: GALERIA_MIRADOR_ENCINOS_VERONA_PA[0],
@@ -1571,7 +1575,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "50 m²"]],
     descripcion: "Casa en condominio en el desarrollo Mirador de los Encinos, Tlajomulco. Entrega en 90 días. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 845000, gastosNum: 900000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, estac: 1,
+    precioNum: 845000, gastosNum: 900000, lat: 20.471564, lng: -103.412682, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 50, estac: 1,
   },
   {
     img: GALERIA_PRIVANZA_DE_LA_CEIBA[0],
@@ -1587,7 +1591,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "57 m²"]],
     descripcion: "Departamento en Privanza de la Ceiba, Zapopan. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 850000, gastosNum: 906000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 57, estac: 1,
+    precioNum: 850000, gastosNum: 906000, lat: 20.818189, lng: -103.468769, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 57, estac: 1,
   },
   {
     img: GALERIA_ISLA_PENA[0],
@@ -1603,7 +1607,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "1"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "34 m²"], ["Terreno", "92 m²"]],
     descripcion: "Casa en Arvento, Tlajomulco, con terreno amplio. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 850000, gastosNum: 906000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 34, terrenoM2: 92, estac: 1,
+    precioNum: 850000, gastosNum: 906000, lat: 20.4465703, lng: -103.3037478, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 34, terrenoM2: 92, estac: 1,
   },
   {
     img: logoLlave,
@@ -1619,7 +1623,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Terreno", "48 m²"]],
     descripcion: "Departamento en Arvento, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recurso propio, Infonavit, Bancario",
-    precioNum: 861000, gastosNum: 917000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
+    precioNum: 861000, gastosNum: 917000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
   },
   {
     img: GALERIA_MIRADOR_DEL_BOSQUE_NARDO_4N[0],
@@ -1634,7 +1638,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"]],
     descripcion: "Departamento en el desarrollo Mirador del Bosque, Copalita, Zapopan. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 866000, gastosNum: 923000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, estac: 1,
+    precioNum: 866000, gastosNum: 923000, lat: 20.8564868, lng: -103.4437312, comision: 2.5, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, estac: 1,
   },
   {
     img: logoLlave,
@@ -1650,7 +1654,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "44 m²"], ["Terreno", "45 m²"]],
     descripcion: "Casa en condominio en Real del Sol, Tlajomulco. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 866241, gastosNum: 923000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 45, estac: 1,
+    precioNum: 866241, gastosNum: 923000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 45, estac: 1,
   },
   {
     img: GALERIA_CHULAVISTA_CERRO_DEL_TEZONTLE[0],
@@ -1666,7 +1670,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "1"], ["Baños", "1 + 1 medio"], ["Construcción", "36 m²"], ["Terreno", "60 m²"]],
     descripcion: "Casa en Chulavista, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 866241, gastosNum: 923000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 36, terrenoM2: 60,
+    precioNum: 866241, gastosNum: 923000, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 1, banos: 1, construccion: 36, terrenoM2: 60,
   },
   {
     img: logoLlave,
@@ -1682,7 +1686,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1 + 1 medio"], ["Cochera", "1"], ["Construcción", "48 m²"], ["Terreno", "47 m²"]],
     descripcion: "Casa en Mirador del Bosque, Zapopan. Fotos en actualización. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Infonavit, Bancario, Recurso Propio",
-    precioNum: 870000, gastosNum: 927000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 47, estac: 1,
+    precioNum: 870000, gastosNum: 927000, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 47, estac: 1,
   },
   {
     img: GALERIA_HACIENDA_COPALA_QUETZAL_RG[0],
@@ -1697,7 +1701,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"]],
     descripcion: "Departamento en el desarrollo Hacienda Copala, Zapopan. Entrega en 90 días. Las imágenes son ilustrativas del desarrollo. Pregunta por las formas de pago.",
-    precioNum: 880000, gastosNum: 938000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
+    precioNum: 880000, gastosNum: 938000, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: GALERIA_FUENTE_BRILLANTE[0],
@@ -1713,7 +1717,7 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "44 m²"], ["Terreno", "44 m²"]],
     descripcion: "Departamento en Villa Fontana Diamante, Zapopan. Se acepta Infonavit, crédito bancario, Cofinavit y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
-    precioNum: 883000, gastosNum: 941000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
+    precioNum: 883000, gastosNum: 941000, lat: 20.777258, lng: -103.4710935, comision: 2, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 44, estac: 1,
   },
   {
     img: GALERIA_LA_NORIA_III[0],
@@ -1729,9 +1733,18 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "60 m²"], ["Terreno", "60 m²"]],
     descripcion: "Casa en La Noria III, Tlajomulco. Se acepta Infonavit, crédito bancario y recursos propios.",
     credito: "Recursos propios, Infonavit, Bancario",
-    precioNum: 888000, gastosNum: 946000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 60, terrenoM2: 60, estac: 1,
+    precioNum: 888000, gastosNum: 946000, lat: 20.4581084, lng: -103.4201384, comision: 2, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 60, terrenoM2: 60, estac: 1,
   },
 ];
+
+// Orden por defecto (regla de Ivan, 1 ene 2027): primero lo que mas ganancia deja
+// (precio x % de comision de TuHabi); de desempate, el precio mayor.
+properties.sort((a, b) => {
+  const ga = a.precioNum * (a.comision ?? 0);
+  const gb = b.precioNum * (b.comision ?? 0);
+  if (gb !== ga) return gb - ga;
+  return b.precioNum - a.precioNum;
+});
 
 const categories = ["Todos", "Casas", "Departamentos", "Terrenos", "Oportunidad"] as const;
 
@@ -1755,6 +1768,7 @@ const terrenoRangos = [
 function Inmuebles() {
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
   const [filtrosMovil, setFiltrosMovil] = useState(false);
+  const [vistaMapa, setVistaMapa] = useState(false);
   const [selected, setSelected] = useState<(typeof properties)[number] | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
   const [fEstado, setFEstado] = useState<string[]>([]);
@@ -1991,9 +2005,14 @@ function Inmuebles() {
             </p>
           )}
 
-          <button onClick={() => setFiltrosMovil(!filtrosMovil)} className="lg:hidden mb-6 inline-flex items-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
-            <SlidersHorizontal size={14} /> Filtros <ChevronDown size={14} className={`transition-transform duration-300 ${filtrosMovil ? "rotate-180" : ""}`} />
-          </button>
+          <div className="flex gap-3 mb-6 lg:hidden">
+            <button onClick={() => setFiltrosMovil(!filtrosMovil)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
+              <SlidersHorizontal size={14} /> Filtros <ChevronDown size={14} className={`transition-transform duration-300 ${filtrosMovil ? "rotate-180" : ""}`} />
+            </button>
+            <button onClick={() => setVistaMapa(!vistaMapa)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
+              {vistaMapa ? <><List size={14} /> Listado</> : <><Map size={14} /> Mapa</>}
+            </button>
+          </div>
           <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
             <aside className={`${filtrosMovil ? "block" : "hidden"} lg:block lg:sticky lg:top-28`}>
               <div className="flex items-center justify-between">
@@ -2017,7 +2036,22 @@ function Inmuebles() {
               <p className="mt-4 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
             </aside>
             <div>
-          {list.length === 0 ? (
+          <div className="hidden lg:flex justify-end mb-6">
+            <button onClick={() => setVistaMapa(!vistaMapa)} className="inline-flex items-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors">
+              {vistaMapa ? <><List size={14} /> Ver en listado</> : <><Map size={14} /> Ver en mapa</>}
+            </button>
+          </div>
+          {vistaMapa && list.length > 0 ? (
+            <div>
+              <MapaInmuebles
+                items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
+                onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); setVistaMapa(false); } }}
+              />
+              {list.some((p) => !p.lat || !p.lng) && (
+                <p className="mt-3 text-xs text-muted-foreground">{list.filter((p) => !p.lat || !p.lng).length} propiedad{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "es"} sin ubicación exacta no se muestra{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en el mapa; sí aparece{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en el listado.</p>
+              )}
+            </div>
+          ) : list.length === 0 ? (
             cat === "Oportunidad" && !hayFiltros ? (
               <div className="py-24 text-center">
                 <h2 className="font-display text-4xl md:text-5xl leading-tight">Próximamente</h2>
