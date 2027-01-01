@@ -65,7 +65,7 @@ const properties: Property[] = [
     img: galaxiaFotos[0],
     galeria: galaxiaFotos,
     name: "Galaxia Bonito Jalisco",
-    direccion: "Av. de los Robles 107, La Azucena, Galaxia Bonito Jalisco, El Salto, Jalisco",
+    direccion: "Av. de los Robles 107, La Azucena, 45680 Galaxia Bonito Jalisco, Jal.",
     loc: "El Salto, Jalisco",
     detail: "Casa dúplex · 2 recámaras",
     price: "$540,000 MXN",
