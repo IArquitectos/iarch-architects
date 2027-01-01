@@ -2052,10 +2052,10 @@ function Inmuebles() {
                       </h3>
                       <p className="text-xs md:text-sm text-muted-foreground mt-1">{p.detail}</p>
                       <p className="font-display text-lg md:text-2xl mt-2 md:mt-4">{p.price}</p>
-                      <div className="mt-3 md:mt-5 flex flex-nowrap gap-3">
+                      <div className="mt-3 md:mt-5 hidden md:flex flex-nowrap gap-3">
                         <button
                           onClick={() => { setSelected(p); setFotoIdx(0); }}
-                          className="inline-flex items-center justify-center gap-2 px-3 md:px-4 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--lino)] hover:text-[var(--negro)] transition-colors duration-500 w-full md:w-auto"
+                          className="hidden md:inline-flex items-center justify-center gap-2 px-3 md:px-4 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--lino)] hover:text-[var(--negro)] transition-colors duration-500 w-full md:w-auto"
                         >
                           Ver ficha <ArrowRight size={13} />
                         </button>
