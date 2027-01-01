@@ -76,6 +76,20 @@ export const estadosInventario: string[] = [
   "Jalisco", // Mirador de los Encinos · Marsella SN
   "Jalisco", // Mirador de los Encinos · Marsella 1N
   "Jalisco", // Villa Burdeos 1800
+  "Jalisco", // Hacienda Copala · Quetzal 2N
+  "Jalisco", // Hacienda Copala · Quetzal 3N
+  "Jalisco", // Villa Sur · Marsella PN
+  "Jalisco", // Rinconada de la Esperanza
+  "Jalisco", // Villa Fontana Diamante
+  "Jalisco", // La Castellana
+  "Jalisco", // Cima Santa Lucía
+  "Jalisco", // Valle de los Molinos
+  "Jalisco", // Valle del Ciprés
+  "Jalisco", // Chulavista · Cerro Moctezuma
+  "Jalisco", // Villa Sur · Marsella PB
+  "Jalisco", // Jardines de San Sebastián
+  "Jalisco", // Terralza · SN
+  "Jalisco", // Mirador de los Encinos · Marsella PB
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
