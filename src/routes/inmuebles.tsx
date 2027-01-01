@@ -45,6 +45,7 @@ type Property = {
   price: string;
   ficha: string;
   mapa: string;
+  direccion?: string;
   tipo: string;
   specs: [string, string][];
   descripcion: string;
@@ -64,6 +65,7 @@ const properties: Property[] = [
     img: galaxiaFotos[0],
     galeria: galaxiaFotos,
     name: "Galaxia Bonito Jalisco",
+    direccion: "Av. de los Robles 107, La Azucena, Galaxia Bonito Jalisco, El Salto, Jalisco",
     loc: "El Salto, Jalisco",
     detail: "Casa dúplex · 2 recámaras",
     price: "$540,000 MXN",
@@ -78,6 +80,7 @@ const properties: Property[] = [
     img: valleTejedaFotos[0],
     galeria: valleTejedaFotos,
     name: "Valle de Tejeda",
+    direccion: "Valle del Loira 19 A, Fracc. Valle de Tejeda, Tlajomulco de Zúñiga, Jalisco",
     loc: "Tlajomulco de Zúñiga, Jalisco",
     detail: "Casa dúplex · 2 recámaras",
     price: "$724,200 MXN",
@@ -92,6 +95,7 @@ const properties: Property[] = [
     img: cimaSolFotos[0],
     galeria: cimaSolFotos,
     name: "Cima del Sol II",
+    direccion: "Circuito Cedro 132, Cima del Sol II, Tlajomulco de Zúñiga, Jalisco",
     loc: "Tlajomulco de Zúñiga, Jalisco",
     detail: "Casa en condominio · 2 recámaras",
     price: "$770,000 MXN",
@@ -106,6 +110,7 @@ const properties: Property[] = [
     img: terravistaFotos[0],
     galeria: terravistaFotos,
     name: "Terravista",
+    direccion: "C. Luis Guillermo Martínez Mora 7875, Int. 83-G, Fracc. Terravista, Zapopan, Jalisco",
     loc: "Zapopan, Jalisco · Tesistán",
     detail: "Departamento · 2 recámaras",
     price: "$960,000 MXN",
@@ -120,6 +125,7 @@ const properties: Property[] = [
     img: ranchoCruzFotos[0],
     galeria: ranchoCruzFotos,
     name: "Rancho de la Cruz",
+    direccion: "Cuestpallin 43-1, Rancho de la Cruz, Coyula, Tonalá, Jalisco, C.P. 45410",
     loc: "Tonalá, Jalisco",
     detail: "Casa dúplex · 2 recámaras",
     price: "$976,000 MXN",
@@ -134,6 +140,7 @@ const properties: Property[] = [
     img: almaterraFotos[0],
     galeria: almaterraFotos,
     name: "Almaterra 33H",
+    direccion: "Almaterra 1118, Int. 33H, Almaterra Residencial, Zapopan, Jalisco",
     loc: "Zapopan, Jalisco",
     detail: "Departamento · 2 recámaras",
     price: "$1,160,000 MXN",
@@ -147,6 +154,7 @@ const properties: Property[] = [
   {
     img: fotoTerreno,
     name: "Terreno Marcelino García Barragán",
+    direccion: "Calle Vicente Guerrero 1-A, Marcelino García Barragán, Zapopan, Jalisco",
     loc: "Zapopan, Jalisco",
     detail: "Terreno escriturado · 142.79 m²",
     price: "$1,200,000 MXN",
@@ -354,6 +362,9 @@ function Inmuebles() {
                   <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     <MapPin size={12} /> {selected.loc}
                   </p>
+                  {selected.direccion && (
+                    <p className="text-sm text-muted-foreground mt-2">{selected.direccion}</p>
+                  )}
                   <h2 className="font-display text-4xl md:text-5xl mt-4 leading-tight">{selected.name}</h2>
                   <p className="text-sm uppercase tracking-[0.2em] text-accent mt-3">{selected.detail}</p>
                   <p className="font-display text-4xl mt-6">{selected.price}</p>
