@@ -54,7 +54,7 @@ function Nosotros() {
         <div className="container-edit max-w-5xl text-center">
           <Reveal>
             <blockquote className="font-display text-3xl md:text-5xl leading-tight italic text-balance">
-              "Construimos lugares donde las personas se reconocen a sí mismas."
+              "Desarrollamos proyectos donde las personas se reconocen a sí mismas."
             </blockquote>
           </Reveal>
         </div>
