@@ -949,7 +949,7 @@ function Inmuebles() {
                       <div className="mt-5 flex flex-nowrap gap-3">
                         <button
                           onClick={() => { setSelected(p); setFotoIdx(0); }}
-                          className="inline-flex items-center gap-2 px-4 py-3 bg-foreground text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-accent transition-colors duration-500"
+                          className="inline-flex items-center gap-2 px-4 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-foreground transition-colors duration-500"
                         >
                           Ver ficha <ArrowRight size={13} />
                         </button>
