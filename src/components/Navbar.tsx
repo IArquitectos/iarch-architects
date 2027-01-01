@@ -13,7 +13,13 @@ const links = [
 
 export function Navbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const enInmuebles = pathname.startsWith("/inmuebles");
+  // Marca por seccion (reparto de Ivan): Inmuebles = Llave en Mano,
+  // Proyectos = IArquitectos, el resto = Grupo Inmobiliario Mx.
+  const marca = pathname.startsWith("/inmuebles")
+    ? "Llave en Mano"
+    : pathname.startsWith("/proyectos")
+      ? "IArquitectos"
+      : "Grupo Inmobiliario Mx";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -34,7 +40,7 @@ export function Navbar() {
     >
       <div className="container-edit flex items-center justify-between h-20">
         <Link to="/" className="flex items-baseline gap-1 group">
-          <span className="font-display text-2xl tracking-tight text-foreground">{enInmuebles ? "Llave en Mano" : "IArquitectos"}</span>
+          <span className="font-display text-2xl tracking-tight text-foreground">{marca}</span>
           <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
         </Link>
 
