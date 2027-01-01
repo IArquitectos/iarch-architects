@@ -90,6 +90,18 @@ export const estadosInventario: string[] = [
   "Jalisco", // Jardines de San Sebastián
   "Jalisco", // Terralza · SN
   "Jalisco", // Mirador de los Encinos · Marsella PB
+  "Jalisco", // Villa Palencia
+  "Jalisco", // Mirador de los Encinos · Verona PA
+  "Jalisco", // Privanza de la Ceiba
+  "Jalisco", // Isla Peña
+  "Jalisco", // Camino de los Castaños
+  "Jalisco", // Mirador del Bosque · Nardo 4N
+  "Jalisco", // Real del Sol
+  "Jalisco", // Chulavista · Cerro del Tezontle
+  "Jalisco", // Mirador del Bosque 611
+  "Jalisco", // Hacienda Copala · Quetzal RG
+  "Jalisco", // Fuente Brillante
+  "Jalisco", // La Noria III
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
