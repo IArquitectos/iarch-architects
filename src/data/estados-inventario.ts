@@ -9,6 +9,13 @@ export const estadosInventario: string[] = [
   "Jalisco", // Rancho de la Cruz
   "Jalisco", // Almaterra 33H
   "Jalisco", // Terreno Marcelino García Barragán
+  "Jalisco", // Los Ruiseñores
+  "Jalisco", // Villa Fontana
+  "Jalisco", // Infonavit Estadio
+  "Jalisco", // Real del Valle
+  "Jalisco", // Real Casa Blanca
+  "Jalisco", // Colinas de Los Robles
+  "Jalisco", // Atlas
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
