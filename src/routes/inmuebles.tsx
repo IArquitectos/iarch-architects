@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, ChevronDown, ChevronLeft, ChevronRight, LandPlot, Map, MapPin, Ruler, SlidersHorizontal, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, LandPlot, Map, MapPin, Ruler, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import {
   fotoGalaxia,
@@ -15,6 +15,12 @@ import {
   fotoTerrenoRender,
   fotoTerrenoMapa,
 } from "../data/inmuebles-fotos";
+import { galaxiaFotos } from "../data/galeria-galaxia";
+import { valleTejedaFotos } from "../data/galeria-valle-de-tejeda";
+import { cimaSolFotos } from "../data/galeria-cima-del-sol-ii";
+import { terravistaFotos } from "../data/galeria-terravista";
+import { almaterraFotos } from "../data/galeria-almaterra-33h";
+import { ranchoCruzFotos } from "../data/galeria-rancho-de-la-cruz";
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -50,11 +56,13 @@ type Property = {
   banos?: number;
   construccion?: number;
   terrenoM2?: number;
+  estac?: number;
 };
 
 const properties: Property[] = [
   {
-    img: fotoGalaxia,
+    img: galaxiaFotos[0],
+    galeria: galaxiaFotos,
     name: "Galaxia Bonito Jalisco",
     loc: "El Salto, Jalisco",
     detail: "Casa en condominio · 2 recámaras",
@@ -64,10 +72,11 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
     descripcion: "Casa en condominio en Galaxia Bonito Jalisco, El Salto. Lista para estrenar.",
-    precioNum: 540000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46,
+    precioNum: 540000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
-    img: fotoTejeda,
+    img: valleTejedaFotos[0],
+    galeria: valleTejedaFotos,
     name: "Valle de Tejeda",
     loc: "Tlajomulco de Zúñiga, Jalisco",
     detail: "Casa dúplex · 2 recámaras",
@@ -77,10 +86,11 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "45 m²"], ["Terreno", "59.40 m²"]],
     descripcion: "Casa dúplex en Valle de Tejeda, Tlajomulco de Zúñiga.",
-    precioNum: 724200, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4,
+    precioNum: 724200, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4, estac: 1,
   },
   {
-    img: fotoCima,
+    img: cimaSolFotos[0],
+    galeria: cimaSolFotos,
     name: "Cima del Sol II",
     loc: "Tlajomulco de Zúñiga, Jalisco",
     detail: "Casa en condominio · 2 recámaras",
@@ -90,10 +100,11 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "47 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Cima del Sol II, Tlajomulco de Zúñiga.",
-    precioNum: 770000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85,
+    precioNum: 770000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85, estac: 1,
   },
   {
-    img: fotoTerravista,
+    img: terravistaFotos[0],
+    galeria: terravistaFotos,
     name: "Terravista",
     loc: "Zapopan, Jalisco · Tesistán",
     detail: "Departamento · 2 recámaras",
@@ -103,10 +114,11 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Terravista, zona Tesistán, Zapopan.",
-    precioNum: 960000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48,
+    precioNum: 960000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 0,
   },
   {
-    img: fotoRancho,
+    img: ranchoCruzFotos[0],
+    galeria: ranchoCruzFotos,
     name: "Rancho de la Cruz",
     loc: "Tonalá, Jalisco",
     detail: "Casa dúplex · 2 recámaras",
@@ -116,10 +128,11 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"]],
     descripcion: "Casa dúplex en Rancho de la Cruz, Tonalá.",
-    precioNum: 976000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2,
+    precioNum: 976000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, estac: 1,
   },
   {
-    img: fotoAlmaterra,
+    img: almaterraFotos[0],
+    galeria: almaterraFotos,
     name: "Almaterra 33H",
     loc: "Zapopan, Jalisco",
     detail: "Departamento · 2 recámaras",
@@ -129,7 +142,7 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Almaterra, Zapopan.",
-    precioNum: 1160000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48,
+    precioNum: 1160000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: fotoTerreno,
@@ -151,7 +164,7 @@ const properties: Property[] = [
     descripcion:
       "Terreno escriturado en la colonia Marcelino García Barragán, Zapopan, sobre Calle Vicente Guerrero 1-A. Terreno plano y regular, con portón, en calle empedrada y zona habitada, cerca de Av. Juan Gil Preciado y Av. Base Aérea, en Tesistán.",
     galeria: [fotoTerreno, fotoTerrenoCalle, fotoTerrenoPorton, fotoTerrenoRender, fotoTerrenoMapa],
-    precioNum: 1200000, estado: "Jalisco", municipio: "Zapopan", terrenoM2: 142.79,
+    precioNum: 1200000, estado: "Jalisco", municipio: "Zapopan", terrenoM2: 142.79, estac: 0,
   },
 ];
 
@@ -185,6 +198,7 @@ function Inmuebles() {
   const [fBanos, setFBanos] = useState<number[]>([]);
   const [fConst, setFConst] = useState<number[]>([]);
   const [fTerr, setFTerr] = useState<number[]>([]);
+  const [fEstac, setFEstac] = useState<number[]>([]);
   const [openSec, setOpenSec] = useState<string[]>([]);
 
   const toggleIn = (arr: string[], v: string, set: (x: string[]) => void) =>
@@ -198,8 +212,8 @@ function Inmuebles() {
   const recOpts = [...new Set(properties.map((p) => p.recamaras).filter((n): n is number => n != null))].sort();
   const banosOpts = [...new Set(properties.map((p) => p.banos).filter((n): n is number => n != null))].sort();
 
-  const hayFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length > 0;
-  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); };
+  const hayFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length > 0;
+  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); };
 
   const base =
     cat === "Todos"
@@ -215,6 +229,7 @@ function Inmuebles() {
     if (fBanos.length && (p.banos == null || !fBanos.includes(p.banos))) return false;
     if (fConst.length && (p.construccion == null || !fConst.some((i) => construccionRangos[i].test(p.construccion!)))) return false;
     if (fTerr.length && (p.terrenoM2 == null || !fTerr.some((i) => terrenoRangos[i].test(p.terrenoM2!)))) return false;
+    if (fEstac.length && (p.estac == null || !fEstac.some((n) => (n === 2 ? p.estac! >= 2 : p.estac === n)))) return false;
     return true;
   });
 
@@ -233,6 +248,7 @@ function Inmuebles() {
     Baños: <Bath size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
     Construcción: <Ruler size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
     Terreno: <LandPlot size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
+    Estacionamiento: <Car size={16} className="text-accent group-hover:text-[var(--lino)] shrink-0 transition-colors duration-500" />,
   };
   const seccion = (titulo: string, contenido: React.ReactNode) => (
     <div key={titulo} className="group border-b border-border/60 py-4 px-3 -mx-3 hover:bg-[var(--terracota)] transition-colors duration-500">
@@ -399,6 +415,7 @@ function Inmuebles() {
                 {seccion("Baños", banosOpts.map((n) => checkRow(fBanos.includes(n), `${n} baño${n > 1 ? "s" : ""}`, () => toggleN(fBanos, n, setFBanos))))}
                 {seccion("Construcción", construccionRangos.map((r, i) => checkRow(fConst.includes(i), r.label, () => toggleN(fConst, i, setFConst))))}
                 {seccion("Terreno", terrenoRangos.map((r, i) => checkRow(fTerr.includes(i), r.label, () => toggleN(fTerr, i, setFTerr))))}
+                {seccion("Estacionamiento", [1, 2].map((n) => checkRow(fEstac.includes(n), n === 2 ? "2 o más" : "1", () => toggleN(fEstac, n, setFEstac))))}
               </div>
               <p className="mt-4 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
             </aside>
