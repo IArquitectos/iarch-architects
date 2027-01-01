@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, LandPlot, List, Map, MapPin, Ruler, SlidersHorizontal, Tag } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Share2, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
 import {
@@ -1737,14 +1737,25 @@ const properties: Property[] = [
   },
 ];
 
-// Orden por defecto (regla de Ivan, 1 ene 2027): primero lo que mas ganancia deja
-// (precio x % de comision de TuHabi); de desempate, el precio mayor.
+// Orden por defecto (regla de Ivan, 1 ene 2027): primero las de 4.5% de comision
+// (siempre hay pocas, sin importar el precio); despues las de $1,500,000 o menos
+// por ganancia (precio x % de comision) y al final el resto tambien por ganancia.
+// De desempate en cada grupo, el precio mayor.
+const grupoOrden = (p: Property) => ((p.comision ?? 0) >= 4.5 ? 0 : p.precioNum <= 1500000 ? 1 : 2);
 properties.sort((a, b) => {
-  const ga = a.precioNum * (a.comision ?? 0);
-  const gb = b.precioNum * (b.comision ?? 0);
-  if (gb !== ga) return gb - ga;
+  const ga = grupoOrden(a);
+  const gb = grupoOrden(b);
+  if (ga !== gb) return ga - gb;
+  const pa = a.precioNum * (a.comision ?? 0);
+  const pb = b.precioNum * (b.comision ?? 0);
+  if (pb !== pa) return pb - pa;
   return b.precioNum - a.precioNum;
 });
+
+const idDe = (p: Property) => {
+  const m = p.ficha.match(/(\d{5,})/);
+  return m ? m[1] : p.name;
+};
 
 const categories = ["Todos", "Casas", "Departamentos", "Terrenos", "Oportunidad"] as const;
 
@@ -1780,6 +1791,41 @@ function Inmuebles() {
   const [fTerr, setFTerr] = useState<number[]>([]);
   const [fEstac, setFEstac] = useState<number[]>([]);
   const [openSec, setOpenSec] = useState<string[]>([]);
+  const [favs, setFavs] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem("lm-favoritos") || "[]") as string[];
+    } catch {
+      return [];
+    }
+  });
+  const [soloFavs, setSoloFavs] = useState(false);
+  useEffect(() => {
+    try {
+      localStorage.setItem("lm-favoritos", JSON.stringify(favs));
+    } catch {}
+  }, [favs]);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("ficha");
+    if (q) {
+      const p = properties.find((x) => idDe(x) === q);
+      if (p) setSelected(p);
+    }
+  }, []);
+  const toggleFav = (p: (typeof properties)[number]) => {
+    const id = idDe(p);
+    setFavs(favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id]);
+  };
+  const compartir = async (p: (typeof properties)[number]) => {
+    const url = `${window.location.origin}/inmuebles?ficha=${idDe(p)}`;
+    const texto = `${p.name} — ${p.price} — ${p.loc}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: p.name, text: texto, url });
+      } catch {}
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${texto}: ${url}`)}`, "_blank");
+    }
+  };
 
   const toggleIn = (arr: string[], v: string, set: (x: string[]) => void) =>
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -1802,6 +1848,7 @@ function Inmuebles() {
         ? []
         : properties.filter((p) => p.tipo === cat);
   const list = base.filter((p) => {
+    if (soloFavs && !favs.includes(idDe(p))) return false;
     if (fEstado.length && !fEstado.includes(p.estado)) return false;
     if (fMuni.length && !fMuni.includes(p.municipio)) return false;
     if (fPrecio.length && !fPrecio.some((i) => precioRangos[i].test(p.precioNum))) return false;
@@ -1867,6 +1914,14 @@ function Inmuebles() {
                 {c}
               </button>
             ))}
+            <button
+              onClick={() => { setSoloFavs(!soloFavs); setSelected(null); }}
+              className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 inline-flex items-center gap-1.5 ${
+                soloFavs ? "bg-[var(--terracota)] text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
+              }`}
+            >
+              <Heart size={12} fill={soloFavs ? "currentColor" : "none"} /> Favoritos{favs.length > 0 ? ` (${favs.length})` : ""}
+            </button>
           </div>
 
           {selected ? (
@@ -1892,6 +1947,36 @@ function Inmuebles() {
                             height={900}
                             className="w-full h-full object-cover"
                           />
+                          <div className="absolute right-3 top-3 z-10 flex gap-2">
+                            <button
+                              onClick={() => toggleFav(selected)}
+                              aria-label="Guardar en favoritos"
+                              title="Guardar en favoritos"
+                              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/90 shadow hover:bg-[var(--terracota)] hover:text-white transition-colors text-foreground"
+                            >
+                              <Heart size={18} fill={favs.includes(idDe(selected)) ? "var(--terracota)" : "none"} className={favs.includes(idDe(selected)) ? "text-[var(--terracota)]" : ""} />
+                            </button>
+                            {selected.mapa && (
+                              <a
+                                href={selected.mapa}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="Ver ubicación"
+                                title="Ver ubicación"
+                                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/90 shadow hover:bg-[var(--terracota)] hover:text-white transition-colors text-foreground"
+                              >
+                                <MapPin size={18} />
+                              </a>
+                            )}
+                            <button
+                              onClick={() => compartir(selected)}
+                              aria-label="Compartir"
+                              title="Compartir"
+                              className="w-10 h-10 flex items-center justify-center rounded-full bg-white/90 shadow hover:bg-[var(--terracota)] hover:text-white transition-colors text-foreground"
+                            >
+                              <Share2 size={18} />
+                            </button>
+                          </div>
                           {total > 1 && (
                             <>
                               <button
