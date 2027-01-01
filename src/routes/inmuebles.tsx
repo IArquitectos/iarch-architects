@@ -95,7 +95,7 @@ const properties: Property[] = [
     img: cimaSolFotos[0],
     galeria: cimaSolFotos,
     name: "Cima del Sol II",
-    direccion: "Circuito Cedro 132, Cima del Sol II, Tlajomulco de Zúñiga, Jalisco",
+    direccion: "C. Cto. cedro 132, Cima Del Sol, 45640 Cima del Sol, Jal.",
     loc: "Tlajomulco de Zúñiga, Jalisco",
     detail: "Casa en condominio · 2 recámaras",
     price: "$770,000 MXN",
@@ -154,7 +154,7 @@ const properties: Property[] = [
   {
     img: fotoTerreno,
     name: "Terreno Marcelino García Barragán",
-    direccion: "Calle Vicente Guerrero 1-A, Marcelino García Barragán, Zapopan, Jalisco",
+    direccion: "Vicente Guerrero 1A, Marcelino García Barragán, 45134 Zapopan, Jal.",
     loc: "Zapopan, Jalisco",
     detail: "Terreno escriturado · 142.79 m²",
     price: "$1,200,000 MXN",
