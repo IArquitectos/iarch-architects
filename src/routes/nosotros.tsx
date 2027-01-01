@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import about from "../assets/about.jpg";
 import { Reveal } from "../components/Reveal";
+import { totalEstados } from "../data/estados-inventario";
 
 export const Route = createFileRoute("/nosotros")({
   head: () => ({
@@ -19,7 +20,7 @@ const stats = [
   { n: "15+", l: "Años de experiencia" },
   { n: "120", l: "Proyectos entregados" },
   { n: "85k", l: "m² construidos" },
-  { n: "4", l: "Países con presencia" },
+  { n: String(totalEstados), l: "Estados con presencia" },
 ];
 
 function Nosotros() {
