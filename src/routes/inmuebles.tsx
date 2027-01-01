@@ -73,7 +73,7 @@ const properties: Property[] = [
     mapa: "https://www.google.com/maps/dir/?api=1&destination=Galaxia+Bonito+Jalisco,+El+Salto,+Jalisco",
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
-    descripcion: "Casa dúplex en Galaxia Bonito Jalisco, El Salto. Lista para estrenar.",
+    descripcion: "Casa dúplex en Galaxia Bonito Jalisco, El Salto. Lista para habitar.",
     precioNum: 540000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
