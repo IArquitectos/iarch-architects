@@ -54,3 +54,4 @@ export const totalEstados = new Set(estadosInventario).size;
   "Jalisco", // Villa Fontana Aqua
   "Jalisco", // Valle de la Huasteca
   "Jalisco", // Villa Liverpool
+];
