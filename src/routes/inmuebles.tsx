@@ -1937,7 +1937,7 @@ function Inmuebles() {
                     ) : null}
                     {selected.credito ? (
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Tipo de crédito disponible</p>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Tipo de crédito aceptado</p>
                         <p className="mt-2 font-medium leading-relaxed">{selected.credito}</p>
                       </div>
                     ) : null}
