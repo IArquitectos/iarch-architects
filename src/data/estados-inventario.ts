@@ -16,6 +16,14 @@ export const estadosInventario: string[] = [
   "Jalisco", // Real Casa Blanca
   "Jalisco", // Colinas de Los Robles
   "Jalisco", // Atlas
+  "Jalisco", // Altaterra
+  "Jalisco", // Puerta del Llano
+  "Jalisco", // Rinconadas de Zapopan
+  "Jalisco", // Parques del Bosque
+  "Jalisco", // Almaterra primer piso
+  "Jalisco", // Valle del Sur
+  "Jalisco", // Terralza
+  "Jalisco", // Balcones de Santa María
 ];
 
 export const totalEstados = new Set(estadosInventario).size;

@@ -27,6 +27,15 @@ import { atlasFotos } from "../data/galeria-atlas";
 import { colinasRoblesFotos } from "../data/galeria-colinas-de-los-robles";
 import { estadioFotos } from "../data/galeria-infonavit-estadio";
 import { logoLlave } from "../data/logo-llave";
+import { GALERIA_TERRENO } from "../data/galeria-terreno";
+import { GALERIA_ALTATERRA } from "../data/galeria-altaterra";
+import { GALERIA_PUERTA_DEL_LLANO } from "../data/galeria-puerta-del-llano";
+import { GALERIA_RINCONADAS } from "../data/galeria-rinconadas-de-zapopan";
+import { GALERIA_PARQUES_DEL_BOSQUE } from "../data/galeria-parques-del-bosque";
+import { GALERIA_ALMATERRA_PP } from "../data/galeria-almaterra-primer-piso";
+import { GALERIA_VALLE_DEL_SUR } from "../data/galeria-valle-del-sur";
+import { GALERIA_TERRALZA } from "../data/galeria-terralza";
+import { GALERIA_BALCONES } from "../data/galeria-balcones-de-santa-maria";
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -177,7 +186,7 @@ const properties: Property[] = [
     ],
     descripcion:
       "Terreno escriturado en la colonia Marcelino García Barragán, Zapopan, sobre Calle Vicente Guerrero 1-A. Terreno plano y regular, con portón, en calle empedrada y zona habitada, cerca de Av. Juan Gil Preciado y Av. Base Aérea, en Tesistán.",
-    galeria: [fotoTerreno, fotoTerrenoCalle, fotoTerrenoPorton, fotoTerrenoRender, fotoTerrenoMapa],
+    galeria: GALERIA_TERRENO,
     precioNum: 1200000, estado: "Jalisco", municipio: "Zapopan", terrenoM2: 142.79, estac: 0,
   },
   {
@@ -284,6 +293,126 @@ const properties: Property[] = [
     specs: [["Recámaras", "4"], ["Baños", "3"], ["Cochera", "1"], ["Construcción", "211 m²"], ["Terreno", "108 m²"]],
     descripcion: "Casa sola de tres niveles en Atlas, Guadalajara. Lista para habitar.",
     precioNum: 3990000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 4, banos: 3, construccion: 211, terrenoM2: 108, estac: 1,
+  },
+  {
+    img: GALERIA_ALTATERRA[0],
+    galeria: GALERIA_ALTATERRA,
+    name: "Altaterra",
+    direccion: "Av. Sendero de los Robles 4290, Altaterra, 45134 Zapopan, Jalisco",
+    loc: "Zapopan, Jalisco",
+    detail: "Casa sola · 2 recámaras",
+    price: "$2,390,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1728552",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Av.+Sendero+de+los+Robles+4290,+Altaterra,+Zapopan,+Jalisco",
+    tipo: "Casas",
+    specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "2"], ["Construcción", "77 m²"], ["Terreno", "73 m²"]],
+    descripcion: "Casa sola de dos pisos en Altaterra, Zapopan. Acepta Infonavit, crédito bancario, Fovissste, Cofinavit y recursos propios. Lista para habitar.",
+    precioNum: 2390000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 77, terrenoM2: 73, estac: 2,
+  },
+  {
+    img: GALERIA_PUERTA_DEL_LLANO[0],
+    galeria: GALERIA_PUERTA_DEL_LLANO,
+    name: "Puerta del Llano",
+    direccion: "Av. Ganaderos de Jalisco 13, Puerta del Llano, 45200 Zapopan, Jalisco",
+    loc: "Zapopan, Jalisco",
+    detail: "Casa en condominio · 3 recámaras",
+    price: "$2,378,857 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1629327",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Av.+Ganaderos+de+Jalisco+13,+Puerta+del+Llano,+Zapopan,+Jalisco",
+    tipo: "Casas",
+    specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "96 m²"], ["Terreno", "85 m²"]],
+    descripcion: "Casa en condominio en Puerta del Llano, Zapopan. Lista para habitar.",
+    precioNum: 2378857, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 96, terrenoM2: 85, estac: 2,
+  },
+  {
+    img: GALERIA_RINCONADAS[0],
+    galeria: GALERIA_RINCONADAS,
+    name: "Rinconadas de Zapopan",
+    direccion: "Rinconada del Prado 304, Rinconadas de Zapopan, 45138 Zapopan, Jalisco",
+    loc: "Zapopan, Jalisco",
+    detail: "Casa en condominio · 3 recámaras",
+    price: "$2,365,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1683835",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Rinconada+del+Prado+304,+Rinconadas+de+Zapopan,+Zapopan,+Jalisco",
+    tipo: "Casas",
+    specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "92 m²"], ["Terreno", "66 m²"]],
+    descripcion: "Casa en condominio de tres pisos en Rinconadas de Zapopan. Lista para habitar.",
+    precioNum: 2365000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 92, terrenoM2: 66, estac: 1,
+  },
+  {
+    img: GALERIA_PARQUES_DEL_BOSQUE[0],
+    galeria: GALERIA_PARQUES_DEL_BOSQUE,
+    name: "Parques del Bosque",
+    direccion: "Padre Xavier Scheifler de Amezaga 835, Int. 64, Parques del Bosque, 45609 San Pedro Tlaquepaque, Jalisco",
+    loc: "San Pedro Tlaquepaque, Jalisco",
+    detail: "Casa en condominio · 3 recámaras",
+    price: "$2,940,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1588911",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Padre+Xavier+Scheifler+de+Amezaga+835,+Parques+del+Bosque,+Tlaquepaque,+Jalisco",
+    tipo: "Casas",
+    specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "103 m²"], ["Terreno", "113 m²"]],
+    descripcion: "Casa en condominio en Parques del Bosque, Tlaquepaque. Lista para habitar.",
+    precioNum: 2940000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 3, construccion: 103, terrenoM2: 113, estac: 2,
+  },
+  {
+    img: GALERIA_ALMATERRA_PP[0],
+    galeria: GALERIA_ALMATERRA_PP,
+    name: "Almaterra Residencial",
+    direccion: "Almaterra 1118, Int. 88D, Almaterra Residencial, 45200 Zapopan, Jalisco",
+    loc: "Zapopan, Jalisco",
+    detail: "Departamento · 2 recámaras · Primer piso",
+    price: "$1,062,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1725347",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Almaterra+1118,+Almaterra+Residencial,+Zapopan,+Jalisco",
+    tipo: "Departamentos",
+    specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Piso", "1"]],
+    descripcion: "Departamento en primer piso en Almaterra Residencial, Zapopan. Listo para habitar.",
+    precioNum: 1062000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
+  },
+  {
+    img: GALERIA_VALLE_DEL_SUR[0],
+    galeria: GALERIA_VALLE_DEL_SUR,
+    name: "Valle del Sur",
+    direccion: "Cto. Valle Grande 120, Residencial Valle del Sur, 45601 San Pedro Tlaquepaque, Jalisco",
+    loc: "San Pedro Tlaquepaque, Jalisco",
+    detail: "Casa sola · 3 recámaras",
+    price: "$3,590,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1806462",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Cto.+Valle+Grande+120,+Residencial+Valle+del+Sur,+Tlaquepaque,+Jalisco",
+    tipo: "Casas",
+    specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "2"], ["Construcción", "142.5 m²"], ["Terreno", "103.8 m²"]],
+    descripcion: "Casa sola en Residencial Valle del Sur, Tlaquepaque. Lista para habitar.",
+    precioNum: 3590000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 2, construccion: 142.5, terrenoM2: 103.8, estac: 2,
+  },
+  {
+    img: GALERIA_TERRALZA[0],
+    galeria: GALERIA_TERRALZA,
+    name: "Terralza",
+    direccion: "Ramón Orozco S/N, Loma Chica, Tesistán, 45200 Zapopan, Jalisco",
+    loc: "Zapopan, Jalisco",
+    detail: "Departamento · 2 recámaras · Desarrollo nuevo",
+    price: "$810,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/862245",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Terralza+Residencial,+Tesist%C3%A1n,+Zapopan,+Jalisco",
+    tipo: "Departamentos",
+    specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "60 m²"]],
+    descripcion: "Departamento en el desarrollo Terralza, en Tesistán, Zapopan. Desarrollo nuevo; las imágenes son ilustrativas del desarrollo.",
+    precioNum: 810000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 60, estac: 1,
+  },
+  {
+    img: GALERIA_BALCONES[0],
+    galeria: GALERIA_BALCONES,
+    name: "Balcones de Santa María",
+    direccion: "P.º de los Balcones 3880, Int. 2041, Balcones de Santa María, 45608 San Pedro Tlaquepaque, Jalisco",
+    loc: "San Pedro Tlaquepaque, Jalisco",
+    detail: "Departamento · 2 recámaras",
+    price: "$2,500,000 MXN",
+    ficha: "https://brokers.tuhabi.mx/propiedad/1549991",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=Paseo+de+los+Balcones+3880,+Balcones+de+Santa+Mar%C3%ADa,+Tlaquepaque,+Jalisco",
+    tipo: "Departamentos",
+    specs: [["Recámaras", "2"], ["Baños", "2"], ["Cajón de estacionamiento", "1"], ["Construcción", "68 m²"]],
+    descripcion: "Departamento en Balcones de Santa María, Tlaquepaque, en torre con alberca. Listo para habitar.",
+    precioNum: 2500000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 2, banos: 2, construccion: 68, estac: 1,
   },
 ];
 
