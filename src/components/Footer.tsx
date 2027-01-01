@@ -11,7 +11,7 @@ export function Footer() {
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracota)] translate-y-[-2px]" />
           </div>
           <p className="mt-6 max-w-md text-sm text-[var(--lino)]/70 leading-relaxed">
-            Del concepto a la llave. Grupo inmobiliario integral con presencia en México y proyectos internacionales.
+            Del concepto a la llave. Grupo inmobiliario integral con Raíces, Presencia y Orgullo 100% Mexicano.
           </p>
           <div className="flex gap-4 mt-8">
             <a href="https://www.facebook.com/IArquitectos" aria-label="Facebook" className="p-2.5 border border-[var(--lino)]/20 hover:bg-[var(--terracota)] hover:border-[var(--terracota)] transition-colors duration-500">
