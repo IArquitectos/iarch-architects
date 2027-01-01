@@ -413,9 +413,9 @@ function Inmuebles() {
                 {seccion("Precio", precioRangos.map((r, i) => checkRow(fPrecio.includes(i), r.label, () => toggleN(fPrecio, i, setFPrecio))))}
                 {seccion("Recámaras", recOpts.map((n) => checkRow(fRec.includes(n), `${n} recámaras`, () => toggleN(fRec, n, setFRec))))}
                 {seccion("Baños", banosOpts.map((n) => checkRow(fBanos.includes(n), `${n} baño${n > 1 ? "s" : ""}`, () => toggleN(fBanos, n, setFBanos))))}
+                {seccion("Estacionamiento", [1, 2].map((n) => checkRow(fEstac.includes(n), n === 2 ? "2 o más" : "1", () => toggleN(fEstac, n, setFEstac))))}
                 {seccion("Construcción", construccionRangos.map((r, i) => checkRow(fConst.includes(i), r.label, () => toggleN(fConst, i, setFConst))))}
                 {seccion("Terreno", terrenoRangos.map((r, i) => checkRow(fTerr.includes(i), r.label, () => toggleN(fTerr, i, setFTerr))))}
-                {seccion("Estacionamiento", [1, 2].map((n) => checkRow(fEstac.includes(n), n === 2 ? "2 o más" : "1", () => toggleN(fEstac, n, setFEstac))))}
               </div>
               <p className="mt-4 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
             </aside>
