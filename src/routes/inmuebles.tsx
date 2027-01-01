@@ -382,7 +382,7 @@ function Inmuebles() {
                       href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${selected.name}, ${selected.loc}, ${selected.price}. ¿Me pueden dar información?`)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--terracota)] text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:brightness-90 transition duration-500"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] transition-colors duration-500"
                     >
                       Quiero esta casa <ArrowRight size={13} />
                     </a>
@@ -391,7 +391,7 @@ function Inmuebles() {
                         href={selected.mapa}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-[var(--lino)] transition-colors duration-500"
+                        className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors duration-500"
                       >
                         <MapPin size={13} /> Cómo llegar
                       </a>
