@@ -39,9 +39,6 @@ export const estadosInventario: string[] = [
   "Jalisco", // Vistas del Pedregal
   "Jalisco", // Los Cántaros
   "Jalisco", // Lomas del Sur
-];
-
-export const totalEstados = new Set(estadosInventario).size;
   "Jalisco", // Las Lilas
   "Jalisco", // Los Cántaros Escultores
   "Jalisco", // Los Cántaros Pintores
@@ -55,3 +52,5 @@ export const totalEstados = new Set(estadosInventario).size;
   "Jalisco", // Valle de la Huasteca
   "Jalisco", // Villa Liverpool
 ];
+
+export const totalEstados = new Set(estadosInventario).size;
