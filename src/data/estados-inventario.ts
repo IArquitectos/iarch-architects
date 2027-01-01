@@ -51,6 +51,18 @@ export const estadosInventario: string[] = [
   "Jalisco", // Villa Fontana Aqua
   "Jalisco", // Valle de la Huasteca
   "Jalisco", // Villa Liverpool
+  "Jalisco", // Cima San Miguel
+  "Jalisco", // Mar Blanco
+  "Jalisco", // Las Moras
+  "Jalisco", // Villa Leganés
+  "Jalisco", // Valle del Nogal
+  "Jalisco", // Villa Benavente
+  "Jalisco", // Arvento 6
+  "Jalisco", // Paseo la Albereda
+  "Jalisco", // Villa de Burdeos
+  "Jalisco", // Cañadas del Bosque 849
+  "Jalisco", // San José del Castillo
+  "Jalisco", // Sierra Izaña
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
