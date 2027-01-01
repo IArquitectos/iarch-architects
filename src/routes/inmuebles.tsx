@@ -926,7 +926,7 @@ function Inmuebles() {
           ) : (
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
               {list.map((p, i) => (
-                <Reveal key={p.name} delay={i * 60}>
+                <Reveal key={p.ficha} delay={i * 60}>
                   <article className="group">
                     <div
                       className="relative overflow-hidden aspect-[4/3] cursor-pointer"
