@@ -42,3 +42,15 @@ export const estadosInventario: string[] = [
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
+  "Jalisco", // Las Lilas
+  "Jalisco", // Los Cántaros Escultores
+  "Jalisco", // Los Cántaros Pintores
+  "Jalisco", // Quintas del Valle
+  "Jalisco", // Arvento
+  "Jalisco", // Valle de Tehuacán
+  "Jalisco", // Cañadas del Bosque
+  "Jalisco", // Valle de las Moras
+  "Jalisco", // Hacienda Los Fresnos
+  "Jalisco", // Villa Fontana Aqua
+  "Jalisco", // Valle de la Huasteca
+  "Jalisco", // Villa Liverpool
