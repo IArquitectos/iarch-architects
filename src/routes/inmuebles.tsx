@@ -36,6 +36,7 @@ import { GALERIA_ALMATERRA_PP } from "../data/galeria-almaterra-primer-piso";
 import { GALERIA_VALLE_DEL_SUR } from "../data/galeria-valle-del-sur";
 import { GALERIA_TERRALZA } from "../data/galeria-terralza";
 import { GALERIA_BALCONES } from "../data/galeria-balcones-de-santa-maria";
+import { GALERIA_MEZCALES } from "../data/galeria-mezcales";
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -413,6 +414,21 @@ const properties: Property[] = [
     specs: [["Recámaras", "2"], ["Baños", "2"], ["Cajón de estacionamiento", "1"], ["Construcción", "68 m²"]],
     descripcion: "Departamento en Balcones de Santa María, Tlaquepaque, en torre con alberca. Listo para habitar.",
     precioNum: 2500000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 2, banos: 2, construccion: 68, estac: 1,
+  },
+  {
+    img: GALERIA_MEZCALES[0],
+    galeria: GALERIA_MEZCALES,
+    name: "Condominio San José, Mezcales",
+    direccion: "C. 20 de Noviembre 40, Hermosa Provincia I, 63735 Mezcales, Nay.",
+    loc: "Bahía de Banderas, Nayarit",
+    detail: "Departamento · 2 recámaras",
+    price: "$2,800,000 MXN",
+    ficha: "https://www.inmuebles24.com/propiedades/clasificado/veclappa-departamento-en-venta-en-san-jose-mezcales-bahia-de-151763411.html",
+    mapa: "https://www.google.com/maps/dir/?api=1&destination=C.+20+de+Noviembre+40,+Hermosa+Provincia,+Mezcales,+Nayarit",
+    tipo: "Departamentos",
+    specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "66.40 m²"], ["Piso", "1"]],
+    descripcion: "Departamento 2 en Condominio San José, Mezcales, Bahía de Banderas: cocina integral, balcón, jacuzzi, área de lavado y estacionamiento privado. Recurso propio y crédito bancario. Listo para habitar.",
+    precioNum: 2800000, estado: "Nayarit", municipio: "Bahía de Banderas", recamaras: 2, banos: 1, construccion: 66.4, estac: 1,
   },
 ];
 

@@ -24,6 +24,7 @@ export const estadosInventario: string[] = [
   "Jalisco", // Valle del Sur
   "Jalisco", // Terralza
   "Jalisco", // Balcones de Santa María
+  "Nayarit", // Condominio San José, Mezcales
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
