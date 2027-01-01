@@ -1,4 +1,4 @@
-export const GALERIA_INFONAVIT_ESTADIO: string[] = [
+export const estadioFotos: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-194fcf7024-40-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-f4b080f880-10-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-607f33f9c8-15-1100.png",

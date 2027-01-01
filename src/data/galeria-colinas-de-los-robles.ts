@@ -1,4 +1,4 @@
-export const GALERIA_COLINAS_DE_LOS_ROBLES: string[] = [
+export const colinasRoblesFotos: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-85cd167f88-25-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-1c828a13af-1-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-ce5d40cf3e-2-1100.png",

@@ -1,4 +1,4 @@
-export const GALERIA_REAL_DEL_VALLE: string[] = [
+export const realValleFotos: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-35b4c45022-21-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-40db821d49-2-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-5ccf60ee84-3-1100.png",

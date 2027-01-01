@@ -1,4 +1,4 @@
-export const GALERIA_RINCONADAS_DE_ZAPOPAN: string[] = [
+export const GALERIA_RINCONADAS: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-4e0d4af276-30-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-16a8938d89-31-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-9e34417396-7-1100.png",

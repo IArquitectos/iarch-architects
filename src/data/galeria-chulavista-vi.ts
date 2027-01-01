@@ -1,4 +1,4 @@
-export const GALERIA_CHULAVISTA_VI: string[] = [
+export const GALERIA_CHULAVISTA: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-ae3df25cbe-16-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-5688692ed1-17-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-1d57671e11-18-1100.png",

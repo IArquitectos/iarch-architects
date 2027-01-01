@@ -1,4 +1,4 @@
-export const GALERIA_ALMATERRA_PRIMER_PISO: string[] = [
+export const GALERIA_ALMATERRA_PP: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-97fbe4d2a7-24-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-e364dbca2c-22-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-1bc08b1523-25-1100.png",

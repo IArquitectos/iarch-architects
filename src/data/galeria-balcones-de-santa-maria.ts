@@ -1,4 +1,4 @@
-export const GALERIA_BALCONES_DE_SANTA_MARIA: string[] = [
+export const GALERIA_BALCONES: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-f6e83e22c4-23-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-9d0fb1362f-26-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-a772e64b06-4-1100.png",

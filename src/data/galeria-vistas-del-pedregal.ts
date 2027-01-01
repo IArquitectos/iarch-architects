@@ -1,4 +1,4 @@
-export const GALERIA_VISTAS_DEL_PEDREGAL: string[] = [
+export const GALERIA_VISTAS_PEDREGAL: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-a0976afe7f-29-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-4196775f08-30-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-f489206466-31-1100.png",

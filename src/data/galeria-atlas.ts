@@ -1,4 +1,4 @@
-export const GALERIA_ATLAS: string[] = [
+export const atlasFotos: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-4df2fba85e-1-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-d8ec151061-18-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-4f85c49ab7-2-1100.png",

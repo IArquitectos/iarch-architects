@@ -1,4 +1,4 @@
-export const GALERIA_CASA_BLANCA: string[] = [
+export const casaBlancaFotos: string[] = [
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-7c28b4b6f8-21-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-ceaae5f825-2-1100.png",
   "https://mx-listing-images-prod.s3.amazonaws.com/venta-61bdf7701d-3-1100.png",
