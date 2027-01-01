@@ -1973,7 +1973,7 @@ function Inmuebles() {
                     ) : null}
                     {selected.gastosNum ? (
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Precio con gastos notariales</p>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Precio estimado con gastos notariales</p>
                         <p className="mt-2 font-display text-xl">${selected.gastosNum.toLocaleString("es-MX")} MXN</p>
                       </div>
                     ) : null}
