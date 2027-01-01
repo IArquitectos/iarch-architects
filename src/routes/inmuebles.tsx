@@ -155,7 +155,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Superficie", "46 m²"]],
     descripcion: "Casa dúplex en Galaxia Bonito Jalisco, El Salto. Lista para habitar.",
-    precioNum: 540000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 540000, gastosNum: 576000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
     img: valleTejedaFotos[0],
@@ -170,7 +171,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "45 m²"], ["Terreno", "59.40 m²"]],
     descripcion: "Casa dúplex en Valle de Tejeda, Tlajomulco de Zúñiga.",
-    precioNum: 724200, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 724200, gastosNum: 772000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 45, terrenoM2: 59.4, estac: 1,
   },
   {
     img: cimaSolFotos[0],
@@ -185,7 +187,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "47 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Cima del Sol II, Tlajomulco de Zúñiga.",
-    precioNum: 770000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 770000, gastosNum: 821000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 47, terrenoM2: 85, estac: 1,
   },
   {
     img: terravistaFotos[0],
@@ -200,7 +203,8 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Terravista, zona Tesistán, Zapopan.",
-    precioNum: 960000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 0,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 960000, gastosNum: 1023000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 0,
   },
   {
     img: ranchoCruzFotos[0],
@@ -215,7 +219,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"]],
     descripcion: "Casa dúplex en Rancho de la Cruz, Tonalá.",
-    precioNum: 976000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 976000, gastosNum: 1040000, estado: "Jalisco", municipio: "Tonalá", recamaras: 2, estac: 1,
   },
   {
     img: almaterraFotos[0],
@@ -230,7 +235,8 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Superficie", "48 m²"]],
     descripcion: "Departamento en Almaterra, Zapopan.",
-    precioNum: 1160000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
+    credito: "Recursos propios, Bancario",
+    precioNum: 1160000, gastosNum: 1236000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, estac: 1,
   },
   {
     img: fotoTerreno,
@@ -268,7 +274,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "46 m²"], ["Terreno", "46 m²"]],
     descripcion: "Casa unifamiliar en Los Ruiseñores, Zapopan. Fotos en actualización.",
-    precioNum: 734400, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 734400, gastosNum: 783000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 46, terrenoM2: 46, estac: 1,
   },
   {
     img: logoLlave,
@@ -283,7 +290,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "44 m²"], ["Terreno", "71 m²"]],
     descripcion: "Casa unifamiliar en Villa Fontana, Tlajomulco de Zúñiga. Fotos en actualización.",
-    precioNum: 734400, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 71, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 734400, gastosNum: 783000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 1, construccion: 44, terrenoM2: 71, estac: 1,
   },
   {
     img: estadioFotos[0],
@@ -298,7 +306,8 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "1"], ["Construcción", "53 m²"], ["Terreno", "53 m²"]],
     descripcion: "Departamento en Infonavit Estadio, Guadalajara, en cuarto piso.",
-    precioNum: 1380000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 2, banos: 1, construccion: 53, terrenoM2: 53, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 1380000, gastosNum: 1470000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 2, banos: 1, construccion: 53, terrenoM2: 53, estac: 1,
   },
   {
     img: realValleFotos[0],
@@ -313,7 +322,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "89 m²"], ["Terreno", "74 m²"]],
     descripcion: "Casa dúplex en Real del Valle, Tlajomulco de Zúñiga. Lista para habitar.",
-    precioNum: 1550000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 2, construccion: 89, terrenoM2: 74, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 1550000, gastosNum: 1651000, estado: "Jalisco", municipio: "Tlajomulco de Zúñiga", recamaras: 2, banos: 2, construccion: 89, terrenoM2: 74, estac: 1,
   },
   {
     img: casaBlancaFotos[0],
@@ -328,7 +338,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "95 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa dúplex en Real Casa Blanca, Zapopan. Lista para habitar.",
-    precioNum: 1871130, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 95, terrenoM2: 85, estac: 2,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 1871130, gastosNum: 1993000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 95, terrenoM2: 85, estac: 2,
   },
   {
     img: colinasRoblesFotos[0],
@@ -343,7 +354,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "82 m²"], ["Terreno", "80 m²"]],
     descripcion: "Casa en condominio en Colinas de Los Robles, Zapopan. Lista para habitar.",
-    precioNum: 2530000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 82, terrenoM2: 80, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 2530000, gastosNum: 2695000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 82, terrenoM2: 80, estac: 1,
   },
   {
     img: atlasFotos[0],
@@ -358,7 +370,7 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "4"], ["Baños", "3"], ["Cochera", "1"], ["Construcción", "211 m²"], ["Terreno", "108 m²"]],
     descripcion: "Casa unifamiliar de tres niveles en Atlas, Guadalajara. Lista para habitar.",
-    precioNum: 3990000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 4, banos: 3, construccion: 211, terrenoM2: 108, estac: 1,
+    precioNum: 3990000, gastosNum: 4250000, estado: "Jalisco", municipio: "Guadalajara", recamaras: 4, banos: 3, construccion: 211, terrenoM2: 108, estac: 1,
   },
   {
     img: GALERIA_ALTATERRA[0],
@@ -373,8 +385,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cochera", "2"], ["Construcción", "77 m²"], ["Terreno", "73 m²"]],
     descripcion: "Casa unifamiliar de dos pisos en Altaterra, Zapopan. Acepta Infonavit, crédito bancario, Fovissste, Cofinavit y recursos propios. Lista para habitar.",
-    credito: "Infonavit, crédito bancario, Fovissste, Cofinavit y recursos propios",
-    precioNum: 2390000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 77, terrenoM2: 73, estac: 2,
+    credito: "Recursos propios, Infonavit, Bancario, Fovissste, Cofinavit",
+    precioNum: 2390000, gastosNum: 2546000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 77, terrenoM2: 73, estac: 2,
   },
   {
     img: GALERIA_PUERTA_DEL_LLANO[0],
@@ -389,7 +401,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "96 m²"], ["Terreno", "85 m²"]],
     descripcion: "Casa en condominio en Puerta del Llano, Zapopan. Lista para habitar.",
-    precioNum: 2378857, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 96, terrenoM2: 85, estac: 2,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 2378857, gastosNum: 2534000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 3, construccion: 96, terrenoM2: 85, estac: 2,
   },
   {
     img: GALERIA_RINCONADAS[0],
@@ -404,7 +417,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "1"], ["Construcción", "92 m²"], ["Terreno", "66 m²"]],
     descripcion: "Casa en condominio de tres pisos en Rinconadas de Zapopan. Lista para habitar.",
-    precioNum: 2365000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 92, terrenoM2: 66, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 2365000, gastosNum: 2519000, estado: "Jalisco", municipio: "Zapopan", recamaras: 3, banos: 2, construccion: 92, terrenoM2: 66, estac: 1,
   },
   {
     img: GALERIA_PARQUES_DEL_BOSQUE[0],
@@ -419,7 +433,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "3"], ["Baños", "3"], ["Cochera", "2"], ["Construcción", "103 m²"], ["Terreno", "113 m²"]],
     descripcion: "Casa en condominio en Parques del Bosque, Tlaquepaque. Lista para habitar.",
-    precioNum: 2940000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 3, construccion: 103, terrenoM2: 113, estac: 2,
+    credito: "Recursos propios, Infonavit, Bancario, Cofinavit",
+    precioNum: 2940000, gastosNum: 3132000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 3, construccion: 103, terrenoM2: 113, estac: 2,
   },
   {
     img: GALERIA_ALMATERRA_PP[0],
@@ -434,7 +449,8 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "48 m²"], ["Piso", "1"]],
     descripcion: "Departamento en primer piso en Almaterra Residencial, Zapopan. Listo para habitar.",
-    precioNum: 1062000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
+    credito: "Recursos propios, Infonavit, Bancario",
+    precioNum: 1062000, gastosNum: 1132000, estado: "Jalisco", municipio: "Zapopan", recamaras: 2, banos: 1, construccion: 48, terrenoM2: 48, estac: 1,
   },
   {
     img: GALERIA_VALLE_DEL_SUR[0],
@@ -449,7 +465,8 @@ const properties: Property[] = [
     tipo: "Casas",
     specs: [["Recámaras", "3"], ["Baños", "2"], ["Cochera", "2"], ["Construcción", "142.5 m²"], ["Terreno", "103.8 m²"]],
     descripcion: "Casa unifamiliar en Residencial Valle del Sur, Tlaquepaque. Lista para habitar.",
-    precioNum: 3590000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 2, construccion: 142.5, terrenoM2: 103.8, estac: 2,
+    credito: "Recursos propios, Bancario, Cofinavit",
+    precioNum: 3590000, gastosNum: 3824000, estado: "Jalisco", municipio: "San Pedro Tlaquepaque", recamaras: 3, banos: 2, construccion: 142.5, terrenoM2: 103.8, estac: 2,
   },
   {
     img: GALERIA_TERRALZA[0],
@@ -719,8 +736,8 @@ const properties: Property[] = [
     tipo: "Departamentos",
     specs: [["Recámaras", "2"], ["Baños", "1"], ["Cajón de estacionamiento", "1"], ["Construcción", "45.85 m²"]],
     descripcion: "Departamento en planta alta en Las Lilas, El Salto. Se acepta crédito bancario y recursos propios.",
-    credito: "Crédito bancario y recursos propios",
-    precioNum: 535000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
+    credito: "Recursos propios, Bancario",
+    precioNum: 535000, gastosNum: 570000, estado: "Jalisco", municipio: "El Salto", recamaras: 2, banos: 1, construccion: 46, estac: 1,
   },
   {
     img: logoLlave,
