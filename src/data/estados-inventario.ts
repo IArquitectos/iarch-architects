@@ -63,6 +63,19 @@ export const estadosInventario: string[] = [
   "Jalisco", // Cañadas del Bosque 849
   "Jalisco", // San José del Castillo
   "Jalisco", // Sierra Izaña
+  "Jalisco", // Orfebre
+  "Jalisco", // Diana Central
+  "Jalisco", // Fuente Caliza
+  "Jalisco", // Paseo de los Agaves
+  "Jalisco", // La Azucena
+  "Jalisco", // Castaña
+  "Jalisco", // Jardín de la Primavera
+  "Jalisco", // Parques del Castillo
+  "Jalisco", // Villa Sur · Marsella TN
+  "Jalisco", // Villa Sur · Marsella SN
+  "Jalisco", // Mirador de los Encinos · Marsella SN
+  "Jalisco", // Mirador de los Encinos · Marsella 1N
+  "Jalisco", // Villa Burdeos 1800
 ];
 
 export const totalEstados = new Set(estadosInventario).size;
