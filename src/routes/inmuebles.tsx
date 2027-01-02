@@ -322,8 +322,21 @@ function Inmuebles() {
   const propsOp = properties.filter((p) => (p.operacion || "venta") === op);
   const estados = [...new Set(propsOp.map((p) => p.estado))];
   const municipios = [...new Set(propsOp.map((p) => p.municipio))];
-  const recOpts = [...new Set(propsOp.map((p) => p.recamaras).filter((n): n is number => n != null))].sort();
-  const banosOpts = [...new Set(propsOp.map((p) => p.banos).filter((n): n is number => n != null))].sort();
+  // Recámaras, baños y estacionamiento: la lista llega hasta el valor máximo
+  // que exista hoy en el catálogo de la operación activa. Si entra una
+  // propiedad con un valor mayor, la lista crece; si sale, se regresa.
+  const maxRec = Math.max(0, ...propsOp.map((p) => p.recamaras ?? 0));
+  const maxBanos = Math.max(0, ...propsOp.map((p) => p.banos ?? 0));
+  const maxEstac = Math.max(0, ...propsOp.map((p) => p.estac ?? 0));
+  const rangoHasta = (max: number) => Array.from({ length: max }, (_, i) => i + 1);
+  const recOpts = rangoHasta(maxRec);
+  const banosOpts = rangoHasta(maxBanos);
+  const estacOpts = rangoHasta(maxEstac);
+  useEffect(() => {
+    setFRec((prev) => prev.filter((n) => n <= maxRec));
+    setFBanos((prev) => prev.filter((n) => n <= maxBanos));
+    setFEstac((prev) => prev.filter((n) => n <= maxEstac));
+  }, [maxRec, maxBanos, maxEstac]);
 
   const numFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length;
   const hayFiltros = numFiltros > 0 || busqueda !== "";
@@ -349,7 +362,7 @@ function Inmuebles() {
     if (fBanos.length && (p.banos == null || !fBanos.includes(p.banos))) return false;
     if (fConst.length && (p.construccion == null || !fConst.some((i) => construccionRangos[i].test(p.construccion!)))) return false;
     if (fTerr.length && (p.terrenoM2 == null || !fTerr.some((i) => terrenoRangos[i].test(p.terrenoM2!)))) return false;
-    if (fEstac.length && (p.estac == null || !fEstac.some((n) => (n === 2 ? p.estac! >= 2 : p.estac === n)))) return false;
+    if (fEstac.length && (p.estac == null || !fEstac.includes(p.estac))) return false;
     return true;
   });
 
@@ -429,7 +442,7 @@ function Inmuebles() {
       {seccion("Precio", precioRangos.map((r, i) => checkRow(fPrecio.includes(i), r.label, () => toggleN(fPrecio, i, setFPrecio))))}
       {seccion("Recámaras", recOpts.map((n) => checkRow(fRec.includes(n), `${n} recámaras`, () => toggleN(fRec, n, setFRec))))}
       {seccion("Baños", banosOpts.map((n) => checkRow(fBanos.includes(n), `${n} baño${n > 1 ? "s" : ""}`, () => toggleN(fBanos, n, setFBanos))))}
-      {seccion("Estacionamiento", [1, 2].map((n) => checkRow(fEstac.includes(n), n === 2 ? "2 o más" : "1", () => toggleN(fEstac, n, setFEstac))))}
+      {seccion("Estacionamiento", estacOpts.map((n) => checkRow(fEstac.includes(n), `${n}`, () => toggleN(fEstac, n, setFEstac))))}
       {seccion("Construcción", construccionRangos.map((r, i) => checkRow(fConst.includes(i), r.label, () => toggleN(fConst, i, setFConst))))}
       {seccion("Terreno", terrenoRangos.map((r, i) => checkRow(fTerr.includes(i), r.label, () => toggleN(fTerr, i, setFTerr))))}
     </>
