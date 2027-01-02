@@ -775,11 +775,13 @@ function Inmuebles() {
             </p>
           )}
 
+          {!esLlave && (
           <div className="flex gap-3 mb-6 lg:hidden">
             <button onClick={() => setVistaMapa(!vistaMapa)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
               {vistaMapa ? <><List size={14} /> Listado</> : <><Map size={14} /> Mapa</>}
             </button>
           </div>
+          )}
           <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
             <aside className="hidden lg:block lg:sticky lg:top-28">
               <div className="flex items-center justify-between">
@@ -801,8 +803,56 @@ function Inmuebles() {
               {vistaMapa ? <><List size={14} /> Ver en listado</> : <><Map size={14} /> Ver en mapa</>}
             </button>
           </div>
+          {esLlave && list.length > 0 && (
+            <div className="lg:hidden">
+              <MapaInmuebles
+                altoClass="h-[40vh]"
+                items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
+                onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); } }}
+              />
+              {list.some((p) => !p.lat || !p.lng) && (
+                <p className="mt-3 text-xs text-muted-foreground">{list.filter((p) => !p.lat || !p.lng).length} propiedad{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "es"} sin ubicación exacta no se muestra{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en el mapa; sí aparece{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en las tarjetas de abajo.</p>
+              )}
+              <div className="mt-4 overflow-hidden rounded-3xl bg-white shadow-[0_10px_36px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
+                <div
+                  className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  onScroll={(e) => {
+                    const el = e.currentTarget;
+                    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 240 && visibles < list.length) {
+                      setVisibles((v) => Math.min(v + 48, list.length));
+                    }
+                  }}
+                >
+                  {listaVista.slice(0, visibles).map((p) => (
+                    <article key={p.ficha} className="min-w-full snap-center">
+                      <div
+                        className="relative aspect-[16/10] cursor-pointer overflow-hidden"
+                        onClick={() => { setSelected(p); setFotoIdx(0); }}
+                      >
+                        <img src={imgDe(p.img)} alt={p.name} loading="lazy" width={900} height={563} className="h-full w-full object-cover" />
+                      </div>
+                      <div className="p-4">
+                        <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                          <MapPin size={12} /> {p.loc}
+                        </p>
+                        <h3
+                          className="mt-1.5 cursor-pointer font-display text-xl leading-tight"
+                          onClick={() => { setSelected(p); setFotoIdx(0); }}
+                        >
+                          {p.name}
+                        </h3>
+                        <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
+                        <p className="mt-2 font-display text-2xl">{p.price}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-3 text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Desliza para ver una por una</p>
+            </div>
+          )}
           {vistaMapa && list.length > 0 ? (
-            <div>
+            <div className={esLlave ? "hidden lg:block" : undefined}>
               <MapaInmuebles
                 items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
                 onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); setVistaMapa(false); } }}
@@ -824,7 +874,7 @@ function Inmuebles() {
               </div>
             )
           ) : (
-            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
+            <div className={esLlave ? "hidden lg:grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6" : "grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6"}>
               {listaVista.slice(0, visibles).map((p, i) => (
                 <Reveal key={p.ficha} delay={(i % 12) * 50}>
                   <article className="group">

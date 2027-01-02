@@ -38,9 +38,11 @@ function cargarLeaflet(): Promise<any> {
 export function MapaInmuebles({
   items,
   onVerFicha,
+  altoClass,
 }: {
   items: PinMapa[];
   onVerFicha: (ficha: string) => void;
+  altoClass?: string;
 }) {
   const contRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -111,7 +113,7 @@ export function MapaInmuebles({
   return (
     <div
       ref={contRef}
-      className="w-full h-[68vh] lg:h-[600px] border border-border/60"
+      className={`w-full ${altoClass ?? "h-[68vh] lg:h-[600px]"} border border-border/60`}
       style={{ zIndex: 0 }}
     />
   );
