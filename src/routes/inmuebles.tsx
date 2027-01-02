@@ -622,7 +622,7 @@ function Inmuebles() {
       {(!esLlave || busco || selected) && (
       <section className={`pb-24 ${esLlave ? "anim-resultados" : ""}`} id="resultados">
         <div className="container-edit">
-          <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
+          <div className="flex flex-nowrap gap-2 mb-12 border-b border-border/60 pb-4 overflow-x-auto sticky top-20 z-30 bg-[var(--lino)] -mx-4 px-4 pt-3 lg:hidden">
             <span className="shrink-0 whitespace-nowrap self-center text-[12px] text-muted-foreground">Tipo de crédito aceptado:</span>
             {creditosAceptados.map((c) => (
               <button
@@ -637,7 +637,29 @@ function Inmuebles() {
             ))}
             <button
               onClick={() => { setSoloFavs(!soloFavs); setSelected(null); }}
-              className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${esLlave ? "hidden lg:inline-flex" : "inline-flex"} items-center gap-1.5 ${
+              className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${esLlave ? "hidden" : "inline-flex"} items-center gap-1.5 ${
+                soloFavs ? "bg-[var(--terracota)] text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
+              }`}
+            >
+              <Heart size={12} fill={soloFavs ? "currentColor" : "none"} /> Favoritos{favs.length > 0 ? ` (${favs.length})` : ""}
+            </button>
+          </div>
+
+          <div className="hidden lg:flex flex-wrap gap-2 mb-12 border-b border-border/60 pb-6">
+            {categories.map((c) => (
+              <button
+                key={c}
+                onClick={() => { setCat(c); setSelected(null); }}
+                className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
+                  cat === c ? "bg-foreground text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
+                }`}
+              >
+                {c === "Oportunidad" ? "Oportunidad (De Contado)" : c}
+              </button>
+            ))}
+            <button
+              onClick={() => { setSoloFavs(!soloFavs); setSelected(null); }}
+              className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 inline-flex items-center gap-1.5 ${
                 soloFavs ? "bg-[var(--terracota)] text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
               }`}
             >
