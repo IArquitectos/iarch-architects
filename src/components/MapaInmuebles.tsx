@@ -61,10 +61,9 @@ export function MapaInmuebles({
         if (cancelado || !contRef.current) return;
         if (!mapRef.current) {
           const map = L.map(contRef.current, { scrollWheelZoom: true });
-          L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-            attribution: "&copy; OpenStreetMap &copy; CARTO",
-            subdomains: "abcd",
-            maxZoom: 20,
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+            attribution: "&copy; Esri &copy; OpenStreetMap contributors",
+            maxZoom: 19,
           }).addTo(map);
           layerRef.current = L.layerGroup().addTo(map);
           mapRef.current = map;

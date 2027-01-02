@@ -809,7 +809,7 @@ function Inmuebles() {
             </button>
           </div>
           {esLlave && list.length > 0 && (
-            <div ref={refZona} className="relative -mx-4 -mb-24 w-[calc(100%+2rem)] min-w-0 max-w-none overflow-hidden lg:hidden" style={{ height: "calc(100svh - 268px)", minHeight: 430 }}>
+            <div ref={refZona} className="relative -mx-6 -mb-24 w-[calc(100%+3rem)] min-w-0 max-w-none overflow-hidden lg:hidden" style={{ height: "calc(100svh - 268px)", minHeight: 430 }}>
               <div className="absolute inset-0">
                 <MapaInmuebles
                   sinBorde
