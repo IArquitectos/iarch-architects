@@ -40,7 +40,11 @@ export function Navbar({ soloMarca = false }: { soloMarca?: boolean }) {
       }`}
     >
       <div className="container-edit flex items-center justify-between h-20">
-        <Link to={soloMarca ? "/inmuebles" : "/"} className="flex items-center gap-2.5 group">
+        <Link
+          to={soloMarca ? "/inmuebles" : "/"}
+          onClick={soloMarca ? (e) => { if (window.location.pathname.startsWith("/inmuebles")) { e.preventDefault(); window.dispatchEvent(new Event("lm-inicio")); } } : undefined}
+          className="flex items-center gap-2.5 group"
+        >
           {soloMarca && <img src={faviconLlave} alt="Llave en Mano" className="h-10 w-10 object-contain" />}
           <span className="flex items-baseline gap-1">
             <span className="font-display text-2xl leading-none tracking-tight text-foreground">{marca}</span>

@@ -158,6 +158,28 @@ function Inmuebles() {
     window.addEventListener("popstate", alCambiar);
     return () => window.removeEventListener("popstate", alCambiar);
   }, [esLlave]);
+  // Toque/clic en el logo o la palabra «Llave en Mano»: volver a la pantalla
+  // de inicio desde donde sea (resultados o ficha abierta), todo limpio.
+  useEffect(() => {
+    if (!esLlave) return;
+    const alInicio = () => {
+      setSelected(null);
+      limpiar();
+      setOp("venta");
+      setCat("Todos");
+      setSoloFavs(false);
+      setVistaMapa(false);
+      setBusco(false);
+      setRegreso(true);
+      if (empujeRef.current) {
+        history.replaceState({}, "");
+        empujeRef.current = false;
+      }
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("lm-inicio", alInicio);
+    return () => window.removeEventListener("lm-inicio", alInicio);
+  }, [esLlave]);
   useEffect(() => {
     try {
       localStorage.setItem("lm-favoritos", JSON.stringify(favs));
