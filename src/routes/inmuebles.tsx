@@ -21,6 +21,37 @@ export const Route = createFileRoute("/inmuebles")({
 
 const WHATSAPP = "https://wa.me/message/TUG6HYDJNVFVE1";
 
+// El icono de pin abre SOLO la ubicación del lugar; el botón «Cómo llegar» abre la ruta.
+function paramDe(url: string, param: string): string | null {
+  try {
+    return new URL(url).searchParams.get(param);
+  } catch {
+    return null;
+  }
+}
+
+function urlUbicacion(p: Property): string {
+  if (p.lat && p.lng) return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+  if (p.mapa) {
+    if (p.mapa.includes("/maps/search/")) return p.mapa;
+    const dest = paramDe(p.mapa, "destination");
+    if (dest) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest)}`;
+    return p.mapa;
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.loc}`)}`;
+}
+
+function urlComoLlegar(p: Property): string {
+  if (p.mapa) {
+    if (p.mapa.includes("/maps/dir/")) return p.mapa;
+    const q = paramDe(p.mapa, "query");
+    if (q) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
+    return p.mapa;
+  }
+  if (p.lat && p.lng) return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.name}, ${p.loc}`)}`;
+}
+
 const categories = ["Todos", "Casas", "Departamentos", "Terrenos", "Oportunidad"] as const;
 
 const precioRangos = [
@@ -238,7 +269,7 @@ function Inmuebles() {
                             </button>
                             {selected.mapa && (
                               <a
-                                href={selected.mapa}
+                                href={urlUbicacion(selected)}
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="Ver ubicación"
@@ -325,7 +356,7 @@ function Inmuebles() {
                     </a>
                     {selected.mapa && (
                       <a
-                        href={selected.mapa}
+                        href={urlComoLlegar(selected)}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors duration-500"
