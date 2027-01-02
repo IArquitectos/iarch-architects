@@ -79,6 +79,68 @@ const terrenoRangos = [
   { label: "Más de 100 m²", test: (n: number) => n > 100 },
 ] as const;
 
+function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void }) {
+  const [fotoIdx, setFotoIdx] = useState(0);
+  const fotos = (p.galeria && p.galeria.length > 0 ? p.galeria : [p.img]).map(imgDe);
+  const total = fotos.length;
+  const maxPuntos = 7;
+  let inicioPuntos = 0;
+  if (total > maxPuntos) {
+    inicioPuntos = Math.min(Math.max(fotoIdx - 3, 0), total - maxPuntos);
+  }
+  const puntos = fotos.slice(inicioPuntos, inicioPuntos + maxPuntos);
+  return (
+    <article className="shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_10px_36px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
+      <div className="relative">
+        <div
+          className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [touch-action:pan-x_pan-y] [&::-webkit-scrollbar]:hidden"
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            if (el.clientWidth > 0) {
+              const idx = Math.round(el.scrollLeft / el.clientWidth);
+              if (idx !== fotoIdx) setFotoIdx(Math.max(0, Math.min(idx, total - 1)));
+            }
+          }}
+        >
+          {fotos.map((f, i) => (
+            <div
+              key={i}
+              className="relative aspect-[4/3] w-full shrink-0 cursor-pointer snap-center overflow-hidden"
+              onClick={onOpen}
+            >
+              <img src={f} alt={p.name} loading="lazy" width={900} height={675} className="absolute inset-0 h-full w-full object-cover" />
+            </div>
+          ))}
+        </div>
+        {total > 1 && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-2.5 flex items-center justify-center gap-1.5">
+            {puntos.map((_, i) => {
+              const real = inicioPuntos + i;
+              const activo = real === fotoIdx;
+              return (
+                <span
+                  key={real}
+                  className={`rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.45)] ${activo ? "h-2 w-2 bg-white" : "h-1.5 w-1.5 bg-white/55"}`}
+                />
+              );
+            })}
+          </div>
+        )}
+      </div>
+      <div className="p-4">
+        <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          <MapPin size={12} /> {p.loc}
+        </p>
+        <h3 className="mt-1.5 cursor-pointer font-display text-xl leading-tight" onClick={onOpen}>
+          {p.name}
+        </h3>
+        <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
+        <p className="mt-2 font-display text-2xl">{p.price}</p>
+      </div>
+    </article>
+  );
+}
+
 function Inmuebles() {
   const { propiedades: datos, esLlave } = Route.useLoaderData();
   const properties = useMemo(() => ordenarPropiedades(datos), [datos]);
@@ -813,38 +875,18 @@ function Inmuebles() {
               {list.some((p) => !p.lat || !p.lng) && (
                 <p className="mt-3 text-xs text-muted-foreground">{list.filter((p) => !p.lat || !p.lng).length} propiedad{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "es"} sin ubicación exacta no se muestra{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en el mapa; sí aparece{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en las tarjetas de abajo.</p>
               )}
-              <div className="mt-4 overflow-hidden rounded-3xl bg-white shadow-[0_10px_36px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
-                <div
-                  className="h-[47vh] snap-y snap-mandatory overflow-y-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  onScroll={(e) => {
-                    const el = e.currentTarget;
-                    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240 && visibles < list.length) {
-                      setVisibles((v) => Math.min(v + 48, list.length));
-                    }
-                  }}
-                >
+              <div
+                className="mt-3 h-[54vh] overflow-y-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                onScroll={(e) => {
+                  const el = e.currentTarget;
+                  if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240 && visibles < list.length) {
+                    setVisibles((v) => Math.min(v + 48, list.length));
+                  }
+                }}
+              >
+                <div className="flex flex-col gap-5 px-0.5 py-1">
                   {listaVista.slice(0, visibles).map((p) => (
-                    <article key={p.ficha} className="flex h-full snap-start flex-col">
-                      <div
-                        className="relative min-h-0 flex-1 cursor-pointer overflow-hidden"
-                        onClick={() => { setSelected(p); setFotoIdx(0); }}
-                      >
-                        <img src={imgDe(p.img)} alt={p.name} loading="lazy" width={900} height={563} className="absolute inset-0 h-full w-full object-cover" />
-                      </div>
-                      <div className="shrink-0 p-4">
-                        <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                          <MapPin size={12} /> {p.loc}
-                        </p>
-                        <h3
-                          className="mt-1.5 cursor-pointer font-display text-xl leading-tight"
-                          onClick={() => { setSelected(p); setFotoIdx(0); }}
-                        >
-                          {p.name}
-                        </h3>
-                        <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
-                        <p className="mt-2 font-display text-2xl">{p.price}</p>
-                      </div>
-                    </article>
+                    <TarjetaMovil key={p.ficha} p={p} onOpen={() => { setSelected(p); setFotoIdx(0); }} />
                   ))}
                 </div>
               </div>
