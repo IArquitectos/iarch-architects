@@ -815,23 +815,23 @@ function Inmuebles() {
               )}
               <div className="mt-4 overflow-hidden rounded-3xl bg-white shadow-[0_10px_36px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
                 <div
-                  className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  className="h-[47vh] snap-y snap-mandatory overflow-y-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   onScroll={(e) => {
                     const el = e.currentTarget;
-                    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 240 && visibles < list.length) {
+                    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240 && visibles < list.length) {
                       setVisibles((v) => Math.min(v + 48, list.length));
                     }
                   }}
                 >
                   {listaVista.slice(0, visibles).map((p) => (
-                    <article key={p.ficha} className="w-full shrink-0 grow-0 basis-full snap-center">
+                    <article key={p.ficha} className="flex h-full snap-start flex-col">
                       <div
-                        className="relative aspect-[16/10] cursor-pointer overflow-hidden"
+                        className="relative min-h-0 flex-1 cursor-pointer overflow-hidden"
                         onClick={() => { setSelected(p); setFotoIdx(0); }}
                       >
-                        <img src={imgDe(p.img)} alt={p.name} loading="lazy" width={900} height={563} className="h-full w-full object-cover" />
+                        <img src={imgDe(p.img)} alt={p.name} loading="lazy" width={900} height={563} className="absolute inset-0 h-full w-full object-cover" />
                       </div>
-                      <div className="p-4">
+                      <div className="shrink-0 p-4">
                         <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                           <MapPin size={12} /> {p.loc}
                         </p>
@@ -848,7 +848,7 @@ function Inmuebles() {
                   ))}
                 </div>
               </div>
-              <p className="mt-3 text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Desliza para ver una por una</p>
+              <p className="mt-3 text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Desliza hacia abajo para ver una por una</p>
             </div>
           )}
           {vistaMapa && list.length > 0 ? (
