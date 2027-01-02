@@ -373,13 +373,15 @@ function Inmuebles() {
               <div className="relative mt-5">
                 <select
                   aria-label="Tipo de propiedad"
-                  value={cat === "Casas" || cat === "Departamentos" ? cat : "Todos"}
+                  value={cat}
                   onChange={(e) => { setCat(e.target.value as (typeof categories)[number]); setSelected(null); }}
                   className="w-full appearance-none rounded-2xl bg-white px-4 py-4 text-[16px] text-neutral-800 shadow-[0_2px_12px_rgba(0,0,0,0.07)] ring-1 ring-black/5 outline-none"
                 >
                   <option value="Todos">Todos los tipos</option>
                   <option value="Casas">Casa</option>
                   <option value="Departamentos">Departamento</option>
+                  <option value="Terrenos">Terreno</option>
+                  <option value="Oportunidad">Oportunidad (De Contado)</option>
                 </select>
                 <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400" />
               </div>
@@ -435,7 +437,7 @@ function Inmuebles() {
                   cat === c ? "bg-foreground text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
                 }`}
               >
-                {c}
+                {c === "Oportunidad" ? "Oportunidad (De Contado)" : c}
               </button>
             ))}
             <button
