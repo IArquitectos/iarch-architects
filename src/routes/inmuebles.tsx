@@ -733,9 +733,6 @@ function Inmuebles() {
           )}
 
           <div className="flex gap-3 mb-6 lg:hidden">
-            <button onClick={() => setFiltrosMovil(true)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
-              <SlidersHorizontal size={14} /> Filtros
-            </button>
             <button onClick={() => setVistaMapa(!vistaMapa)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
               {vistaMapa ? <><List size={14} /> Listado</> : <><Map size={14} /> Mapa</>}
             </button>
