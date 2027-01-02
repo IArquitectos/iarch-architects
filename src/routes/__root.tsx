@@ -12,6 +12,7 @@ import appCss from "../styles.css?url";
 import { Navbar } from "../components/Navbar";
 import { faviconLlave } from "../data/favicon-llave";
 import { Footer } from "../components/Footer";
+import { getEsLlave } from "../lib/propiedades";
 
 function NotFoundComponent() {
   return (
@@ -70,6 +71,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" },
     ],
   }),
+  loader: async () => ({ esLlave: await getEsLlave() }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -87,14 +89,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { esLlave } = Route.useLoaderData();
   return (
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen flex flex-col">
-        <Navbar />
+        <Navbar soloMarca={esLlave} />
         <main className="flex-1 relative z-[2]">
           <Outlet />
         </main>
-        <Footer />
+        {!esLlave && <Footer />}
       </div>
     </QueryClientProvider>
   );

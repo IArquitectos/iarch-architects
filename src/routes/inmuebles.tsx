@@ -258,7 +258,7 @@ function Inmuebles() {
         <div className="container-edit">
           <Reveal>
             <div
-              className="mx-auto max-w-2xl rounded-[28px] bg-white/90 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(1,36,97,0.28)] ring-1 ring-black/5 px-5 py-6 sm:px-7"
+              className="mx-auto max-w-2xl rounded-[28px] bg-white/90 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(196,136,106,0.35)] ring-1 ring-black/5 px-5 py-6 sm:px-7"
               style={{ fontFamily: "-apple-system, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif" }}
             >
               <div className="flex divide-x divide-neutral-200" role="tablist" aria-label="Operación">
@@ -268,7 +268,7 @@ function Inmuebles() {
                     role="tab"
                     aria-selected={op === v}
                     onClick={() => { setOp(v); setSelected(null); }}
-                    className={`relative flex-1 pb-3 text-center text-[17px] transition-colors ${op === v ? "font-semibold text-[#012461]" : "text-neutral-400 hover:text-neutral-600"}`}
+                    className={`relative flex-1 pb-3 text-center text-[17px] transition-colors ${op === v ? "font-semibold text-[var(--terracota)]" : "text-neutral-400 hover:text-neutral-600"}`}
                   >
                     {label}
                     {op === v && <span className="absolute left-1/2 -translate-x-1/2 bottom-0 h-[3px] w-10 rounded-full bg-[#C9A24B]" />}
@@ -313,14 +313,14 @@ function Inmuebles() {
                   setBusqueda(texto.trim());
                   document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="mt-4 w-full rounded-2xl bg-[#012461] py-4 text-[17px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(1,36,97,0.55)] transition-all hover:bg-[#0A3276] active:scale-[0.99]"
+                className="mt-4 w-full rounded-2xl bg-[var(--terracota)] py-4 text-[17px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(196,136,106,0.65)] transition-all hover:bg-[var(--negro)] active:scale-[0.99]"
               >
                 <span className="inline-flex items-center gap-2"><Search size={18} /> Buscar</span>
               </button>
               {busqueda && (
                 <p className="mt-3 text-center text-[13px] text-neutral-500">
                   Resultados para «{busqueda}» ·{" "}
-                  <button onClick={() => { setBusqueda(""); setTexto(""); }} className="font-medium text-[#012461] underline underline-offset-2">
+                  <button onClick={() => { setBusqueda(""); setTexto(""); }} className="font-medium text-[var(--terracota)] underline underline-offset-2">
                     Quitar
                   </button>
                 </p>

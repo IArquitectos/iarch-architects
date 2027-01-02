@@ -59,6 +59,18 @@ export function ordenarPropiedades(lista: Property[]): Property[] {
   });
 }
 
+// ¿La visita viene por llaveenmano.mx? Ese dominio muestra solo el catálogo,
+// sin menú al resto del sitio (decisión de Ivan, 1 ene 2027).
+export const getEsLlave = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const { getRequestHeader } = await import("@tanstack/react-start/server");
+    const host = getRequestHeader("host") ?? "";
+    return host.includes("llaveenmano.mx");
+  } catch {
+    return false;
+  }
+});
+
 function sqlDe() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL no está configurada");

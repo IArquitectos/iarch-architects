@@ -11,7 +11,7 @@ const links = [
   { to: "/proyectos", label: "Proyectos" },
 ] as const;
 
-export function Navbar() {
+export function Navbar({ soloMarca = false }: { soloMarca?: boolean }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // Marca por seccion (reparto de Ivan): Inmuebles = Llave en Mano,
   // Proyectos = IArquitectos, el resto = Grupo Inmobiliario Mx.
@@ -39,11 +39,22 @@ export function Navbar() {
       }`}
     >
       <div className="container-edit flex items-center justify-between h-20">
-        <Link to="/" className="flex items-baseline gap-1 group">
+        <Link to={soloMarca ? "/inmuebles" : "/"} className="flex items-baseline gap-1 group">
           <span className="font-display text-2xl leading-none tracking-tight text-foreground">{marca}</span>
           <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
         </Link>
 
+        {soloMarca ? (
+          <a
+            href="https://wa.me/message/TUG6HYDJNVFVE1"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center px-5 py-2.5 text-[12px] leading-none uppercase tracking-[0.2em] border border-foreground/80 text-foreground hover:bg-foreground hover:text-[var(--lino)] transition-all duration-500"
+          >
+            WhatsApp
+          </a>
+        ) : (
+        <>
         <nav className="hidden lg:flex items-center gap-9">
           {links.map((l) => (
             <Link
@@ -74,9 +85,12 @@ export function Navbar() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </>
+        )}
       </div>
 
       {/* Mobile menu */}
+      {!soloMarca && (
       <div
         className={`lg:hidden overflow-hidden transition-all duration-500 ease-out bg-[var(--lino)] border-t border-border ${
           open ? "max-h-[600px]" : "max-h-0"
@@ -102,6 +116,7 @@ export function Navbar() {
           </Link>
         </nav>
       </div>
+      )}
     </header>
   );
 }
