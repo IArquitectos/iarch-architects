@@ -76,6 +76,25 @@ export function MapaInmuebles({
           });
         }
         const map = mapRef.current;
+        // Calles y avenidas en escala de grises (el estilo base las pinta
+        // amarillas): principales mas marcadas, secundarias suaves, calles
+        // blancas con borde gris.
+        const recolorearCalles = () => {
+          try {
+            const capas = map.getStyle()?.layers || [];
+            capas.forEach((c: any) => {
+              if (c.type !== "line" || c["source-layer"] !== "transportation") return;
+              const id: string = c.id || "";
+              if (id.includes("rail") || id.includes("ferry") || id.includes("path")) return;
+              let color = "#ffffff";
+              if (id.includes("casing")) color = "#c6c9ce";
+              else if (id.includes("motorway") || id.includes("trunk")) color = "#a3a8ae";
+              else if (id.includes("primary")) color = "#b9bdc2";
+              else if (id.includes("secondary") || id.includes("tertiary")) color = "#d3d6da";
+              map.setPaintProperty(c.id, "line-color", color);
+            });
+          } catch {}
+        };
         const ponerPines = () => {
           if (cancelado) return;
           markersRef.current.forEach((m) => m.remove());
@@ -104,8 +123,8 @@ export function MapaInmuebles({
           setTimeout(() => mapRef.current && mapRef.current.resize(), 60);
           setTimeout(() => mapRef.current && mapRef.current.resize(), 500);
         };
-        if (map.loaded()) ponerPines();
-        else map.once("load", ponerPines);
+        if (map.loaded()) { recolorearCalles(); ponerPines(); }
+        else map.once("load", () => { recolorearCalles(); ponerPines(); });
       })
       .catch(() => {});
     return () => {
