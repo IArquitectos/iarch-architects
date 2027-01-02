@@ -140,13 +140,16 @@ export const getDetalle = createServerFn({ method: "GET" })
   .validator((d: string) => d)
   .handler(async ({ data }) => {
     const sql = sqlDe();
-    const filas = await sql`SELECT galeria, descripcion FROM propiedades WHERE id_ficha = ${data}`;
-    if (!filas.length) return { galeria: [] as string[], descripcion: "" };
+    const filas = await sql`SELECT galeria, descripcion, specs, mapa FROM propiedades WHERE id_ficha = ${data}`;
+    if (!filas.length) return { galeria: [] as string[], descripcion: "", specs: [] as [string, string][], mapa: "" };
     const f = filas[0] as Fila;
     const g = f.galeria;
+    const s = f.specs;
     return {
       galeria: (typeof g === "string" ? JSON.parse(g) : (g ?? [])) as string[],
       descripcion: f.descripcion != null ? String(f.descripcion) : "",
+      specs: (typeof s === "string" ? JSON.parse(s) : (s ?? [])) as [string, string][],
+      mapa: f.mapa != null ? String(f.mapa) : "",
     };
   });
 

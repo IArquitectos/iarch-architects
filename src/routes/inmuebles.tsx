@@ -4,9 +4,15 @@ import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, Ch
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
 import { TarjetaMovil } from "../components/TarjetaMovil";
-import { getPropiedades, getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
+import { getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
+import catalogoJson from "../data/catalogo.json";
 import { logoLlave } from "../data/logo-llave";
 import { faviconLlave } from "../data/favicon-llave";
+
+// Copia estatica del catalogo (generada desde Neon con generar-catalogo.js):
+// la pagina ya no consulta la base en cada visita; la ficha pide su detalle
+// (galeria, descripcion, specs y mapa) bajo demanda con getDetalle.
+const catalogo = catalogoJson as unknown as Property[];
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -18,7 +24,7 @@ export const Route = createFileRoute("/inmuebles")({
     ],
     links: [{ rel: "canonical", href: "/inmuebles" }],
   }),
-  loader: async () => ({ propiedades: await getPropiedades(), esLlave: await getEsLlave() }),
+  loader: async () => ({ propiedades: catalogo, esLlave: await getEsLlave() }),
   component: Inmuebles,
 });
 
@@ -131,6 +137,8 @@ function Inmuebles() {
   };
   const [galeriaSel, setGaleriaSel] = useState<string[] | null>(null);
   const [descSel, setDescSel] = useState("");
+  const [specsSel, setSpecsSel] = useState<[string, string][] | null>(null);
+  const [mapaSel, setMapaSel] = useState("");
   const [visibles, setVisibles] = useState(48);
   const [fEstado, setFEstado] = useState<string[]>([]);
   const [fMuni, setFMuni] = useState<string[]>([]);
@@ -317,6 +325,8 @@ function Inmuebles() {
   useEffect(() => {
     setGaleriaSel(null);
     setDescSel("");
+    setSpecsSel(null);
+    setMapaSel("");
     if (!selected) return;
     let vivo = true;
     getDetalle({ data: idDe(selected) })
@@ -324,6 +334,8 @@ function Inmuebles() {
         if (!vivo || !d) return;
         if (d.galeria && d.galeria.length > 0) setGaleriaSel(d.galeria);
         if (d.descripcion) setDescSel(d.descripcion);
+        if (d.specs && d.specs.length > 0) setSpecsSel(d.specs);
+        if (d.mapa) setMapaSel(d.mapa);
       })
       .catch(() => {});
     return () => {
@@ -436,6 +448,9 @@ function Inmuebles() {
     () => list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number })),
     [list]
   );
+  // La ficha abierta toma specs y mapa del detalle bajo demanda (la lista ya no los trae).
+  const mapaFicha = mapaSel || (selected?.mapa ?? "");
+  const specsFicha = specsSel ?? selected?.specs ?? [];
   const abrirFicha = useCallback((p: Property) => { setSelected(p); setFotoIdx(0); }, []);
 
   // La zona mapa/hoja se mide en el navegador: su alto exacto es lo que
@@ -723,9 +738,9 @@ function Inmuebles() {
                             >
                               <Heart size={18} fill={favs.includes(idDe(selected)) ? "var(--terracota)" : "none"} className={favs.includes(idDe(selected)) ? "text-[var(--terracota)]" : ""} />
                             </button>
-                            {selected.mapa && (
+                            {mapaFicha && (
                               <a
-                                href={urlUbicacion(selected)}
+                                href={urlUbicacion({ ...selected, mapa: mapaFicha })}
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label="Ver ubicación"
@@ -794,7 +809,7 @@ function Inmuebles() {
                   <p className="font-display text-4xl mt-6">{selected.price}</p>
                   <p className="mt-6 text-muted-foreground leading-relaxed">{descSel || selected.descripcion}</p>
                   <div className="mt-8 border-t border-border/60">
-                    {selected.specs.map(([k, v]) => (
+                    {specsFicha.map(([k, v]) => (
                       <div key={k} className="flex justify-between gap-6 py-3 border-b border-border/60">
                         <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{k}</span>
                         <span className="text-right font-medium">{v}</span>
@@ -810,9 +825,9 @@ function Inmuebles() {
                     >
                       {selected.operacion === "renta" ? "Me interesa rentarla" : selected.operacion === "preventa" ? "Quiero información" : "Quiero esta casa"} <ArrowRight size={13} />
                     </a>
-                    {selected.mapa && (
+                    {mapaFicha && (
                       <a
-                        href={urlComoLlegar(selected)}
+                        href={urlComoLlegar({ ...selected, mapa: mapaFicha })}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors duration-500"
