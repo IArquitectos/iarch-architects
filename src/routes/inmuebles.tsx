@@ -109,6 +109,12 @@ function Inmuebles() {
   const [op, setOp] = useState<"venta" | "renta" | "preventa">("venta");
   const [texto, setTexto] = useState("");
   const [busqueda, setBusqueda] = useState("");
+  const [busco, setBusco] = useState(false);
+  const ejecutarBusqueda = () => {
+    setBusqueda(texto.trim());
+    if (esLlave) setBusco(true);
+    setTimeout(() => document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }), 90);
+  };
   useEffect(() => {
     try {
       localStorage.setItem("lm-favoritos", JSON.stringify(favs));
@@ -118,7 +124,11 @@ function Inmuebles() {
     const q = new URLSearchParams(window.location.search).get("ficha");
     if (q) {
       const p = properties.find((x) => idDe(x) === q);
-      if (p) setSelected(p);
+      if (p) {
+        setSelected(p);
+        setBusco(true);
+        setTimeout(() => document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }), 120);
+      }
     }
   }, []);
   useEffect(() => {
@@ -243,9 +253,6 @@ function Inmuebles() {
 
   return (
     <>
-      {esLlave ? (
-        <div className="pt-24" />
-      ) : (
       <section className="pt-40 pb-12">
         <div className="container-edit">
           <Reveal>
@@ -256,7 +263,6 @@ function Inmuebles() {
           </Reveal>
         </div>
       </section>
-      )}
 
       <section className="pb-6">
         <div className="container-edit">
@@ -297,10 +303,7 @@ function Inmuebles() {
                   value={texto}
                   onChange={(e) => setTexto(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      setBusqueda(texto.trim());
-                      document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" });
-                    }
+                    if (e.key === "Enter") ejecutarBusqueda();
                   }}
                   list="sugerencias-busqueda"
                   placeholder="Ingresa una colonia o ciudad"
@@ -313,10 +316,7 @@ function Inmuebles() {
                 </datalist>
               </div>
               <button
-                onClick={() => {
-                  setBusqueda(texto.trim());
-                  document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={ejecutarBusqueda}
                 className="mt-4 w-full rounded-2xl bg-[var(--terracota)] py-4 text-[17px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(196,136,106,0.65)] transition-all hover:bg-[var(--negro)] active:scale-[0.99]"
               >
                 <span className="inline-flex items-center gap-2"><Search size={18} /> Buscar</span>
@@ -334,9 +334,10 @@ function Inmuebles() {
         </div>
       </section>
 
+      {(!esLlave || busco || selected) && (
       <section className="pb-24" id="resultados">
         <div className="container-edit">
-          <div className={`flex flex-nowrap lg:flex-wrap gap-2 ${esLlave ? "mb-6" : "mb-12"} border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0`}>
+          <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
             {categories.map((c) => (
               <button
                 key={c}
@@ -638,6 +639,7 @@ function Inmuebles() {
           )}
         </div>
       </section>
+      )}
     </>
   );
 }
