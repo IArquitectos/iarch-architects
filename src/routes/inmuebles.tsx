@@ -97,6 +97,7 @@ function Inmuebles() {
   const [vistaMapa, setVistaMapa] = useState(false);
   const [selected, setSelected] = useState<Property | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
+  const fotoTouch = useRef({ x: 0, y: 0 });
   const [galeriaSel, setGaleriaSel] = useState<string[] | null>(null);
   const [descSel, setDescSel] = useState("");
   const [visibles, setVisibles] = useState(48);
@@ -581,7 +582,18 @@ function Inmuebles() {
                     const total = fotos.length;
                     return (
                       <div>
-                        <div className="relative overflow-hidden aspect-[4/3] group/slide">
+                        <div
+                          className="relative overflow-hidden aspect-[4/3] group/slide"
+                          onTouchStart={(e) => { fotoTouch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+                          onTouchEnd={(e) => {
+                            if (total <= 1) return;
+                            const dx = e.changedTouches[0].clientX - fotoTouch.current.x;
+                            const dy = e.changedTouches[0].clientY - fotoTouch.current.y;
+                            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                              setFotoIdx(dx < 0 ? (fotoIdx + 1) % total : (fotoIdx - 1 + total) % total);
+                            }
+                          }}
+                        >
                           <img
                             src={fotos[fotoIdx]}
                             alt={selected.name}
@@ -624,14 +636,14 @@ function Inmuebles() {
                               <button
                                 onClick={() => setFotoIdx((fotoIdx - 1 + total) % total)}
                                 aria-label="Foto anterior"
-                                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-[var(--terracota)] transition-colors"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 hidden lg:flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-[var(--terracota)] transition-colors"
                               >
                                 <ChevronLeft size={20} />
                               </button>
                               <button
                                 onClick={() => setFotoIdx((fotoIdx + 1) % total)}
                                 aria-label="Foto siguiente"
-                                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-[var(--terracota)] transition-colors"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 hidden lg:flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-[var(--terracota)] transition-colors"
                               >
                                 <ChevronRight size={20} />
                               </button>
