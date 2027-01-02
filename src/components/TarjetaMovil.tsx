@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
 import { getGaleria, idDe, type Property } from "../lib/propiedades";
 import { logoLlave } from "../data/logo-llave";
@@ -16,7 +16,7 @@ const imgDe = (src: string) => (src === "logo-llave" ? logoLlave : src);
 
 const galeriaCache: Record<string, string[]> = {};
 
-export function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void }) {
+export const TarjetaMovil = memo(function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: (p: Property) => void }) {
   const [fotoIdx, setFotoIdx] = useState(0);
   const [galeria, setGaleria] = useState<string[] | null>(() => galeriaCache[idDe(p)] ?? null);
   const refTarjeta = useRef<HTMLElement>(null);
@@ -71,7 +71,7 @@ export function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void })
             <div
               key={i}
               className="relative aspect-[4/3] w-full shrink-0 cursor-pointer snap-center overflow-hidden"
-              onClick={onOpen}
+              onClick={() => onOpen(p)}
             >
               <img src={f} alt={p.name} loading="lazy" width={900} height={675} className="absolute inset-0 h-full w-full object-cover" />
             </div>
@@ -96,7 +96,7 @@ export function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void })
         <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
           <MapPin size={12} /> {p.loc}
         </p>
-        <h3 className="mt-1.5 cursor-pointer font-display text-xl leading-tight" onClick={onOpen}>
+        <h3 className="mt-1.5 cursor-pointer font-display text-xl leading-tight" onClick={() => onOpen(p)}>
           {p.name}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">{p.detail}</p>
@@ -104,4 +104,4 @@ export function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void })
       </div>
     </article>
   );
-}
+});

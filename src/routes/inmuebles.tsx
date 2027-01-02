@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, History, LandPlot, List, Map, MapPin, Navigation, Ruler, Search, Share2, SlidersHorizontal, Tag, User, X } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
@@ -90,6 +90,8 @@ function Inmuebles() {
   const [hojaPx, setHojaPx] = useState<number | null>(null);
   const arrastreHoja = useRef<{ y: number; h: number } | null>(null);
   const refZona = useRef<HTMLDivElement>(null);
+  const refHoja = useRef<HTMLDivElement>(null);
+  const [zonaAlto, setZonaAlto] = useState<number | null>(null);
   const arrastreInicio = useRef(0);
   const cerrarFiltros = () => { setFiltrosMovil(false); setArrastreFiltros(0); };
   // Con la hoja de filtros abierta, el fondo no se mueve.
@@ -365,13 +367,16 @@ function Inmuebles() {
   const hayFiltros = numFiltros > 0 || busqueda !== "";
   const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); setBusqueda(""); setTexto(""); };
 
-  const base =
-    cat === "Todos"
-      ? propsOp
-      : cat === "Oportunidad"
-        ? []
-        : propsOp.filter((p) => p.tipo === cat);
-  const list = base.filter((p) => {
+  const base = useMemo(
+    () =>
+      cat === "Todos"
+        ? propsOp
+        : cat === "Oportunidad"
+          ? []
+          : propsOp.filter((p) => p.tipo === cat),
+    [propsOp, cat]
+  );
+  const list = useMemo(() => base.filter((p) => {
     if (soloFavs && !favs.includes(idDe(p))) return false;
     if (busqueda) {
       const q = normalizar(busqueda);
@@ -387,7 +392,7 @@ function Inmuebles() {
     if (fTerr.length && (p.terrenoM2 == null || !fTerr.some((i) => terrenoRangos[i].test(p.terrenoM2!)))) return false;
     if (fEstac.length && (p.estac == null || !fEstac.includes(p.estac))) return false;
     return true;
-  });
+  }), [base, soloFavs, favs, busqueda, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac]);
 
   // Con «Ubicación actual» activa, los resultados se ordenan por cercanía:
   // primero las propiedades con coordenadas, de la más cercana a la más
@@ -399,13 +404,46 @@ function Inmuebles() {
     const s = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
     return 2 * 6371 * Math.asin(Math.sqrt(s));
   };
-  const listaVista = cercaDeMi
-    ? [...list].sort((a, b) => {
-        const da = a.lat != null && a.lng != null ? distanciaKm(cercaDeMi.lat, cercaDeMi.lng, a.lat, a.lng) : Number.POSITIVE_INFINITY;
-        const db = b.lat != null && b.lng != null ? distanciaKm(cercaDeMi.lat, cercaDeMi.lng, b.lat, b.lng) : Number.POSITIVE_INFINITY;
-        return da - db;
-      })
-    : list;
+  const listaVista = useMemo(
+    () =>
+      cercaDeMi
+        ? [...list].sort((a, b) => {
+            const da = a.lat != null && a.lng != null ? distanciaKm(cercaDeMi.lat, cercaDeMi.lng, a.lat, a.lng) : Number.POSITIVE_INFINITY;
+            const db = b.lat != null && b.lng != null ? distanciaKm(cercaDeMi.lat, cercaDeMi.lng, b.lat, b.lng) : Number.POSITIVE_INFINITY;
+            return da - db;
+          })
+        : list,
+    [list, cercaDeMi]
+  );
+  const itemsMapa = useMemo(
+    () => list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number })),
+    [list]
+  );
+  const abrirFicha = useCallback((p: Property) => { setSelected(p); setFotoIdx(0); }, []);
+
+  // La zona mapa/hoja se mide en el navegador: su alto exacto es lo que
+  // queda entre su borde superior y la barra inferior fija (64 px), para
+  // que la hoja llegue justo hasta la barra sin cortarse ni dejar hueco.
+  useEffect(() => {
+    if (!esLlave || !busco) return;
+    const medir = () => {
+      const el = refZona.current;
+      if (!el) return;
+      const vv = window.visualViewport;
+      const vh = vv ? vv.height : window.innerHeight;
+      const top = el.getBoundingClientRect().top;
+      setZonaAlto(Math.max(430, Math.round(vh - top - 64)));
+    };
+    medir();
+    const t = setTimeout(medir, 400);
+    window.addEventListener("resize", medir);
+    window.visualViewport?.addEventListener("resize", medir);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", medir);
+      window.visualViewport?.removeEventListener("resize", medir);
+    };
+  }, [esLlave, busco]);
 
   // Carga al deslizar: se muestran de 48 en 48 conforme el usuario baja.
   const sentinelaRef = useRef<HTMLDivElement>(null);
@@ -809,45 +847,59 @@ function Inmuebles() {
             </button>
           </div>
           {esLlave && list.length > 0 && (
-            <div ref={refZona} className="relative -mx-6 -mb-24 w-[calc(100%+3rem)] min-w-0 max-w-none overflow-hidden lg:hidden" style={{ height: "calc(100svh - 268px)", minHeight: 430 }}>
+            <div ref={refZona} className="relative -mx-6 -mb-24 w-[calc(100%+3rem)] min-w-0 max-w-none overflow-hidden lg:hidden" style={{ height: zonaAlto !== null ? `${zonaAlto}px` : "calc(100svh - 268px)", minHeight: 430 }}>
               <div className="absolute inset-0">
                 <MapaInmuebles
                   sinBorde
                   altoClass="h-full"
-                  items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
+                  items={itemsMapa}
                   onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); } }}
                 />
               </div>
               <div
+                ref={refHoja}
                 className="absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-3xl bg-[var(--lino)] shadow-[0_-14px_44px_rgba(0,0,0,0.28)]"
-                style={{ height: hojaPx !== null ? `${hojaPx}px` : nivelHoja === 0 ? 76 : nivelHoja === 1 ? "52%" : "97%", transition: hojaPx !== null ? "none" : "height 0.34s cubic-bezier(0.32,0.72,0,1)" }}
+                style={{ height: nivelHoja === 0 ? 76 : nivelHoja === 1 ? "52%" : "97%", transition: "height 0.34s cubic-bezier(0.32,0.72,0,1)" }}
               >
                 <div
                   className="shrink-0 cursor-grab touch-none select-none px-4 pb-2 pt-2 active:cursor-grabbing"
                   onPointerDown={(e) => {
                     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-                    const hoja = (e.currentTarget as HTMLElement).parentElement;
-                    arrastreHoja.current = { y: e.clientY, h: hoja ? hoja.offsetHeight : 0 };
-                    setHojaPx(hoja ? hoja.offsetHeight : null);
+                    const hoja = refHoja.current;
+                    if (!hoja) return;
+                    arrastreHoja.current = { y: e.clientY, h: hoja.offsetHeight };
+                    hoja.style.transition = "none";
+                    hoja.style.height = `${hoja.offsetHeight}px`;
                   }}
                   onPointerMove={(e) => {
                     const a = arrastreHoja.current;
-                    if (!a) return;
+                    const hoja = refHoja.current;
+                    if (!a || !hoja) return;
                     const zona = refZona.current;
                     const maxH = zona ? zona.offsetHeight : 600;
                     const nuevoH = Math.max(64, Math.min(a.h + (a.y - e.clientY), maxH));
-                    setHojaPx(nuevoH);
+                    hoja.style.height = `${nuevoH}px`;
                   }}
                   onPointerUp={() => {
+                    const hoja = refHoja.current;
                     const zona = refZona.current;
-                    if (hojaPx !== null && zona) {
-                      const f = hojaPx / zona.offsetHeight;
-                      setNivelHoja(f < 0.3 ? 0 : f < 0.76 ? 1 : 2);
+                    if (hoja && zona) {
+                      const f = hoja.offsetHeight / zona.offsetHeight;
+                      const nivel = f < 0.3 ? 0 : f < 0.76 ? 1 : 2;
+                      hoja.style.transition = "height 0.34s cubic-bezier(0.32,0.72,0,1)";
+                      hoja.style.height = nivel === 0 ? "76px" : nivel === 1 ? "52%" : "97%";
+                      setNivelHoja(nivel);
                     }
                     arrastreHoja.current = null;
-                    setHojaPx(null);
                   }}
-                  onPointerCancel={() => { arrastreHoja.current = null; setHojaPx(null); }}
+                  onPointerCancel={() => {
+                    const hoja = refHoja.current;
+                    if (hoja) {
+                      hoja.style.transition = "height 0.34s cubic-bezier(0.32,0.72,0,1)";
+                      hoja.style.height = nivelHoja === 0 ? "76px" : nivelHoja === 1 ? "52%" : "97%";
+                    }
+                    arrastreHoja.current = null;
+                  }}
                 >
                   <div className="mx-auto h-1.5 w-12 rounded-full bg-foreground/25" />
                   <div className="mt-2 flex items-end justify-between gap-3">
@@ -871,12 +923,12 @@ function Inmuebles() {
                 >
                   <div className="flex flex-col gap-5 px-3 pb-5 pt-1">
                     {listaVista.slice(0, visibles).map((p) => (
-                      <TarjetaMovil key={p.ficha} p={p} onOpen={() => { setSelected(p); setFotoIdx(0); }} />
+                      <TarjetaMovil key={p.ficha} p={p} onOpen={abrirFicha} />
                     ))}
                   </div>
                 </div>
               </div>
-              {nivelHoja === 2 && hojaPx === null && (
+              {nivelHoja === 2 && (
                 <button
                   onClick={() => setNivelHoja(0)}
                   className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
@@ -889,7 +941,7 @@ function Inmuebles() {
           {vistaMapa && list.length > 0 ? (
             <div className={esLlave ? "hidden lg:block" : undefined}>
               <MapaInmuebles
-                items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
+                items={itemsMapa}
                 onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); setVistaMapa(false); } }}
               />
               {list.some((p) => !p.lat || !p.lng) && (
