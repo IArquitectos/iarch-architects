@@ -98,6 +98,15 @@ function Inmuebles() {
   const [selected, setSelected] = useState<Property | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
   const fotoTouch = useRef({ x: 0, y: 0 });
+  const fotosPrecargadas = useRef<Set<string>>(new Set());
+  // Precarga una foto para que al deslizar ya esté lista y no se vea el
+  // retraso de descarga al cambiar.
+  const precargarFoto = (src: string) => {
+    if (!src || fotosPrecargadas.current.has(src)) return;
+    fotosPrecargadas.current.add(src);
+    const im = new Image();
+    im.src = src;
+  };
   const [galeriaSel, setGaleriaSel] = useState<string[] | null>(null);
   const [descSel, setDescSel] = useState("");
   const [visibles, setVisibles] = useState(48);
@@ -298,6 +307,14 @@ function Inmuebles() {
       vivo = false;
     };
   }, [selected]);
+  // Mantén precargadas la foto anterior y la siguiente de la galería abierta.
+  useEffect(() => {
+    if (!galeriaSel || galeriaSel.length === 0) return;
+    const lista = galeriaSel.map(imgDe);
+    precargarFoto(lista[fotoIdx + 1]);
+    precargarFoto(lista[fotoIdx - 1]);
+    precargarFoto(lista[fotoIdx + 2]);
+  }, [galeriaSel, fotoIdx]);
   const toggleFav = (p: Property) => {
     const id = idDe(p);
     setFavs(favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id]);
@@ -594,13 +611,27 @@ function Inmuebles() {
                             }
                           }}
                         >
-                          <img
-                            src={fotos[fotoIdx]}
-                            alt={selected.name}
-                            width={1200}
-                            height={900}
-                            className="w-full h-full object-cover"
-                          />
+                          <div
+                            className="flex h-full transition-transform duration-300 ease-out"
+                            style={{ transform: `translateX(-${fotoIdx * 100}%)` }}
+                            onTransitionEnd={() => {
+                              precargarFoto(fotos[fotoIdx + 1]);
+                              precargarFoto(fotos[fotoIdx - 1]);
+                            }}
+                          >
+                            {fotos.map((f, i) => (
+                              <img
+                                key={i}
+                                src={f}
+                                alt={selected.name}
+                                width={1200}
+                                height={900}
+                                loading={i <= fotoIdx + 1 ? "eager" : "lazy"}
+                                draggable={false}
+                                className="w-full h-full object-cover shrink-0"
+                              />
+                            ))}
+                          </div>
                           <div className="absolute right-3 top-3 z-10 flex gap-2">
                             <button
                               onClick={() => toggleFav(selected)}
