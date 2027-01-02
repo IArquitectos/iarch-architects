@@ -84,6 +84,16 @@ function Inmuebles() {
   const properties = useMemo(() => ordenarPropiedades(datos), [datos]);
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
   const [filtrosMovil, setFiltrosMovil] = useState(false);
+  const [arrastreFiltros, setArrastreFiltros] = useState(0);
+  const arrastreInicio = useRef(0);
+  const cerrarFiltros = () => { setFiltrosMovil(false); setArrastreFiltros(0); };
+  // Con la hoja de filtros abierta, el fondo no se mueve.
+  useEffect(() => {
+    if (!filtrosMovil) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [filtrosMovil]);
   const [vistaMapa, setVistaMapa] = useState(false);
   const [selected, setSelected] = useState<Property | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
@@ -410,6 +420,21 @@ function Inmuebles() {
     </div>
   );
 
+  // Los grupos de filtros se comparten entre la barra lateral de escritorio
+  // y la hoja de filtros de celular.
+  const gruposFiltros = (
+    <>
+      {seccion("Estado", estados.map((m) => checkRow(fEstado.includes(m), m, () => toggleIn(fEstado, m, setFEstado))))}
+      {seccion("Municipio", municipios.map((m) => checkRow(fMuni.includes(m), m, () => toggleIn(fMuni, m, setFMuni))))}
+      {seccion("Precio", precioRangos.map((r, i) => checkRow(fPrecio.includes(i), r.label, () => toggleN(fPrecio, i, setFPrecio))))}
+      {seccion("Recámaras", recOpts.map((n) => checkRow(fRec.includes(n), `${n} recámaras`, () => toggleN(fRec, n, setFRec))))}
+      {seccion("Baños", banosOpts.map((n) => checkRow(fBanos.includes(n), `${n} baño${n > 1 ? "s" : ""}`, () => toggleN(fBanos, n, setFBanos))))}
+      {seccion("Estacionamiento", [1, 2].map((n) => checkRow(fEstac.includes(n), n === 2 ? "2 o más" : "1", () => toggleN(fEstac, n, setFEstac))))}
+      {seccion("Construcción", construccionRangos.map((r, i) => checkRow(fConst.includes(i), r.label, () => toggleN(fConst, i, setFConst))))}
+      {seccion("Terreno", terrenoRangos.map((r, i) => checkRow(fTerr.includes(i), r.label, () => toggleN(fTerr, i, setFTerr))))}
+    </>
+  );
+
   return (
     <>
       {(!esLlave || !busco) && (
@@ -695,15 +720,15 @@ function Inmuebles() {
           )}
 
           <div className="flex gap-3 mb-6 lg:hidden">
-            <button onClick={() => setFiltrosMovil(!filtrosMovil)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
-              <SlidersHorizontal size={14} /> Filtros <ChevronDown size={14} className={`transition-transform duration-300 ${filtrosMovil ? "rotate-180" : ""}`} />
+            <button onClick={() => setFiltrosMovil(true)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
+              <SlidersHorizontal size={14} /> Filtros
             </button>
             <button onClick={() => setVistaMapa(!vistaMapa)} className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em]">
               {vistaMapa ? <><List size={14} /> Listado</> : <><Map size={14} /> Mapa</>}
             </button>
           </div>
           <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
-            <aside className={`${filtrosMovil ? "block" : "hidden"} lg:block lg:sticky lg:top-28`}>
+            <aside className="hidden lg:block lg:sticky lg:top-28">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-2xl flex items-center gap-2.5"><SlidersHorizontal size={20} className="text-foreground shrink-0" />Filtros</h2>
                 {hayFiltros && (
@@ -713,14 +738,7 @@ function Inmuebles() {
                 )}
               </div>
               <div className="mt-2 border-t border-border/60">
-                {seccion("Estado", estados.map((m) => checkRow(fEstado.includes(m), m, () => toggleIn(fEstado, m, setFEstado))))}
-                {seccion("Municipio", municipios.map((m) => checkRow(fMuni.includes(m), m, () => toggleIn(fMuni, m, setFMuni))))}
-                {seccion("Precio", precioRangos.map((r, i) => checkRow(fPrecio.includes(i), r.label, () => toggleN(fPrecio, i, setFPrecio))))}
-                {seccion("Recámaras", recOpts.map((n) => checkRow(fRec.includes(n), `${n} recámaras`, () => toggleN(fRec, n, setFRec))))}
-                {seccion("Baños", banosOpts.map((n) => checkRow(fBanos.includes(n), `${n} baño${n > 1 ? "s" : ""}`, () => toggleN(fBanos, n, setFBanos))))}
-                {seccion("Estacionamiento", [1, 2].map((n) => checkRow(fEstac.includes(n), n === 2 ? "2 o más" : "1", () => toggleN(fEstac, n, setFEstac))))}
-                {seccion("Construcción", construccionRangos.map((r, i) => checkRow(fConst.includes(i), r.label, () => toggleN(fConst, i, setFConst))))}
-                {seccion("Terreno", terrenoRangos.map((r, i) => checkRow(fTerr.includes(i), r.label, () => toggleN(fTerr, i, setFTerr))))}
+                {gruposFiltros}
               </div>
               <p className="mt-4 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
             </aside>
@@ -844,7 +862,7 @@ function Inmuebles() {
               </div>
             )}
             <button
-              onClick={() => setFiltrosMovil(!filtrosMovil)}
+              onClick={() => setFiltrosMovil(true)}
               aria-label="Filtros"
               className="relative shrink-0 grid place-items-center w-12 h-12 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 text-neutral-700"
             >
@@ -894,6 +912,45 @@ function Inmuebles() {
               </div>
             </>
           )}
+        </div>
+      )}
+
+      {filtrosMovil && (
+        <div className="fixed inset-0 z-[85] lg:hidden">
+          <div className="anim-fade absolute inset-0 bg-black/40" onClick={cerrarFiltros} />
+          <div
+            className="anim-sheet absolute inset-x-0 bottom-0 top-12 flex flex-col rounded-t-3xl bg-white shadow-2xl"
+            style={arrastreFiltros ? { transform: `translateY(${arrastreFiltros}px)`, animation: "none" } : undefined}
+          >
+            <div
+              className="shrink-0 touch-none"
+              onTouchStart={(e) => { arrastreInicio.current = e.touches[0].clientY; }}
+              onTouchMove={(e) => { const dy = e.touches[0].clientY - arrastreInicio.current; if (dy > 0) setArrastreFiltros(dy); }}
+              onTouchEnd={() => { if (arrastreFiltros > 110) cerrarFiltros(); else setArrastreFiltros(0); }}
+            >
+              <div className="grid place-items-center pt-2.5 pb-1">
+                <span className="h-1.5 w-10 rounded-full bg-neutral-300" />
+              </div>
+              <div className="flex items-center justify-between px-4 pb-3">
+                <button onClick={cerrarFiltros} aria-label="Cerrar filtros" className="p-1 text-neutral-700">
+                  <X size={22} />
+                </button>
+                <span className="font-display text-lg">Filtros</span>
+                <button onClick={limpiar} className="text-sm text-neutral-600 underline underline-offset-2">
+                  Limpiar
+                </button>
+              </div>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto border-t border-black/5 px-5 py-2">
+              <div className="border-t border-border/60">{gruposFiltros}</div>
+              <p className="mt-4 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
+            </div>
+            <div className="shrink-0 border-t border-black/5 p-4" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+              <button onClick={cerrarFiltros} className="w-full rounded-full bg-foreground py-3.5 text-[15px] font-semibold text-[var(--lino)]">
+                Aplicar
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

@@ -142,3 +142,15 @@
 @media (max-width: 1023px) {
   body.lm-resultados header { display: none; }
 }
+
+/* Hoja de filtros en celular: sube desde abajo; fondo que se oscurece. */
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.anim-sheet { animation: sheet-up 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-fade { animation: fade-in 0.25s ease-out; }
