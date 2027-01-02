@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Share2, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
-import { getPropiedades, getGaleria, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
+import { getPropiedades, getDetalle, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -80,6 +80,8 @@ function Inmuebles() {
   const [selected, setSelected] = useState<Property | null>(null);
   const [fotoIdx, setFotoIdx] = useState(0);
   const [galeriaSel, setGaleriaSel] = useState<string[] | null>(null);
+  const [descSel, setDescSel] = useState("");
+  const [visibles, setVisibles] = useState(48);
   const [fEstado, setFEstado] = useState<string[]>([]);
   const [fMuni, setFMuni] = useState<string[]>([]);
   const [fPrecio, setFPrecio] = useState<number[]>([]);
@@ -111,11 +113,14 @@ function Inmuebles() {
   }, []);
   useEffect(() => {
     setGaleriaSel(null);
+    setDescSel("");
     if (!selected) return;
     let vivo = true;
-    getGaleria({ data: idDe(selected) })
-      .then((g) => {
-        if (vivo && g && g.length > 0) setGaleriaSel(g);
+    getDetalle({ data: idDe(selected) })
+      .then((d) => {
+        if (!vivo || !d) return;
+        if (d.galeria && d.galeria.length > 0) setGaleriaSel(d.galeria);
+        if (d.descripcion) setDescSel(d.descripcion);
       })
       .catch(() => {});
     return () => {
@@ -170,6 +175,28 @@ function Inmuebles() {
     if (fEstac.length && (p.estac == null || !fEstac.some((n) => (n === 2 ? p.estac! >= 2 : p.estac === n)))) return false;
     return true;
   });
+
+  // Carga al deslizar: se muestran de 48 en 48 conforme el usuario baja.
+  const sentinelaRef = useRef<HTMLDivElement>(null);
+  const totalListaRef = useRef(0);
+  totalListaRef.current = list.length;
+  useEffect(() => {
+    setVisibles(48);
+  }, [cat, soloFavs, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac]);
+  useEffect(() => {
+    const el = sentinelaRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setVisibles((v) => Math.min(v + 48, totalListaRef.current));
+        }
+      },
+      { rootMargin: "800px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [vistaMapa]);
 
   const checkRow = (checked: boolean, label: string, onChange: () => void) => (
     <label key={label} className="flex items-center gap-3 py-1.5 cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -336,7 +363,7 @@ function Inmuebles() {
                   <h2 className="font-display text-4xl md:text-5xl mt-4 leading-tight">{selected.name}</h2>
                   <p className="text-sm uppercase tracking-[0.2em] text-accent mt-3">{selected.detail}</p>
                   <p className="font-display text-4xl mt-6">{selected.price}</p>
-                  <p className="mt-6 text-muted-foreground leading-relaxed">{selected.descripcion}</p>
+                  <p className="mt-6 text-muted-foreground leading-relaxed">{descSel || selected.descripcion}</p>
                   <div className="mt-8 border-t border-border/60">
                     {selected.specs.map(([k, v]) => (
                       <div key={k} className="flex justify-between gap-6 py-3 border-b border-border/60">
@@ -461,8 +488,8 @@ function Inmuebles() {
             )
           ) : (
             <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
-              {list.map((p, i) => (
-                <Reveal key={p.ficha} delay={i * 60}>
+              {list.slice(0, visibles).map((p, i) => (
+                <Reveal key={p.ficha} delay={(i % 12) * 50}>
                   <article className="group">
                     <div
                       className="relative overflow-hidden aspect-[4/3] cursor-pointer"
@@ -502,6 +529,11 @@ function Inmuebles() {
                   </article>
                 </Reveal>
               ))}
+              {visibles < list.length && (
+                <div ref={sentinelaRef} className="col-span-full py-8 text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                  Cargando más propiedades… {visibles} de {list.length}
+                </div>
+              )}
             </div>
           )}
             </div>

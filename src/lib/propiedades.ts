@@ -77,7 +77,7 @@ function aPropiedad(r: Fila): Property {
     mapa: String(r.mapa),
     tipo: String(r.tipo),
     specs: (typeof r.specs === "string" ? JSON.parse(r.specs) : r.specs) as [string, string][],
-    descripcion: String(r.descripcion),
+    descripcion: r.descripcion != null ? String(r.descripcion) : "",
     precioNum: Number(r.precio_num),
     estado: String(r.estado),
     municipio: String(r.municipio),
@@ -107,15 +107,31 @@ function aPropiedad(r: Fila): Property {
 
 export const getPropiedades = createServerFn({ method: "GET" }).handler(async () => {
   const sql = sqlDe();
+  // Sin `descripcion`: es texto largo y solo se usa en la ficha abierta;
+  // se pide bajo demanda con getDetalle para que la lista cargue rápido.
   const filas = await sql`
     SELECT id_ficha, name, loc, detail, price, precio_num, ficha, mapa, direccion,
-           tipo, specs, descripcion, credito, gastos_num, comision, estado, municipio,
+           tipo, specs, credito, gastos_num, comision, estado, municipio,
            recamaras, banos, construccion, terreno_m2, estac, lat, lng, img
     FROM propiedades
     ORDER BY orden ASC
   `;
   return (filas as Fila[]).map(aPropiedad);
 });
+
+export const getDetalle = createServerFn({ method: "GET" })
+  .validator((d: string) => d)
+  .handler(async ({ data }) => {
+    const sql = sqlDe();
+    const filas = await sql`SELECT galeria, descripcion FROM propiedades WHERE id_ficha = ${data}`;
+    if (!filas.length) return { galeria: [] as string[], descripcion: "" };
+    const f = filas[0] as Fila;
+    const g = f.galeria;
+    return {
+      galeria: (typeof g === "string" ? JSON.parse(g) : (g ?? [])) as string[],
+      descripcion: f.descripcion != null ? String(f.descripcion) : "",
+    };
+  });
 
 export const getGaleria = createServerFn({ method: "GET" })
   .validator((d: string) => d)
