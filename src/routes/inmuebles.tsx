@@ -809,9 +809,10 @@ function Inmuebles() {
             </button>
           </div>
           {esLlave && list.length > 0 && (
-            <div ref={refZona} className="relative w-full min-w-0 max-w-full overflow-hidden lg:hidden" style={{ height: "calc(100dvh - 262px)", minHeight: 430 }}>
+            <div ref={refZona} className="relative -mx-4 -mb-24 w-[calc(100%+2rem)] min-w-0 max-w-none overflow-hidden lg:hidden" style={{ height: "calc(100svh - 268px)", minHeight: 430 }}>
               <div className="absolute inset-0">
                 <MapaInmuebles
+                  sinBorde
                   altoClass="h-full"
                   items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
                   onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); } }}

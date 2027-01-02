@@ -35,14 +35,18 @@ function cargarLeaflet(): Promise<any> {
   return leafletPromise;
 }
 
+import { faviconLlave } from "../data/favicon-llave";
+
 export function MapaInmuebles({
   items,
   onVerFicha,
   altoClass,
+  sinBorde,
 }: {
   items: PinMapa[];
   onVerFicha: (ficha: string) => void;
   altoClass?: string;
+  sinBorde?: boolean;
 }) {
   const contRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -57,9 +61,10 @@ export function MapaInmuebles({
         if (cancelado || !contRef.current) return;
         if (!mapRef.current) {
           const map = L.map(contRef.current, { scrollWheelZoom: true });
-          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            attribution: "&copy; OpenStreetMap",
-            maxZoom: 19,
+          L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+            attribution: "&copy; OpenStreetMap &copy; CARTO",
+            subdomains: "abcd",
+            maxZoom: 20,
           }).addTo(map);
           layerRef.current = L.layerGroup().addTo(map);
           mapRef.current = map;
@@ -75,10 +80,11 @@ export function MapaInmuebles({
         const puntos: any[] = [];
         items.forEach((p) => {
           const icon = L2.divIcon({
-            className: "pin-precio-wrap",
-            html: `<div style="background:#b4552d;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4);border:1.5px solid #fff;">${p.price}</div>`,
-            iconSize: undefined,
-            iconAnchor: [30, 12],
+            className: "pin-logo-wrap",
+            html: `<div style="position:relative;width:36px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><svg viewBox="0 0 36 46" width="36" height="46"><path d="M18 45 C18 45 3.5 28.5 3.5 17.5 a14.5 14.5 0 1 1 29 0 C32.5 28.5 18 45 18 45 Z" fill="#012461" stroke="#ffffff" stroke-width="2"/><circle cx="18" cy="17" r="9.5" fill="#ffffff"/></svg><img src="${faviconLlave}" alt="" style="position:absolute;left:50%;top:17px;transform:translate(-50%,-50%);width:15px;height:15px"/></div>`,
+            iconSize: [36, 46],
+            iconAnchor: [18, 45],
+            popupAnchor: [0, -42],
           });
           const marker = L2.marker([p.lat, p.lng], { icon });
           marker.bindPopup(
@@ -114,7 +120,7 @@ export function MapaInmuebles({
   return (
     <div
       ref={contRef}
-      className={`w-full ${altoClass ?? "h-[68vh] lg:h-[600px]"} border border-border/60`}
+      className={`w-full ${altoClass ?? "h-[68vh] lg:h-[600px]"} ${sinBorde ? "" : "border border-border/60"}`}
       style={{ zIndex: 0 }}
     />
   );
