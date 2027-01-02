@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, History, LandPlot, List, Map, MapPin, Navigation, Ruler, Search, Share2, SlidersHorizontal, Tag, User, X } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
-import { getPropiedades, getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
+import { getPropiedades, getDetalle, getGaleria, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
 import { logoLlave } from "../data/logo-llave";
 import { faviconLlave } from "../data/favicon-llave";
 
@@ -79,9 +79,39 @@ const terrenoRangos = [
   { label: "Más de 100 m²", test: (n: number) => n > 100 },
 ] as const;
 
+const galeriaCache = new Map<string, string[]>();
+
 function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void }) {
   const [fotoIdx, setFotoIdx] = useState(0);
-  const fotos = (p.galeria && p.galeria.length > 0 ? p.galeria : [p.img]).map(imgDe);
+  const [galeria, setGaleria] = useState<string[] | null>(() => galeriaCache.get(idDe(p)) ?? null);
+  const refTarjeta = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (galeria !== null) return;
+    const el = refTarjeta.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          getGaleria({ data: idDe(p) })
+            .then((g) => {
+              const lista = Array.isArray(g) ? (g as string[]) : [];
+              galeriaCache.set(idDe(p), lista);
+              setGaleria(lista);
+            })
+            .catch(() => {
+              galeriaCache.set(idDe(p), []);
+              setGaleria([]);
+            });
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const fotos = (galeria && galeria.length > 0 ? galeria : [p.img]).map(imgDe);
   const total = fotos.length;
   const maxPuntos = 7;
   let inicioPuntos = 0;
@@ -90,7 +120,7 @@ function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void }) {
   }
   const puntos = fotos.slice(inicioPuntos, inicioPuntos + maxPuntos);
   return (
-    <article className="shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_10px_36px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
+    <article ref={refTarjeta} className="shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_10px_36px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
       <div className="relative">
         <div
           className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [touch-action:pan-x_pan-y] [&::-webkit-scrollbar]:hidden"

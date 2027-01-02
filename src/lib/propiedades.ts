@@ -99,10 +99,6 @@ function aPropiedad(r: Fila): Property {
     id: String(r.id_ficha),
     operacion: r.operacion != null ? String(r.operacion) : "venta",
   };
-  if (r.galeria != null) {
-    const g = typeof r.galeria === "string" ? JSON.parse(r.galeria) : r.galeria;
-    if (Array.isArray(g) && g.length > 0) p.galeria = g as string[];
-  }
   if (r.direccion != null) p.direccion = String(r.direccion);
   if (r.credito != null) p.credito = String(r.credito);
   const gastos = num(r.gastos_num);
@@ -133,7 +129,7 @@ export const getPropiedades = createServerFn({ method: "GET" }).handler(async ()
   const filas = await sql`
     SELECT id_ficha, name, loc, detail, price, precio_num, ficha, mapa, direccion,
            tipo, specs, credito, gastos_num, comision, estado, municipio,
-           recamaras, banos, construccion, terreno_m2, estac, lat, lng, img, operacion, galeria
+           recamaras, banos, construccion, terreno_m2, estac, lat, lng, img, operacion
     FROM propiedades
     ORDER BY orden ASC
   `;
