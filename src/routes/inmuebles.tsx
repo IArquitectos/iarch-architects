@@ -109,6 +109,16 @@ function Inmuebles() {
   const [arrastreFiltros, setArrastreFiltros] = useState(0);
   const [nivelHoja, setNivelHoja] = useState(1);
   const [hojaPx, setHojaPx] = useState<number | null>(null);
+  const refCabHoja = useRef<HTMLDivElement | null>(null);
+  const [altoMinHoja, setAltoMinHoja] = useState(76);
+  // La posición baja de la hoja mide exactamente su franja («En venta»):
+  // ni un pedazo de la primera tarjeta se asoma debajo.
+  useEffect(() => {
+    const medir = () => { const h = refCabHoja.current?.offsetHeight; if (h && h > 40) setAltoMinHoja(h); };
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [list.length, cat]);
   const arrastreHoja = useRef<{ y: number; h: number } | null>(null);
   const refZona = useRef<HTMLDivElement>(null);
   const refHoja = useRef<HTMLDivElement>(null);
@@ -912,10 +922,11 @@ function Inmuebles() {
               </div>
               <div
                 ref={refHoja}
-                className="absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-3xl bg-[var(--lino)] shadow-[0_-14px_44px_rgba(0,0,0,0.28)]"
-                style={{ height: nivelHoja === 0 ? 76 : nivelHoja === 1 ? "52%" : "97%", transition: "height 0.34s cubic-bezier(0.32,0.72,0,1)" }}
+                className="absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-hidden rounded-t-3xl bg-[var(--lino)] shadow-[0_-14px_44px_rgba(0,0,0,0.28)]"
+                style={{ height: nivelHoja === 0 ? altoMinHoja : nivelHoja === 1 ? "52%" : "97%", transition: "height 0.34s cubic-bezier(0.32,0.72,0,1)" }}
               >
                 <div
+                  ref={refCabHoja}
                   className="shrink-0 cursor-grab touch-none select-none px-4 pb-2 pt-2 active:cursor-grabbing"
                   onPointerDown={(e) => {
                     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -931,7 +942,7 @@ function Inmuebles() {
                     if (!a || !hoja) return;
                     const zona = refZona.current;
                     const maxH = zona ? zona.offsetHeight : 600;
-                    const nuevoH = Math.max(64, Math.min(a.h + (a.y - e.clientY), maxH));
+                    const nuevoH = Math.max(altoMinHoja, Math.min(a.h + (a.y - e.clientY), maxH));
                     hoja.style.height = `${nuevoH}px`;
                   }}
                   onPointerUp={() => {
@@ -941,7 +952,7 @@ function Inmuebles() {
                       const f = hoja.offsetHeight / zona.offsetHeight;
                       const nivel = f < 0.3 ? 0 : f < 0.76 ? 1 : 2;
                       hoja.style.transition = "height 0.34s cubic-bezier(0.32,0.72,0,1)";
-                      hoja.style.height = nivel === 0 ? "76px" : nivel === 1 ? "52%" : "97%";
+                      hoja.style.height = nivel === 0 ? `${altoMinHoja}px` : nivel === 1 ? "52%" : "97%";
                       setNivelHoja(nivel);
                     }
                     arrastreHoja.current = null;
@@ -950,7 +961,7 @@ function Inmuebles() {
                     const hoja = refHoja.current;
                     if (hoja) {
                       hoja.style.transition = "height 0.34s cubic-bezier(0.32,0.72,0,1)";
-                      hoja.style.height = nivelHoja === 0 ? "76px" : nivelHoja === 1 ? "52%" : "97%";
+                      hoja.style.height = nivelHoja === 0 ? `${altoMinHoja}px` : nivelHoja === 1 ? "52%" : "97%";
                     }
                     arrastreHoja.current = null;
                   }}
