@@ -63,6 +63,21 @@ function urlComoLlegar(p: Property): string {
 
 const categories = ["Todos", "Casas", "Departamentos", "Terrenos", "Oportunidad"] as const;
 
+const creditosAceptados = ["Infonavit", "Bancario", "Recursos propios", "Contado"] as const;
+
+function aceptaCredito(p: Property, sel: string): boolean {
+  const c = (p.credito ?? "").toLowerCase();
+  if (!c) return false;
+  if (sel === "Infonavit") return c.includes("infonavit");
+  if (sel === "Bancario") return c.includes("bancario");
+  if (sel === "Recursos propios") return c.includes("recurso");
+  // Contado: solo recursos propios, sin ningún crédito
+  return (
+    c.includes("recurso") &&
+    !["infonavit", "bancario", "cofinavit", "fovissste", "ipejal", "habicredit"].some((t) => c.includes(t))
+  );
+}
+
 const precioRangos = [
   { label: "Hasta $750,000", test: (n: number) => n <= 750000 },
   { label: "$750,001 a $1,000,000", test: (n: number) => n > 750000 && n <= 1000000 },
@@ -125,6 +140,7 @@ function Inmuebles() {
   const [fConst, setFConst] = useState<number[]>([]);
   const [fTerr, setFTerr] = useState<number[]>([]);
   const [fEstac, setFEstac] = useState<number[]>([]);
+  const [fCredito, setFCredito] = useState<string | null>(null);
   const [openSec, setOpenSec] = useState<string[]>([]);
   const [favs, setFavs] = useState<string[]>(() => {
     try {
@@ -364,8 +380,8 @@ function Inmuebles() {
   }, [maxRec, maxBanos, maxEstac]);
 
   const numFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length;
-  const hayFiltros = numFiltros > 0 || busqueda !== "";
-  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); setBusqueda(""); setTexto(""); };
+  const hayFiltros = numFiltros > 0 || busqueda !== "" || fCredito !== null;
+  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); setFCredito(null); setBusqueda(""); setTexto(""); };
 
   const base = useMemo(
     () =>
@@ -377,6 +393,7 @@ function Inmuebles() {
     [propsOp, cat]
   );
   const list = useMemo(() => base.filter((p) => {
+    if (fCredito && op === "venta" && !aceptaCredito(p, fCredito)) return false;
     if (soloFavs && !favs.includes(idDe(p))) return false;
     if (busqueda) {
       const q = normalizar(busqueda);
@@ -392,7 +409,7 @@ function Inmuebles() {
     if (fTerr.length && (p.terrenoM2 == null || !fTerr.some((i) => terrenoRangos[i].test(p.terrenoM2!)))) return false;
     if (fEstac.length && (p.estac == null || !fEstac.includes(p.estac))) return false;
     return true;
-  }), [base, soloFavs, favs, busqueda, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac]);
+  }), [base, soloFavs, favs, busqueda, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac, fCredito, op]);
 
   // Con «Ubicación actual» activa, los resultados se ordenan por cercanía:
   // primero las propiedades con coordenadas, de la más cercana a la más
@@ -606,15 +623,16 @@ function Inmuebles() {
       <section className={`pb-24 ${esLlave ? "anim-resultados" : ""}`} id="resultados">
         <div className="container-edit">
           <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
-            {categories.map((c) => (
+            <span className="shrink-0 whitespace-nowrap self-center text-[12px] text-muted-foreground">Tipo de crédito aceptado:</span>
+            {creditosAceptados.map((c) => (
               <button
                 key={c}
-                onClick={() => { setCat(c); setSelected(null); }}
-                className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
-                  cat === c ? "bg-foreground text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
+                onClick={() => { setFCredito(fCredito === c ? null : c); setSelected(null); }}
+                className={`shrink-0 whitespace-nowrap px-2 py-2 text-[13px] transition-all duration-300 border-b-2 ${
+                  fCredito === c ? "font-semibold text-[var(--azul-marino,#012461)] border-[#C9A24B]" : "text-muted-foreground border-transparent hover:text-foreground"
                 }`}
               >
-                {c === "Oportunidad" ? "Oportunidad (De Contado)" : c}
+                {c}
               </button>
             ))}
             <button
