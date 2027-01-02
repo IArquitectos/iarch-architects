@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { faviconLlave } from "../data/favicon-llave";
 
 const links = [
   { to: "/", label: "Inicio" },
@@ -39,9 +40,12 @@ export function Navbar({ soloMarca = false }: { soloMarca?: boolean }) {
       }`}
     >
       <div className="container-edit flex items-center justify-between h-20">
-        <Link to={soloMarca ? "/inmuebles" : "/"} className="flex items-baseline gap-1 group">
-          <span className="font-display text-2xl leading-none tracking-tight text-foreground">{marca}</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
+        <Link to={soloMarca ? "/inmuebles" : "/"} className="flex items-center gap-2.5 group">
+          {soloMarca && <img src={faviconLlave} alt="Llave en Mano" className="h-10 w-10 object-contain" />}
+          <span className="flex items-baseline gap-1">
+            <span className="font-display text-2xl leading-none tracking-tight text-foreground">{marca}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
+          </span>
         </Link>
 
         {soloMarca ? (
