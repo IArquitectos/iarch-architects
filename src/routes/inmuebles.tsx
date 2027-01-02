@@ -79,11 +79,11 @@ const terrenoRangos = [
   { label: "Más de 100 m²", test: (n: number) => n > 100 },
 ] as const;
 
-const galeriaCache = new Map<string, string[]>();
+const galeriaCache: Record<string, string[]> = {};
 
 function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void }) {
   const [fotoIdx, setFotoIdx] = useState(0);
-  const [galeria, setGaleria] = useState<string[] | null>(() => galeriaCache.get(idDe(p)) ?? null);
+  const [galeria, setGaleria] = useState<string[] | null>(() => galeriaCache[idDe(p)] ?? null);
   const refTarjeta = useRef<HTMLElement>(null);
   useEffect(() => {
     if (galeria !== null) return;
@@ -96,11 +96,11 @@ function TarjetaMovil({ p, onOpen }: { p: Property; onOpen: () => void }) {
           getGaleria({ data: idDe(p) })
             .then((g) => {
               const lista = Array.isArray(g) ? (g as string[]) : [];
-              galeriaCache.set(idDe(p), lista);
+              galeriaCache[idDe(p)] = lista;
               setGaleria(lista);
             })
             .catch(() => {
-              galeriaCache.set(idDe(p), []);
+              galeriaCache[idDe(p)] = [];
               setGaleria([]);
             });
         }
