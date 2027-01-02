@@ -6,6 +6,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { neon } from "@neondatabase/serverless";
 
 export type Property = {
+  id: string;
+  operacion: string;
   img: string;
   name: string;
   loc: string;
@@ -34,6 +36,7 @@ export type Property = {
 };
 
 export const idDe = (p: Property) => {
+  if (p.id) return p.id;
   const m = p.ficha.match(/(\d{5,})/);
   return m ? m[1] : p.name;
 };
@@ -81,6 +84,8 @@ function aPropiedad(r: Fila): Property {
     precioNum: Number(r.precio_num),
     estado: String(r.estado),
     municipio: String(r.municipio),
+    id: String(r.id_ficha),
+    operacion: r.operacion != null ? String(r.operacion) : "venta",
   };
   if (r.direccion != null) p.direccion = String(r.direccion);
   if (r.credito != null) p.credito = String(r.credito);
@@ -112,7 +117,7 @@ export const getPropiedades = createServerFn({ method: "GET" }).handler(async ()
   const filas = await sql`
     SELECT id_ficha, name, loc, detail, price, precio_num, ficha, mapa, direccion,
            tipo, specs, credito, gastos_num, comision, estado, municipio,
-           recamaras, banos, construccion, terreno_m2, estac, lat, lng, img
+           recamaras, banos, construccion, terreno_m2, estac, lat, lng, img, operacion
     FROM propiedades
     ORDER BY orden ASC
   `;

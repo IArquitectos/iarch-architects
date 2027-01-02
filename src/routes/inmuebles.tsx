@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Share2, SlidersHorizontal, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Search, Share2, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
 import { getPropiedades, getDetalle, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
+import { logoLlave } from "../data/logo-llave";
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -20,6 +21,12 @@ export const Route = createFileRoute("/inmuebles")({
 });
 
 const WHATSAPP = "https://wa.me/message/TUG6HYDJNVFVE1";
+
+// Las propiedades sin foto (preventa) guardan la marca «logo-llave» y se
+// muestran con la imagen de Llave en Mano, como pidió Ivan.
+const imgDe = (src: string) => (src === "logo-llave" ? logoLlave : src);
+const normalizar = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 // El icono de pin abre SOLO la ubicación del lugar; el botón «Cómo llegar» abre la ruta.
 function paramDe(url: string, param: string): string | null {
@@ -99,6 +106,9 @@ function Inmuebles() {
     }
   });
   const [soloFavs, setSoloFavs] = useState(false);
+  const [op, setOp] = useState<"venta" | "renta" | "preventa">("venta");
+  const [texto, setTexto] = useState("");
+  const [busqueda, setBusqueda] = useState("");
   useEffect(() => {
     try {
       localStorage.setItem("lm-favoritos", JSON.stringify(favs));
@@ -149,22 +159,28 @@ function Inmuebles() {
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
   const toggleSec = (s: string) => setOpenSec(openSec.includes(s) ? openSec.filter((x) => x !== s) : [...openSec, s]);
 
-  const estados = [...new Set(properties.map((p) => p.estado))];
-  const municipios = [...new Set(properties.map((p) => p.municipio))];
-  const recOpts = [...new Set(properties.map((p) => p.recamaras).filter((n): n is number => n != null))].sort();
-  const banosOpts = [...new Set(properties.map((p) => p.banos).filter((n): n is number => n != null))].sort();
+  const propsOp = properties.filter((p) => (p.operacion || "venta") === op);
+  const estados = [...new Set(propsOp.map((p) => p.estado))];
+  const municipios = [...new Set(propsOp.map((p) => p.municipio))];
+  const recOpts = [...new Set(propsOp.map((p) => p.recamaras).filter((n): n is number => n != null))].sort();
+  const banosOpts = [...new Set(propsOp.map((p) => p.banos).filter((n): n is number => n != null))].sort();
 
-  const hayFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length > 0;
-  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); };
+  const hayFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length > 0 || busqueda !== "";
+  const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); setBusqueda(""); setTexto(""); };
 
   const base =
     cat === "Todos"
-      ? properties
+      ? propsOp
       : cat === "Oportunidad"
         ? []
-        : properties.filter((p) => p.tipo === cat);
+        : propsOp.filter((p) => p.tipo === cat);
   const list = base.filter((p) => {
     if (soloFavs && !favs.includes(idDe(p))) return false;
+    if (busqueda) {
+      const q = normalizar(busqueda);
+      const t = normalizar(`${p.name} ${p.loc} ${p.municipio} ${p.estado} ${p.direccion ?? ""}`);
+      if (!t.includes(q)) return false;
+    }
     if (fEstado.length && !fEstado.includes(p.estado)) return false;
     if (fMuni.length && !fMuni.includes(p.municipio)) return false;
     if (fPrecio.length && !fPrecio.some((i) => precioRangos[i].test(p.precioNum))) return false;
@@ -182,7 +198,7 @@ function Inmuebles() {
   totalListaRef.current = list.length;
   useEffect(() => {
     setVisibles(48);
-  }, [cat, soloFavs, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac]);
+  }, [cat, soloFavs, op, busqueda, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac]);
   useEffect(() => {
     const el = sentinelaRef.current;
     if (!el) return;
@@ -232,13 +248,89 @@ function Inmuebles() {
           <Reveal>
             <span className="text-[11px] uppercase tracking-[0.3em] text-accent">— Inmuebles</span>
             <h1 className="font-display text-5xl md:text-7xl mt-8 leading-[1] text-balance max-w-4xl">
-              Propiedades <em className="italic">en venta.</em>
+              Propiedades <em className="italic">{op === "venta" ? "en venta." : op === "renta" ? "en renta." : "en preventa."}</em>
             </h1>
           </Reveal>
         </div>
       </section>
 
-      <section className="pb-24">
+      <section className="pb-6">
+        <div className="container-edit">
+          <Reveal>
+            <div
+              className="mx-auto max-w-2xl rounded-[28px] bg-white/90 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(1,36,97,0.28)] ring-1 ring-black/5 px-5 py-6 sm:px-7"
+              style={{ fontFamily: "-apple-system, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif" }}
+            >
+              <div className="flex divide-x divide-neutral-200" role="tablist" aria-label="Operación">
+                {([["venta", "Comprar"], ["renta", "Rentar"], ["preventa", "Preventa"]] as const).map(([v, label]) => (
+                  <button
+                    key={v}
+                    role="tab"
+                    aria-selected={op === v}
+                    onClick={() => { setOp(v); setSelected(null); }}
+                    className={`relative flex-1 pb-3 text-center text-[17px] transition-colors ${op === v ? "font-semibold text-[#012461]" : "text-neutral-400 hover:text-neutral-600"}`}
+                  >
+                    {label}
+                    {op === v && <span className="absolute left-1/2 -translate-x-1/2 bottom-0 h-[3px] w-10 rounded-full bg-[#C9A24B]" />}
+                  </button>
+                ))}
+              </div>
+              <div className="relative mt-5">
+                <select
+                  aria-label="Tipo de propiedad"
+                  value={cat === "Casas" || cat === "Departamentos" ? cat : "Todos"}
+                  onChange={(e) => { setCat(e.target.value as (typeof categories)[number]); setSelected(null); }}
+                  className="w-full appearance-none rounded-2xl bg-white px-4 py-4 text-[16px] text-neutral-800 shadow-[0_2px_12px_rgba(0,0,0,0.07)] ring-1 ring-black/5 outline-none"
+                >
+                  <option value="Todos">Todos los tipos</option>
+                  <option value="Casas">Casa</option>
+                  <option value="Departamentos">Departamento</option>
+                </select>
+                <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400" />
+              </div>
+              <div className="relative mt-3">
+                <input
+                  value={texto}
+                  onChange={(e) => setTexto(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      setBusqueda(texto.trim());
+                      document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  list="sugerencias-busqueda"
+                  placeholder="Ingresa una colonia o ciudad"
+                  className="w-full rounded-2xl bg-white px-4 py-4 text-[16px] text-neutral-800 placeholder:text-neutral-400 shadow-[0_2px_12px_rgba(0,0,0,0.07)] ring-1 ring-black/5 outline-none"
+                />
+                <datalist id="sugerencias-busqueda">
+                  {[...new Set([...municipios, ...estados])].map((s) => (
+                    <option key={s} value={s} />
+                  ))}
+                </datalist>
+              </div>
+              <button
+                onClick={() => {
+                  setBusqueda(texto.trim());
+                  document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="mt-4 w-full rounded-2xl bg-[#012461] py-4 text-[17px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(1,36,97,0.55)] transition-all hover:bg-[#0A3276] active:scale-[0.99]"
+              >
+                <span className="inline-flex items-center gap-2"><Search size={18} /> Buscar</span>
+              </button>
+              {busqueda && (
+                <p className="mt-3 text-center text-[13px] text-neutral-500">
+                  Resultados para «{busqueda}» ·{" "}
+                  <button onClick={() => { setBusqueda(""); setTexto(""); }} className="font-medium text-[#012461] underline underline-offset-2">
+                    Quitar
+                  </button>
+                </p>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="pb-24" id="resultados">
         <div className="container-edit">
           <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
             {categories.map((c) => (
@@ -273,7 +365,7 @@ function Inmuebles() {
               <div className="grid lg:grid-cols-12 gap-10">
                 <div className="lg:col-span-7">
                   {(() => {
-                    const fotos = galeriaSel && galeriaSel.length > 0 ? galeriaSel : [selected.img];
+                    const fotos = (galeriaSel && galeriaSel.length > 0 ? galeriaSel : [selected.img]).map(imgDe);
                     const total = fotos.length;
                     return (
                       <div>
@@ -374,12 +466,12 @@ function Inmuebles() {
                   </div>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <a
-                      href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${selected.name}, ${selected.loc}, ${selected.price}. ¿Me pueden dar información?`)}`}
+                      href={`https://wa.me/523332016859?text=${encodeURIComponent(`${selected.operacion === "renta" ? "Hola, me interesa esta propiedad en renta" : selected.operacion === "preventa" ? "Hola, quiero información de esta preventa" : "Hola, quiero esta casa"}: ${selected.name}, ${selected.loc}, ${selected.price}. ¿Me pueden dar información?`)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-[var(--lino)] text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] transition-colors duration-500"
                     >
-                      Quiero esta casa <ArrowRight size={13} />
+                      {selected.operacion === "renta" ? "Me interesa rentarla" : selected.operacion === "preventa" ? "Quiero información" : "Quiero esta casa"} <ArrowRight size={13} />
                     </a>
                     {selected.mapa && (
                       <a
@@ -394,7 +486,7 @@ function Inmuebles() {
                   </div>
                 </div>
               </div>
-              {(selected.credito || selected.construccion || selected.gastosNum) && (
+              {(selected.operacion !== "renta" && (selected.credito || selected.construccion || selected.gastosNum)) && (
                 <div className="mt-12 border-t border-border/60 pt-8">
                   <h3 className="font-display text-2xl">Inversión y crédito</h3>
                   <div className="mt-6 grid gap-8 sm:grid-cols-3">
@@ -495,7 +587,7 @@ function Inmuebles() {
                       className="relative overflow-hidden aspect-[4/3] cursor-pointer"
                       onClick={() => { setSelected(p); setFotoIdx(0); }}
                     >
-                      <img src={p.img} alt={p.name} loading="lazy" width={900} height={675} className="w-full h-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+                      <img src={imgDe(p.img)} alt={p.name} loading="lazy" width={900} height={675} className="w-full h-full object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
                     </div>
                     <div className="mt-3 md:mt-5">
                       <p className="flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -517,7 +609,7 @@ function Inmuebles() {
                           Ver ficha <ArrowRight size={13} />
                         </button>
                         <a
-                          href={`https://wa.me/523332016859?text=${encodeURIComponent(`Hola, quiero esta casa: ${p.name}, ${p.loc}, ${p.price}. ¿Me pueden dar información?`)}`}
+                          href={`https://wa.me/523332016859?text=${encodeURIComponent(`${p.operacion === "renta" ? "Hola, me interesa esta propiedad en renta" : p.operacion === "preventa" ? "Hola, quiero información de esta preventa" : "Hola, quiero esta casa"}: ${p.name}, ${p.loc}, ${p.price}. ¿Me pueden dar información?`)}`}
                           target="_blank"
                           rel="noreferrer"
                           className="hidden md:inline-flex items-center gap-2 px-4 py-3 border border-foreground/30 text-[10px] uppercase tracking-[0.15em] whitespace-nowrap hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors duration-500"
