@@ -48,16 +48,7 @@ export function Navbar({ soloMarca = false }: { soloMarca?: boolean }) {
           </span>
         </Link>
 
-        {soloMarca ? (
-          <a
-            href="https://wa.me/message/TUG6HYDJNVFVE1"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center px-5 py-2.5 text-[12px] leading-none uppercase tracking-[0.2em] border border-foreground/80 text-foreground hover:bg-foreground hover:text-[var(--lino)] transition-all duration-500"
-          >
-            WhatsApp
-          </a>
-        ) : (
+        {soloMarca ? null : (
         <>
         <nav className="hidden lg:flex items-center gap-9">
           {links.map((l) => (
