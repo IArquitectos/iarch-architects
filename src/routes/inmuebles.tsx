@@ -440,7 +440,7 @@ function Inmuebles() {
             ))}
             <button
               onClick={() => { setSoloFavs(!soloFavs); setSelected(null); }}
-              className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 inline-flex items-center gap-1.5 ${
+              className={`shrink-0 whitespace-nowrap px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${esLlave ? "hidden lg:inline-flex" : "inline-flex"} items-center gap-1.5 ${
                 soloFavs ? "bg-[var(--terracota)] text-[var(--lino)]" : "text-muted-foreground hover:bg-[var(--terracota)] hover:text-[var(--lino)]"
               }`}
             >
