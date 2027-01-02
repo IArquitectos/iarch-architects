@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Search, Share2, SlidersHorizontal, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Search, Share2, SlidersHorizontal, Tag, User } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
 import { getPropiedades, getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
 import { logoLlave } from "../data/logo-llave";
+import { faviconLlave } from "../data/favicon-llave";
 
 export const Route = createFileRoute("/inmuebles")({
   head: () => ({
@@ -110,6 +111,7 @@ function Inmuebles() {
   const [texto, setTexto] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [busco, setBusco] = useState(false);
+  const [sesionAbierta, setSesionAbierta] = useState(false);
   const empujeRef = useRef(false);
   const ejecutarBusqueda = () => {
     setBusqueda(texto.trim());
@@ -137,6 +139,33 @@ function Inmuebles() {
     setRegreso(true);
     window.scrollTo({ top: 0 });
   };
+  const irInicio = () => {
+    setSelected(null);
+    limpiar();
+    setOp("venta");
+    setCat("Todos");
+    setSoloFavs(false);
+    setVistaMapa(false);
+    setBusco(false);
+    setRegreso(true);
+    if (empujeRef.current) {
+      history.replaceState({}, "");
+      empujeRef.current = false;
+    }
+    window.scrollTo({ top: 0 });
+  };
+  const irFavoritos = () => {
+    setSelected(null);
+    setSoloFavs(true);
+    setVistaMapa(false);
+    setRegreso(false);
+    setBusco(true);
+    if (!empujeRef.current) {
+      history.pushState({ lmVista: "resultados" }, "");
+      empujeRef.current = true;
+    }
+    window.scrollTo({ top: 0 });
+  };
   // En llaveenmano.mx, el gesto/botón de «atrás» del navegador debe regresar
   // al buscador, no salir del sitio: Buscar empuja un paso en el historial
   // y aquí se atiende ese regreso.
@@ -150,6 +179,7 @@ function Inmuebles() {
       } else {
         empujeRef.current = false;
         setSelected(null);
+        setSoloFavs(false);
         setBusco(false);
         setRegreso(true);
         window.scrollTo({ top: 0 });
@@ -162,21 +192,7 @@ function Inmuebles() {
   // de inicio desde donde sea (resultados o ficha abierta), todo limpio.
   useEffect(() => {
     if (!esLlave) return;
-    const alInicio = () => {
-      setSelected(null);
-      limpiar();
-      setOp("venta");
-      setCat("Todos");
-      setSoloFavs(false);
-      setVistaMapa(false);
-      setBusco(false);
-      setRegreso(true);
-      if (empujeRef.current) {
-        history.replaceState({}, "");
-        empujeRef.current = false;
-      }
-      window.scrollTo({ top: 0 });
-    };
+    const alInicio = () => irInicio();
     window.addEventListener("lm-inicio", alInicio);
     return () => window.removeEventListener("lm-inicio", alInicio);
   }, [esLlave]);
@@ -714,6 +730,36 @@ function Inmuebles() {
       </section>
       )}
       </div>
+
+      {esLlave && (
+        <nav className="fixed bottom-0 inset-x-0 z-40 lg:hidden border-t border-black/5 bg-white/90 backdrop-blur-xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+          <div className="grid grid-cols-3">
+            <button onClick={irInicio} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${!soloFavs ? "font-semibold text-[var(--terracota)]" : "text-neutral-500"}`}>
+              <Search size={22} />
+              <span>Buscar</span>
+            </button>
+            <button onClick={irFavoritos} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${soloFavs ? "font-semibold text-[var(--terracota)]" : "text-neutral-500"}`}>
+              <Heart size={22} fill={soloFavs ? "currentColor" : "none"} />
+              <span>Favoritos</span>
+            </button>
+            <button onClick={() => setSesionAbierta(true)} className="flex flex-col items-center gap-0.5 py-2 text-[11px] text-neutral-500">
+              <User size={22} />
+              <span>Iniciar sesión</span>
+            </button>
+          </div>
+        </nav>
+      )}
+
+      {esLlave && sesionAbierta && (
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/40 backdrop-blur-sm" onClick={() => setSesionAbierta(false)}>
+          <div className="w-full max-w-sm rounded-t-3xl bg-white p-6 pb-10 text-center shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <img src={faviconLlave} alt="Llave en Mano" className="mx-auto h-14 w-14 object-contain" />
+            <h3 className="font-display text-2xl mt-3">Iniciar sesión</h3>
+            <p className="text-sm text-neutral-500 mt-2">Muy pronto podrás crear tu cuenta para guardar tus favoritos y dar seguimiento a las propiedades que te interesen.</p>
+            <button onClick={() => setSesionAbierta(false)} className="mt-5 w-full rounded-2xl bg-[var(--terracota)] py-3.5 font-semibold text-white transition-all hover:bg-[var(--negro)]">Entendido</button>
+          </div>
+        </div>
+      )}
 
       {esLlave && busco && (
         <div
