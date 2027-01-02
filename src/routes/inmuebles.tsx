@@ -320,7 +320,8 @@ function Inmuebles() {
     <>
       {(!esLlave || !busco) && (
       <>
-      <section className={`pt-40 pb-12 ${esLlave && regreso ? "anim-buscador" : ""}`}>
+      {!esLlave && (
+      <section className="pt-40 pb-12">
         <div className="container-edit">
           <Reveal>
             <span className="text-[11px] uppercase tracking-[0.3em] text-accent">— Inmuebles</span>
@@ -330,8 +331,9 @@ function Inmuebles() {
           </Reveal>
         </div>
       </section>
+      )}
 
-      <section className="pb-6">
+      <section className={esLlave ? `pt-32 pb-6 ${regreso ? "anim-buscador" : ""}` : "pb-6"}>
         <div className="container-edit">
           <Reveal>
             <div
