@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Search, Share2, SlidersHorizontal, Tag } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
-import { getPropiedades, getDetalle, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
+import { getPropiedades, getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
 import { logoLlave } from "../data/logo-llave";
 
 export const Route = createFileRoute("/inmuebles")({
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/inmuebles")({
     ],
     links: [{ rel: "canonical", href: "/inmuebles" }],
   }),
-  loader: async () => await getPropiedades(),
+  loader: async () => ({ propiedades: await getPropiedades(), esLlave: await getEsLlave() }),
   component: Inmuebles,
 });
 
@@ -79,7 +79,7 @@ const terrenoRangos = [
 ] as const;
 
 function Inmuebles() {
-  const datos = Route.useLoaderData();
+  const { propiedades: datos, esLlave } = Route.useLoaderData();
   const properties = useMemo(() => ordenarPropiedades(datos), [datos]);
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
   const [filtrosMovil, setFiltrosMovil] = useState(false);
@@ -243,6 +243,9 @@ function Inmuebles() {
 
   return (
     <>
+      {esLlave ? (
+        <div className="pt-24" />
+      ) : (
       <section className="pt-40 pb-12">
         <div className="container-edit">
           <Reveal>
@@ -253,6 +256,7 @@ function Inmuebles() {
           </Reveal>
         </div>
       </section>
+      )}
 
       <section className="pb-6">
         <div className="container-edit">
@@ -332,7 +336,7 @@ function Inmuebles() {
 
       <section className="pb-24" id="resultados">
         <div className="container-edit">
-          <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
+          <div className={`flex flex-nowrap lg:flex-wrap gap-2 ${esLlave ? "mb-6" : "mb-12"} border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0`}>
             {categories.map((c) => (
               <button
                 key={c}
