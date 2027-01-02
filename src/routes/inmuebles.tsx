@@ -622,7 +622,7 @@ function Inmuebles() {
       {(!esLlave || busco || selected) && (
       <section className={`pb-24 ${esLlave ? "anim-resultados" : ""}`} id="resultados">
         <div className="container-edit">
-          <div className="flex flex-nowrap gap-2 mb-12 border-b border-border/60 pb-4 overflow-x-auto sticky top-20 z-30 bg-[var(--lino)] -mx-4 px-4 pt-3 lg:hidden">
+          <div className="flex flex-nowrap gap-2 border-b border-border/60 overflow-x-auto bg-[var(--lino)] -mx-6 w-[calc(100%+3rem)] px-4 pt-3 pb-3 lg:hidden">
             {creditosAceptados.map((c) => (
               <button
                 key={c}
