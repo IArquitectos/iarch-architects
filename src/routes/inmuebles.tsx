@@ -112,13 +112,12 @@ function Inmuebles() {
   const refCabHoja = useRef<HTMLDivElement | null>(null);
   const [altoMinHoja, setAltoMinHoja] = useState(76);
   // La posición baja de la hoja mide exactamente su franja («En venta»):
-  // ni un pedazo de la primera tarjeta se asoma debajo.
+  // ni un pedazo de la primera tarjeta se asoma debajo. Se mide tras cada
+  // render porque el alto de la franja cambia con la nota de sin ubicación.
   useEffect(() => {
-    const medir = () => { const h = refCabHoja.current?.offsetHeight; if (h && h > 40) setAltoMinHoja(h); };
-    medir();
-    window.addEventListener("resize", medir);
-    return () => window.removeEventListener("resize", medir);
-  }, [list.length, cat]);
+    const h = refCabHoja.current?.offsetHeight;
+    if (h && h > 40 && h !== altoMinHoja) setAltoMinHoja(h);
+  });
   const arrastreHoja = useRef<{ y: number; h: number } | null>(null);
   const refZona = useRef<HTMLDivElement>(null);
   const refHoja = useRef<HTMLDivElement>(null);
