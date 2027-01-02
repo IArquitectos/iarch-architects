@@ -196,6 +196,13 @@ function Inmuebles() {
     window.addEventListener("lm-inicio", alInicio);
     return () => window.removeEventListener("lm-inicio", alInicio);
   }, [esLlave]);
+  // En resultados (celular), el encabezado de marca se oculta y en su lugar
+  // va la barra compacta de búsqueda con botón de filtros.
+  useEffect(() => {
+    if (!esLlave) return;
+    document.body.classList.toggle("lm-resultados", busco || !!selected);
+    return () => { document.body.classList.remove("lm-resultados"); };
+  }, [esLlave, busco, selected]);
   useEffect(() => {
     try {
       localStorage.setItem("lm-favoritos", JSON.stringify(favs));
@@ -256,7 +263,8 @@ function Inmuebles() {
   const recOpts = [...new Set(propsOp.map((p) => p.recamaras).filter((n): n is number => n != null))].sort();
   const banosOpts = [...new Set(propsOp.map((p) => p.banos).filter((n): n is number => n != null))].sort();
 
-  const hayFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length > 0 || busqueda !== "";
+  const numFiltros = fEstado.length + fMuni.length + fPrecio.length + fRec.length + fBanos.length + fConst.length + fTerr.length + fEstac.length;
+  const hayFiltros = numFiltros > 0 || busqueda !== "";
   const limpiar = () => { setFEstado([]); setFMuni([]); setFPrecio([]); setFRec([]); setFBanos([]); setFConst([]); setFTerr([]); setFEstac([]); setBusqueda(""); setTexto(""); };
 
   const base =
@@ -732,6 +740,33 @@ function Inmuebles() {
       </section>
       )}
       </div>
+
+      {esLlave && (busco || selected) && (
+        <div className="fixed top-0 inset-x-0 z-[75] lg:hidden bg-[var(--lino)]/95 backdrop-blur-xl border-b border-black/5">
+          <div className="flex items-center gap-3 px-4 h-20">
+            <div className="relative flex-1">
+              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+              <input
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") setBusqueda(texto.trim()); }}
+                placeholder="Ingresa una colonia o ciudad"
+                className="w-full rounded-full bg-white py-3 pl-11 pr-4 text-[15px] text-neutral-800 placeholder:text-neutral-400 shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 outline-none"
+              />
+            </div>
+            <button
+              onClick={() => setFiltrosMovil(!filtrosMovil)}
+              aria-label="Filtros"
+              className="relative shrink-0 grid place-items-center w-12 h-12 rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 text-neutral-700"
+            >
+              <SlidersHorizontal size={20} />
+              {numFiltros > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 grid place-items-center min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold">{numFiltros}</span>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
 
       {esLlave && (
         <nav className="fixed bottom-0 inset-x-0 z-40 lg:hidden border-t border-black/5 bg-white/90 backdrop-blur-xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>

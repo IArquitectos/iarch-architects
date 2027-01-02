@@ -136,3 +136,9 @@
 }
 .anim-resultados { animation: deslizar-desde-derecha 0.38s cubic-bezier(.32,.72,.24,1) backwards; }
 .anim-buscador { animation: deslizar-desde-izquierda 0.32s cubic-bezier(.32,.72,.24,1) backwards; }
+
+/* En resultados de llaveenmano.mx (celular), el encabezado de marca se
+   sustituye por la barra compacta de búsqueda. */
+@media (max-width: 1023px) {
+  body.lm-resultados header { display: none; }
+}
