@@ -60,7 +60,7 @@ export function MapaInmuebles({
       .then((L) => {
         if (cancelado || !contRef.current) return;
         if (!mapRef.current) {
-          const map = L.map(contRef.current, { scrollWheelZoom: true });
+          const map = L.map(contRef.current, { scrollWheelZoom: true, zoomControl: false });
           L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
             attribution: "&copy; Esri &copy; OpenStreetMap contributors",
             maxZoom: 19,
