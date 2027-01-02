@@ -782,7 +782,7 @@ function Inmuebles() {
             </button>
           </div>
           )}
-          <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
+          <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] gap-10 items-start">
             <aside className="hidden lg:block lg:sticky lg:top-28">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-2xl flex items-center gap-2.5"><SlidersHorizontal size={20} className="text-foreground shrink-0" />Filtros</h2>
@@ -797,14 +797,14 @@ function Inmuebles() {
               </div>
               <p className="mt-4 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
             </aside>
-            <div>
+            <div className="min-w-0">
           <div className="hidden lg:flex justify-end mb-6">
             <button onClick={() => setVistaMapa(!vistaMapa)} className="inline-flex items-center gap-2 px-5 py-3 border border-foreground/30 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--terracota)] hover:border-[var(--terracota)] hover:text-[var(--lino)] transition-colors">
               {vistaMapa ? <><List size={14} /> Ver en listado</> : <><Map size={14} /> Ver en mapa</>}
             </button>
           </div>
           {esLlave && list.length > 0 && (
-            <div className="lg:hidden">
+            <div className="lg:hidden w-full min-w-0 max-w-full">
               <MapaInmuebles
                 altoClass="h-[40vh]"
                 items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
@@ -824,7 +824,7 @@ function Inmuebles() {
                   }}
                 >
                   {listaVista.slice(0, visibles).map((p) => (
-                    <article key={p.ficha} className="min-w-full snap-center">
+                    <article key={p.ficha} className="w-full shrink-0 grow-0 basis-full snap-center">
                       <div
                         className="relative aspect-[16/10] cursor-pointer overflow-hidden"
                         onClick={() => { setSelected(p); setFotoIdx(0); }}

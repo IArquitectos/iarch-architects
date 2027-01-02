@@ -93,6 +93,7 @@ export function MapaInmuebles({
           mapRef.current.setView([20.67, -103.35], 11);
         }
         setTimeout(() => mapRef.current && mapRef.current.invalidateSize(), 60);
+        setTimeout(() => mapRef.current && mapRef.current.invalidateSize(), 500);
       })
       .catch(() => {});
     return () => {
