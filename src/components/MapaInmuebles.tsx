@@ -37,7 +37,7 @@ function cargarMaplibre(): Promise<any> {
 
 import { logoLlaveBlanco } from "../data/logo-llave-blanco";
 
-const PIN_HTML = `<div style="position:relative;width:36px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><svg viewBox="0 0 36 46" width="36" height="46"><path d="M18 45 C18 45 3.5 28.5 3.5 17.5 a14.5 14.5 0 1 1 29 0 C32.5 28.5 18 45 18 45 Z" fill="#E02424" stroke="#ffffff" stroke-width="2"/></svg><img src="${logoLlaveBlanco}" alt="" style="position:absolute;left:50%;top:17px;transform:translate(-50%,-50%);width:17px;height:17px"/></div>`;
+const PIN_HTML = `<div style="position:relative;width:30px;height:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><svg viewBox="0 0 36 46" width="30" height="38"><path d="M18 45 C18 45 3.5 28.5 3.5 17.5 a14.5 14.5 0 1 1 29 0 C32.5 28.5 18 45 18 45 Z" fill="#E02424" stroke="#ffffff" stroke-width="2"/></svg><img src="${logoLlaveBlanco}" alt="" style="position:absolute;left:50%;top:14px;transform:translate(-50%,-50%);width:15px;height:15px"/></div>`;
 
 export function MapaInmuebles({
   items,
@@ -104,7 +104,7 @@ export function MapaInmuebles({
           items.forEach((p) => {
             const el = document.createElement("div");
             el.innerHTML = PIN_HTML;
-            const popup = new maplibregl.Popup({ offset: 46, closeButton: false, maxWidth: "240px" }).setHTML(
+            const popup = new maplibregl.Popup({ offset: 40, closeButton: false, maxWidth: "240px" }).setHTML(
               `<div style="min-width:170px"><div style="font-weight:600;font-size:14px;margin-bottom:2px;">${p.name}</div><div style="color:#b4552d;font-weight:600;margin-bottom:8px;">${p.price}</div><button data-ver-ficha="${p.ficha}" style="background:#b4552d;color:#fff;border:none;padding:7px 14px;font-size:11px;letter-spacing:.12em;cursor:pointer;width:100%;">VER FICHA</button></div>`
             );
             const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
