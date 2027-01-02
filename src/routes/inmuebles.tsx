@@ -806,7 +806,7 @@ function Inmuebles() {
           {esLlave && list.length > 0 && (
             <div className="lg:hidden w-full min-w-0 max-w-full">
               <MapaInmuebles
-                altoClass="h-[40vh]"
+                altoClass="h-[34vh]"
                 items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
                 onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); } }}
               />
