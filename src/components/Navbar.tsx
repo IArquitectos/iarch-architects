@@ -38,9 +38,14 @@ export function Navbar() {
         scrolled ? "bg-[var(--lino)]/85 backdrop-blur-md border-b border-border/60" : "bg-transparent"
       }`}
     >
-      <div className="container-edit flex items-center justify-between h-20 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <nav className="hidden lg:flex items-center gap-7 justify-self-start">
-          {links.slice(0, 3).map((l) => (
+      <div className="container-edit flex items-center justify-between h-20">
+        <Link to="/" className="flex items-baseline gap-1 group">
+          <span className="font-display text-2xl tracking-tight text-foreground">{marca}</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-9">
+          {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
@@ -53,28 +58,10 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Link to="/" className="flex items-baseline gap-1 group lg:justify-self-center">
-          <span className="font-display text-2xl tracking-tight text-foreground">{marca}</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
-        </Link>
-
-        <div className="hidden lg:flex items-center gap-7 justify-self-end">
-          <nav className="flex items-center gap-7">
-            {links.slice(3).map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="text-[13px] uppercase tracking-[0.18em] text-foreground/80 link-underline"
-                activeProps={{ className: "text-accent" }}
-                activeOptions={{ exact: l.to === "/" }}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="hidden lg:block">
           <Link
             to="/contacto"
-            className="hidden xl:inline-flex items-center px-5 py-2.5 text-[12px] uppercase tracking-[0.2em] border border-foreground/80 text-foreground hover:bg-foreground hover:text-[var(--lino)] transition-all duration-500"
+            className="inline-flex items-center px-5 py-2.5 text-[12px] uppercase tracking-[0.2em] border border-foreground/80 text-foreground hover:bg-foreground hover:text-[var(--lino)] transition-all duration-500"
           >
             Agenda una Consulta
           </Link>
