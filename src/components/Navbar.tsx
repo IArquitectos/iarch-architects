@@ -40,7 +40,7 @@ export function Navbar() {
     >
       <div className="container-edit flex items-center justify-between h-20">
         <Link to="/" className="flex items-baseline gap-1 group">
-          <span className="font-display text-2xl tracking-tight text-foreground">{marca}</span>
+          <span className="font-display text-2xl leading-none tracking-tight text-foreground">{marca}</span>
           <span className="w-1.5 h-1.5 rounded-full bg-accent translate-y-[-2px] transition-transform group-hover:scale-150" />
         </Link>
 
@@ -49,7 +49,7 @@ export function Navbar() {
             <Link
               key={l.to}
               to={l.to}
-              className="text-[13px] uppercase tracking-[0.18em] text-foreground/80 link-underline"
+              className="text-[13px] leading-none uppercase tracking-[0.18em] text-foreground/80 link-underline"
               activeProps={{ className: "text-accent" }}
               activeOptions={{ exact: l.to === "/" }}
             >
@@ -61,7 +61,7 @@ export function Navbar() {
         <div className="hidden lg:block">
           <Link
             to="/contacto"
-            className="inline-flex items-center px-5 py-2.5 text-[12px] uppercase tracking-[0.2em] border border-foreground/80 text-foreground hover:bg-foreground hover:text-[var(--lino)] transition-all duration-500"
+            className="inline-flex items-center px-5 py-2.5 text-[12px] leading-none uppercase tracking-[0.2em] border border-foreground/80 text-foreground hover:bg-foreground hover:text-[var(--lino)] transition-all duration-500"
           >
             Agenda una Consulta
           </Link>
