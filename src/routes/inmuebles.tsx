@@ -836,6 +836,7 @@ function Inmuebles() {
                   value={texto}
                   onChange={(e) => setTexto(e.target.value)}
                   onFocus={() => setPanelBusqueda(true)}
+                  onClick={() => setPanelBusqueda(true)}
                   onKeyDown={(e) => { if (e.key === "Enter") { setBusqueda(texto.trim()); registrarBusqueda(texto); setPanelBusqueda(false); } }}
                   placeholder="Ingresa una colonia o ciudad"
                   className="w-full rounded-full bg-white py-3 pl-11 pr-4 text-[15px] text-neutral-800 placeholder:text-neutral-400 shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 outline-none"
