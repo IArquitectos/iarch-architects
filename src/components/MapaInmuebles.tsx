@@ -35,7 +35,7 @@ function cargarLeaflet(): Promise<any> {
   return leafletPromise;
 }
 
-import { faviconLlave } from "../data/favicon-llave";
+import { logoLlaveBlanco } from "../data/logo-llave-blanco";
 
 export function MapaInmuebles({
   items,
@@ -61,11 +61,12 @@ export function MapaInmuebles({
         if (cancelado || !contRef.current) return;
         if (!mapRef.current) {
           const map = L.map(contRef.current, { scrollWheelZoom: true, zoomControl: false });
-          L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-            attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
-            subdomains: "abcd",
-            maxZoom: 20,
-            maxZoom: 19,
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+            attribution: "&copy; Esri &copy; OpenStreetMap contributors",
+            maxZoom: 16,
+          }).addTo(map);
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 16,
           }).addTo(map);
           layerRef.current = L.layerGroup().addTo(map);
           mapRef.current = map;
@@ -82,7 +83,7 @@ export function MapaInmuebles({
         items.forEach((p) => {
           const icon = L2.divIcon({
             className: "pin-logo-wrap",
-            html: `<div style="position:relative;width:36px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><svg viewBox="0 0 36 46" width="36" height="46"><path d="M18 45 C18 45 3.5 28.5 3.5 17.5 a14.5 14.5 0 1 1 29 0 C32.5 28.5 18 45 18 45 Z" fill="#012461" stroke="#ffffff" stroke-width="2"/><circle cx="18" cy="17" r="9.5" fill="#ffffff"/></svg><img src="${faviconLlave}" alt="" style="position:absolute;left:50%;top:17px;transform:translate(-50%,-50%);width:15px;height:15px"/></div>`,
+            html: `<div style="position:relative;width:36px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"><svg viewBox="0 0 36 46" width="36" height="46"><path d="M18 45 C18 45 3.5 28.5 3.5 17.5 a14.5 14.5 0 1 1 29 0 C32.5 28.5 18 45 18 45 Z" fill="#E02424" stroke="#ffffff" stroke-width="2"/></svg><img src="${logoLlaveBlanco}" alt="" style="position:absolute;left:50%;top:17px;transform:translate(-50%,-50%);width:17px;height:17px"/></div>`,
             iconSize: [36, 46],
             iconAnchor: [18, 45],
             popupAnchor: [0, -42],
