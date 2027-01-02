@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Navigation, Ruler, Search, Share2, SlidersHorizontal, Tag, User, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, History, LandPlot, List, Map, MapPin, Navigation, Ruler, Search, Share2, SlidersHorizontal, Tag, User, X } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
 import { getPropiedades, getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
@@ -114,6 +114,33 @@ function Inmuebles() {
   const [cercaDeMi, setCercaDeMi] = useState<{ lat: number; lng: number } | null>(null);
   const [panelBusqueda, setPanelBusqueda] = useState(false);
   const [errorUbic, setErrorUbic] = useState("");
+  const [recientes, setRecientes] = useState<{ t: string; op: string; cat: string }[]>(() => {
+    try {
+      const g = JSON.parse(localStorage.getItem("lm-busquedas") || "[]");
+      return Array.isArray(g) ? g.filter((r) => r && typeof r.t === "string") : [];
+    } catch { return []; }
+  });
+  const registrarBusqueda = (t: string) => {
+    const termino = t.trim();
+    if (!termino) return;
+    setRecientes((prev) => {
+      const next = [{ t: termino, op, cat }, ...prev.filter((r) => r.t.toLowerCase() !== termino.toLowerCase())].slice(0, 10);
+      try { localStorage.setItem("lm-busquedas", JSON.stringify(next)); } catch { /* sin almacenamiento */ }
+      return next;
+    });
+  };
+  const aplicarReciente = (r: { t: string; op: string; cat: string }) => {
+    setTexto(r.t);
+    setBusqueda(r.t);
+    if (r.op === "venta" || r.op === "renta" || r.op === "preventa") setOp(r.op as typeof op);
+    if ((categories as readonly string[]).includes(r.cat)) setCat(r.cat as (typeof categories)[number]);
+    setCercaDeMi(null);
+    setPanelBusqueda(false);
+  };
+  const borrarBusquedas = () => {
+    setRecientes([]);
+    try { localStorage.removeItem("lm-busquedas"); } catch { /* sin almacenamiento */ }
+  };
   const [sesionAbierta, setSesionAbierta] = useState(false);
   const empujeRef = useRef(false);
   // La página pide la ubicación y el celular muestra el permiso; al aceptar,
@@ -135,6 +162,7 @@ function Inmuebles() {
   };
   const ejecutarBusqueda = () => {
     setBusqueda(texto.trim());
+    registrarBusqueda(texto);
     if (esLlave) {
       setRegreso(false);
       setBusco(true);
@@ -808,7 +836,7 @@ function Inmuebles() {
                   value={texto}
                   onChange={(e) => setTexto(e.target.value)}
                   onFocus={() => setPanelBusqueda(true)}
-                  onKeyDown={(e) => { if (e.key === "Enter") { setBusqueda(texto.trim()); setPanelBusqueda(false); } }}
+                  onKeyDown={(e) => { if (e.key === "Enter") { setBusqueda(texto.trim()); registrarBusqueda(texto); setPanelBusqueda(false); } }}
                   placeholder="Ingresa una colonia o ciudad"
                   className="w-full rounded-full bg-white py-3 pl-11 pr-4 text-[15px] text-neutral-800 placeholder:text-neutral-400 shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 outline-none"
                 />
@@ -828,14 +856,40 @@ function Inmuebles() {
           {panelBusqueda && !cercaDeMi && (
             <>
               <button aria-hidden="true" tabIndex={-1} className="fixed inset-0 top-20 cursor-default" onClick={() => setPanelBusqueda(false)} />
-              <div className="relative mx-4 mb-3 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.14)] ring-1 ring-black/5">
-                <button onClick={pedirUbicacion} className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-neutral-50">
-                  <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#F3EFE8] text-neutral-700">
-                    <Navigation size={18} />
-                  </span>
-                  <span className="text-[15px] font-medium text-neutral-800">Ubicación actual</span>
-                </button>
-                {errorUbic && <p className="px-3 pb-2 pt-1 text-[13px] text-red-500">{errorUbic}</p>}
+              <div className="relative mx-4 mb-3 flex max-h-[62vh] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.14)] ring-1 ring-black/5">
+                <div className="shrink-0 p-2 pb-1">
+                  <button onClick={pedirUbicacion} className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-neutral-50">
+                    <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#F3EFE8] text-neutral-700">
+                      <Navigation size={18} />
+                    </span>
+                    <span className="text-[15px] font-medium text-neutral-800">Ubicación actual</span>
+                  </button>
+                  {errorUbic && <p className="px-3 pb-2 pt-1 text-[13px] text-red-500">{errorUbic}</p>}
+                </div>
+                {recientes.length > 0 && (
+                  <>
+                    <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+                      <p className="px-2 pb-1 pt-2 text-[15px] font-bold text-neutral-800">Búsquedas recientes</p>
+                      {recientes.map((r) => (
+                        <button key={r.t} onClick={() => aplicarReciente(r)} className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-neutral-50">
+                          <span className="grid shrink-0 place-items-center w-10 h-10 rounded-xl bg-[#F3EFE8] text-neutral-700">
+                            <History size={18} />
+                          </span>
+                          <span>
+                            <span className="block text-[15px] font-medium text-neutral-800">{r.t}</span>
+                            <span className="block text-[13px] text-neutral-400">
+                              {r.op === "renta" ? "Renta" : r.op === "preventa" ? "Preventa" : "Venta"}
+                              {r.cat !== "Todos" ? `, ${r.cat === "Oportunidad" ? "Oportunidad (De Contado)" : r.cat}` : ""}
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                    <button onClick={borrarBusquedas} className="shrink-0 border-t border-black/5 py-3 text-center text-[14px] font-medium text-red-500">
+                      Borrar búsquedas
+                    </button>
+                  </>
+                )}
               </div>
             </>
           )}
