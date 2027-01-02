@@ -86,6 +86,10 @@ function Inmuebles() {
   const [cat, setCat] = useState<(typeof categories)[number]>("Todos");
   const [filtrosMovil, setFiltrosMovil] = useState(false);
   const [arrastreFiltros, setArrastreFiltros] = useState(0);
+  const [nivelHoja, setNivelHoja] = useState(1);
+  const [hojaPx, setHojaPx] = useState<number | null>(null);
+  const arrastreHoja = useRef<{ y: number; h: number } | null>(null);
+  const refZona = useRef<HTMLDivElement>(null);
   const arrastreInicio = useRef(0);
   const cerrarFiltros = () => { setFiltrosMovil(false); setArrastreFiltros(0); };
   // Con la hoja de filtros abierta, el fondo no se mueve.
@@ -805,31 +809,80 @@ function Inmuebles() {
             </button>
           </div>
           {esLlave && list.length > 0 && (
-            <div className="lg:hidden w-full min-w-0 max-w-full">
-              <MapaInmuebles
-                altoClass="h-[34vh]"
-                items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
-                onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); } }}
-              />
-              {list.some((p) => !p.lat || !p.lng) && (
-                <p className="mt-3 text-xs text-muted-foreground">{list.filter((p) => !p.lat || !p.lng).length} propiedad{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "es"} sin ubicación exacta no se muestra{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en el mapa; sí aparece{list.filter((p) => !p.lat || !p.lng).length === 1 ? "" : "n"} en las tarjetas de abajo.</p>
-              )}
+            <div ref={refZona} className="relative w-full min-w-0 max-w-full overflow-hidden lg:hidden" style={{ height: "calc(100dvh - 262px)", minHeight: 430 }}>
+              <div className="absolute inset-0">
+                <MapaInmuebles
+                  altoClass="h-full"
+                  items={list.filter((p) => p.lat && p.lng).map((p) => ({ ficha: p.ficha, name: p.name, price: p.price, lat: p.lat as number, lng: p.lng as number }))}
+                  onVerFicha={(f) => { const p = list.find((x) => x.ficha === f); if (p) { setSelected(p); setFotoIdx(0); } }}
+                />
+              </div>
               <div
-                className="mt-3 h-[54vh] overflow-y-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                onScroll={(e) => {
-                  const el = e.currentTarget;
-                  if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240 && visibles < list.length) {
-                    setVisibles((v) => Math.min(v + 48, list.length));
-                  }
-                }}
+                className="absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-3xl bg-[var(--lino)] shadow-[0_-14px_44px_rgba(0,0,0,0.28)]"
+                style={{ height: hojaPx !== null ? `${hojaPx}px` : nivelHoja === 0 ? 76 : nivelHoja === 1 ? "52%" : "97%", transition: hojaPx !== null ? "none" : "height 0.34s cubic-bezier(0.32,0.72,0,1)" }}
               >
-                <div className="flex flex-col gap-5 px-0.5 py-1">
-                  {listaVista.slice(0, visibles).map((p) => (
-                    <TarjetaMovil key={p.ficha} p={p} onOpen={() => { setSelected(p); setFotoIdx(0); }} />
-                  ))}
+                <div
+                  className="shrink-0 cursor-grab touch-none select-none px-4 pb-2 pt-2 active:cursor-grabbing"
+                  onPointerDown={(e) => {
+                    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+                    const hoja = (e.currentTarget as HTMLElement).parentElement;
+                    arrastreHoja.current = { y: e.clientY, h: hoja ? hoja.offsetHeight : 0 };
+                    setHojaPx(hoja ? hoja.offsetHeight : null);
+                  }}
+                  onPointerMove={(e) => {
+                    const a = arrastreHoja.current;
+                    if (!a) return;
+                    const zona = refZona.current;
+                    const maxH = zona ? zona.offsetHeight : 600;
+                    const nuevoH = Math.max(64, Math.min(a.h + (a.y - e.clientY), maxH));
+                    setHojaPx(nuevoH);
+                  }}
+                  onPointerUp={() => {
+                    const zona = refZona.current;
+                    if (hojaPx !== null && zona) {
+                      const f = hojaPx / zona.offsetHeight;
+                      setNivelHoja(f < 0.3 ? 0 : f < 0.76 ? 1 : 2);
+                    }
+                    arrastreHoja.current = null;
+                    setHojaPx(null);
+                  }}
+                  onPointerCancel={() => { arrastreHoja.current = null; setHojaPx(null); }}
+                >
+                  <div className="mx-auto h-1.5 w-12 rounded-full bg-foreground/25" />
+                  <div className="mt-2 flex items-end justify-between gap-3">
+                    <div className="shrink-0">
+                      <p className="font-display text-lg leading-none">{cat === "Rentar" ? "En renta" : cat === "Preventa" ? "Preventa" : "En venta"}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{list.length} inmueble{list.length === 1 ? "" : "s"}</p>
+                    </div>
+                    {list.some((p) => !p.lat || !p.lng) && (
+                      <p className="text-right text-[10px] leading-snug text-muted-foreground">{list.filter((p) => !p.lat || !p.lng).length} sin ubicación exacta no se muestran en el mapa; sí en las tarjetas.</p>
+                    )}
+                  </div>
+                </div>
+                <div
+                  className="min-h-0 flex-1 overflow-y-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  onScroll={(e) => {
+                    const el = e.currentTarget;
+                    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240 && visibles < list.length) {
+                      setVisibles((v) => Math.min(v + 48, list.length));
+                    }
+                  }}
+                >
+                  <div className="flex flex-col gap-5 px-3 pb-5 pt-1">
+                    {listaVista.slice(0, visibles).map((p) => (
+                      <TarjetaMovil key={p.ficha} p={p} onOpen={() => { setSelected(p); setFotoIdx(0); }} />
+                    ))}
+                  </div>
                 </div>
               </div>
-              <p className="mt-3 text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Desliza hacia abajo para ver una por una</p>
+              {nivelHoja === 2 && hojaPx === null && (
+                <button
+                  onClick={() => setNivelHoja(0)}
+                  className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+                >
+                  <Map size={16} /> Mapa
+                </button>
+              )}
             </div>
           )}
           {vistaMapa && list.length > 0 ? (
