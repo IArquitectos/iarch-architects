@@ -123,3 +123,16 @@
   }
   .link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
 }
+
+/* Transiciones tipo app para llaveenmano.mx: los resultados entran
+   deslizando desde la derecha y el buscador regresa desde la izquierda. */
+@keyframes deslizar-desde-derecha {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes deslizar-desde-izquierda {
+  from { transform: translateX(-60%); opacity: 0.4; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.anim-resultados { animation: deslizar-desde-derecha 0.38s cubic-bezier(.32,.72,.24,1) backwards; }
+.anim-buscador { animation: deslizar-desde-izquierda 0.32s cubic-bezier(.32,.72,.24,1) backwards; }

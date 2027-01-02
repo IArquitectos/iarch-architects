@@ -112,8 +112,21 @@ function Inmuebles() {
   const [busco, setBusco] = useState(false);
   const ejecutarBusqueda = () => {
     setBusqueda(texto.trim());
-    if (esLlave) setBusco(true);
-    setTimeout(() => document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }), 90);
+    if (esLlave) {
+      setRegreso(false);
+      setBusco(true);
+      setTimeout(() => window.scrollTo({ top: 0 }), 60);
+    } else {
+      setTimeout(() => document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }), 90);
+    }
+  };
+  const [regreso, setRegreso] = useState(false);
+  const inicioX = useRef<number | null>(null);
+  const volver = () => {
+    setSelected(null);
+    setBusco(false);
+    setRegreso(true);
+    window.scrollTo({ top: 0 });
   };
   useEffect(() => {
     try {
@@ -253,7 +266,9 @@ function Inmuebles() {
 
   return (
     <>
-      <section className="pt-40 pb-12">
+      {(!esLlave || !busco) && (
+      <>
+      <section className={`pt-40 pb-12 ${esLlave && regreso ? "anim-buscador" : ""}`}>
         <div className="container-edit">
           <Reveal>
             <span className="text-[11px] uppercase tracking-[0.3em] text-accent">— Inmuebles</span>
@@ -334,8 +349,12 @@ function Inmuebles() {
         </div>
       </section>
 
+      </>
+      )}
+
+      <div className={esLlave ? "overflow-x-clip" : undefined}>
       {(!esLlave || busco || selected) && (
-      <section className="pb-24" id="resultados">
+      <section className={`pb-24 ${esLlave ? "anim-resultados" : ""}`} id="resultados">
         <div className="container-edit">
           <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-12 border-b border-border/60 pb-4 lg:pb-6 overflow-x-auto lg:overflow-visible sticky top-20 lg:static z-30 bg-[var(--lino)] lg:bg-transparent -mx-4 px-4 lg:mx-0 lg:px-0 pt-3 lg:pt-0">
             {categories.map((c) => (
@@ -639,6 +658,18 @@ function Inmuebles() {
           )}
         </div>
       </section>
+      )}
+      </div>
+
+      {esLlave && busco && (
+        <div
+          aria-hidden
+          className="fixed left-0 top-0 bottom-0 w-6 z-[70] touch-none"
+          onPointerDown={(e) => { inicioX.current = e.clientX; }}
+          onPointerMove={(e) => { if (inicioX.current !== null && e.clientX - inicioX.current > 70) { inicioX.current = null; volver(); } }}
+          onPointerUp={() => { inicioX.current = null; }}
+          onPointerCancel={() => { inicioX.current = null; }}
+        />
       )}
     </>
   );
