@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Ruler, Search, Share2, SlidersHorizontal, Tag, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Building2, Car, ChevronDown, ChevronLeft, ChevronRight, Heart, LandPlot, List, Map, MapPin, Navigation, Ruler, Search, Share2, SlidersHorizontal, Tag, User, X } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { MapaInmuebles } from "../components/MapaInmuebles";
 import { getPropiedades, getDetalle, getEsLlave, ordenarPropiedades, idDe, type Property } from "../lib/propiedades";
@@ -111,8 +111,28 @@ function Inmuebles() {
   const [texto, setTexto] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [busco, setBusco] = useState(false);
+  const [cercaDeMi, setCercaDeMi] = useState<{ lat: number; lng: number } | null>(null);
+  const [panelBusqueda, setPanelBusqueda] = useState(false);
+  const [errorUbic, setErrorUbic] = useState("");
   const [sesionAbierta, setSesionAbierta] = useState(false);
   const empujeRef = useRef(false);
+  // La página pide la ubicación y el celular muestra el permiso; al aceptar,
+  // los resultados se ordenan por cercanía a ese punto.
+  const pedirUbicacion = () => {
+    setErrorUbic("");
+    if (!("geolocation" in navigator)) {
+      setErrorUbic("Tu navegador no permite compartir la ubicación.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setCercaDeMi({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setPanelBusqueda(false);
+      },
+      () => setErrorUbic("No se pudo obtener tu ubicación. Revisa el permiso del navegador."),
+      { timeout: 10000, maximumAge: 600000 }
+    );
+  };
   const ejecutarBusqueda = () => {
     setBusqueda(texto.trim());
     if (esLlave) {
@@ -145,6 +165,8 @@ function Inmuebles() {
     setOp("venta");
     setCat("Todos");
     setSoloFavs(false);
+    setCercaDeMi(null);
+    setPanelBusqueda(false);
     setVistaMapa(false);
     setBusco(false);
     setRegreso(true);
@@ -180,6 +202,8 @@ function Inmuebles() {
         empujeRef.current = false;
         setSelected(null);
         setSoloFavs(false);
+        setCercaDeMi(null);
+        setPanelBusqueda(false);
         setBusco(false);
         setRegreso(true);
         window.scrollTo({ top: 0 });
@@ -291,13 +315,31 @@ function Inmuebles() {
     return true;
   });
 
+  // Con «Ubicación actual» activa, los resultados se ordenan por cercanía:
+  // primero las propiedades con coordenadas, de la más cercana a la más
+  // lejana; las que aún no tienen coordenadas conservan su orden después.
+  const distanciaKm = (aLat: number, aLng: number, bLat: number, bLng: number) => {
+    const rad = Math.PI / 180;
+    const dLat = (bLat - aLat) * rad;
+    const dLng = (bLng - aLng) * rad;
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(s));
+  };
+  const listaVista = cercaDeMi
+    ? [...list].sort((a, b) => {
+        const da = a.lat != null && a.lng != null ? distanciaKm(cercaDeMi.lat, cercaDeMi.lng, a.lat, a.lng) : Number.POSITIVE_INFINITY;
+        const db = b.lat != null && b.lng != null ? distanciaKm(cercaDeMi.lat, cercaDeMi.lng, b.lat, b.lng) : Number.POSITIVE_INFINITY;
+        return da - db;
+      })
+    : list;
+
   // Carga al deslizar: se muestran de 48 en 48 conforme el usuario baja.
   const sentinelaRef = useRef<HTMLDivElement>(null);
   const totalListaRef = useRef(0);
   totalListaRef.current = list.length;
   useEffect(() => {
     setVisibles(48);
-  }, [cat, soloFavs, op, busqueda, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac]);
+  }, [cat, soloFavs, op, busqueda, fEstado, fMuni, fPrecio, fRec, fBanos, fConst, fTerr, fEstac, cercaDeMi]);
   useEffect(() => {
     const el = sentinelaRef.current;
     if (!el) return;
@@ -684,7 +726,7 @@ function Inmuebles() {
             )
           ) : (
             <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
-              {list.slice(0, visibles).map((p, i) => (
+              {listaVista.slice(0, visibles).map((p, i) => (
                 <Reveal key={p.ficha} delay={(i % 12) * 50}>
                   <article className="group">
                     <div
@@ -744,16 +786,34 @@ function Inmuebles() {
       {esLlave && (busco || selected) && (
         <div className="fixed top-0 inset-x-0 z-[75] lg:hidden bg-[var(--lino)]/95 backdrop-blur-xl border-b border-black/5">
           <div className="flex items-center gap-3 px-4 h-20">
-            <div className="relative flex-1">
-              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
-              <input
-                value={texto}
-                onChange={(e) => setTexto(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") setBusqueda(texto.trim()); }}
-                placeholder="Ingresa una colonia o ciudad"
-                className="w-full rounded-full bg-white py-3 pl-11 pr-4 text-[15px] text-neutral-800 placeholder:text-neutral-400 shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 outline-none"
-              />
-            </div>
+            {cercaDeMi ? (
+              <div className="flex flex-1 items-center gap-2 rounded-full bg-white py-2 pl-4 pr-2 shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10">
+                <Search size={18} className="shrink-0 text-neutral-700" />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EFEAE3] px-3 py-1.5 text-[14px] font-medium text-neutral-800">
+                  <Navigation size={14} /> Ubicación actual
+                </span>
+                <span className="flex-1" />
+                <button
+                  onClick={() => setCercaDeMi(null)}
+                  aria-label="Quitar ubicación actual"
+                  className="grid shrink-0 place-items-center w-7 h-7 rounded-full bg-neutral-200 text-neutral-600"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            ) : (
+              <div className="relative flex-1">
+                <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+                <input
+                  value={texto}
+                  onChange={(e) => setTexto(e.target.value)}
+                  onFocus={() => setPanelBusqueda(true)}
+                  onKeyDown={(e) => { if (e.key === "Enter") { setBusqueda(texto.trim()); setPanelBusqueda(false); } }}
+                  placeholder="Ingresa una colonia o ciudad"
+                  className="w-full rounded-full bg-white py-3 pl-11 pr-4 text-[15px] text-neutral-800 placeholder:text-neutral-400 shadow-[0_2px_12px_rgba(0,0,0,0.06)] ring-1 ring-black/10 outline-none"
+                />
+              </div>
+            )}
             <button
               onClick={() => setFiltrosMovil(!filtrosMovil)}
               aria-label="Filtros"
@@ -765,6 +825,20 @@ function Inmuebles() {
               )}
             </button>
           </div>
+          {panelBusqueda && !cercaDeMi && (
+            <>
+              <button aria-hidden="true" tabIndex={-1} className="fixed inset-0 top-20 cursor-default" onClick={() => setPanelBusqueda(false)} />
+              <div className="relative mx-4 mb-3 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.14)] ring-1 ring-black/5">
+                <button onClick={pedirUbicacion} className="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-neutral-50">
+                  <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#F3EFE8] text-neutral-700">
+                    <Navigation size={18} />
+                  </span>
+                  <span className="text-[15px] font-medium text-neutral-800">Ubicación actual</span>
+                </button>
+                {errorUbic && <p className="px-3 pb-2 pt-1 text-[13px] text-red-500">{errorUbic}</p>}
+              </div>
+            </>
+          )}
         </div>
       )}
 
