@@ -110,11 +110,16 @@ function Inmuebles() {
   const [texto, setTexto] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [busco, setBusco] = useState(false);
+  const empujeRef = useRef(false);
   const ejecutarBusqueda = () => {
     setBusqueda(texto.trim());
     if (esLlave) {
       setRegreso(false);
       setBusco(true);
+      if (!empujeRef.current) {
+        history.pushState({ lmVista: "resultados" }, "");
+        empujeRef.current = true;
+      }
       setTimeout(() => window.scrollTo({ top: 0 }), 60);
     } else {
       setTimeout(() => document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" }), 90);
@@ -123,11 +128,36 @@ function Inmuebles() {
   const [regreso, setRegreso] = useState(false);
   const inicioX = useRef<number | null>(null);
   const volver = () => {
+    if (esLlave && empujeRef.current) {
+      history.back();
+      return;
+    }
     setSelected(null);
     setBusco(false);
     setRegreso(true);
     window.scrollTo({ top: 0 });
   };
+  // En llaveenmano.mx, el gesto/botón de «atrás» del navegador debe regresar
+  // al buscador, no salir del sitio: Buscar empuja un paso en el historial
+  // y aquí se atiende ese regreso.
+  useEffect(() => {
+    if (!esLlave) return;
+    const alCambiar = (e: PopStateEvent) => {
+      const st = (e.state || history.state) as { lmVista?: string } | null;
+      if (st && st.lmVista === "resultados") {
+        empujeRef.current = true;
+        setBusco(true);
+      } else {
+        empujeRef.current = false;
+        setSelected(null);
+        setBusco(false);
+        setRegreso(true);
+        window.scrollTo({ top: 0 });
+      }
+    };
+    window.addEventListener("popstate", alCambiar);
+    return () => window.removeEventListener("popstate", alCambiar);
+  }, [esLlave]);
   useEffect(() => {
     try {
       localStorage.setItem("lm-favoritos", JSON.stringify(favs));
